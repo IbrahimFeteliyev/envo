@@ -1,26 +1,473 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────── Design tokens ───────────────────────── */
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  /* Neutrals */
+  --color-ink: #0b0b10;
+  --color-ink-soft: #1b1b22;
+  --color-body: #43434d;
+  --color-muted: #5f5f6a;
+  --color-subtle: #71717b;
+  --color-line: #ebebef;
+  --color-line-strong: #dcdce3;
+  --color-paper: #ffffff;
+  --color-mist: #f7f7f5;
+  --color-cloud: #efefeb;
+
+  /* Brand accent — "Naxis vermilion" */
+  --color-accent: #ff4b2b;
+  /* Deeper tone for white-on-accent buttons (WCAG AA 4.5:1) and small accent text. */
+  --color-accent-strong: #dd3518;
+  --color-accent-hover: #c42e12;
+  --color-accent-soft: #fff1ed;
+  --color-accent-muted: #ffd7cc;
+
+  /* Service tones (soft surfaces + ink) */
+  --color-sky: #ebf0ff;
+  --color-sky-ink: #3355e0;
+  --color-peach: #fff0e7;
+  --color-peach-ink: #e1561c;
+  --color-lilac: #f1edff;
+  --color-lilac-ink: #6d4aff;
+  --color-mint: #e7f6ee;
+  --color-mint-ink: #0b7a4d;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --shadow-hairline: 0 0 0 1px rgb(11 11 16 / 0.06);
+  --shadow-soft: 0 1px 2px rgb(11 11 16 / 0.04), 0 8px 24px -12px rgb(11 11 16 / 0.1);
+  --shadow-card: 0 1px 2px rgb(11 11 16 / 0.04), 0 2px 8px rgb(11 11 16 / 0.04), 0 20px 40px -24px rgb(11 11 16 / 0.2);
+  --shadow-lift: 0 2px 6px rgb(11 11 16 / 0.05), 0 32px 64px -28px rgb(11 11 16 / 0.32);
+  --shadow-pill: 0 1px 2px rgb(11 11 16 / 0.08), 0 6px 20px rgb(11 11 16 / 0.06);
+  --shadow-glow: 0 12px 32px -10px rgb(255 75 43 / 0.55);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 13s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+  --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
+  --animate-caret: caret 1.1s steps(1) infinite;
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Keyframes live outside @theme so they are always emitted. */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(0, var(--float-distance, -14px), 0) rotate(var(--float-rotate, 0deg));
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes rise-soft {
+  from {
+    transform: translate3d(0, 38%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes cube-spin {
+  from {
+    transform: rotateX(-22deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-22deg) rotateY(360deg);
+  }
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-0.25em);
+    opacity: 1;
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ───────────────────────── Base ───────────────────────── */
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords;
+    --header-h: 4.5rem;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+
+@utility container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility text-display {
+  font-size: clamp(2.9rem, 8.4vw, 8rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+@utility text-h1 {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+
+@utility text-h2 {
+  font-size: clamp(2.1rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+@utility text-h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+@utility text-lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Editorial italic serif used for accent words inside bold headlines. */
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-size: 1.12em;
+  line-height: 0.8;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(11 11 16 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 11 16 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgb(11 11 16 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+@utility noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+    transition: top 0.2s;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Masked line reveal for hero headlines — pure CSS so it runs before hydration (good LCP). */
+  .line-mask {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.2em;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line-mask > span {
+    display: inline-block;
+    /* Starts partially visible so the headline paints in the first frame (LCP). */
+    animation: rise-soft 1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  /* Skip style/layout/paint for off-screen sections until they approach the viewport. */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
+  }
+
+  /* Live status dot with a compositor-only pulse. */
+  .animate-pulse-ring {
+    position: relative;
+  }
+  .animate-pulse-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: pulse-ring 2.2s var(--ease-out-quart) infinite;
+  }
+
+  .fade-up {
+    animation: fade-up 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+  }
+
+  /* Native <details> accordion with smooth height animation. */
+  .accordion::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.5s var(--ease-out-expo),
+      content-visibility 0.5s allow-discrete;
+  }
+  .accordion[open]::details-content {
+    block-size: auto;
+  }
+  .accordion .accordion-icon {
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .accordion[open] .accordion-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Long-form article typography */
+  .prose-article {
+    color: var(--color-body);
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  .prose-article > * + * {
+    margin-top: 1.4em;
+  }
+  .prose-article h2 {
+    margin-top: 2.2em;
+    color: var(--color-ink);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  .prose-article h3 {
+    margin-top: 1.8em;
+    color: var(--color-ink);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .prose-article ul,
+  .prose-article ol {
+    padding-left: 1.25em;
+  }
+  .prose-article ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-article ul > li {
+    position: relative;
+    padding-left: 1.6em;
+  }
+  .prose-article ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.2em;
+    top: 0.72em;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 2px;
+    background: var(--color-accent);
+    transform: rotate(45deg);
+  }
+  .prose-article ol {
+    list-style: decimal-leading-zero;
+  }
+  .prose-article ol > li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--color-accent);
+  }
+  .prose-article li + li {
+    margin-top: 0.5em;
+  }
+}
+
+/* ───────────────────────── Lenis smooth scroll ───────────────────────── */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ───────────────────────── Motion preferences ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
