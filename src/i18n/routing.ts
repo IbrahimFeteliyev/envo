@@ -4,18 +4,25 @@ import { defaultLocale, isLocale, locales, type Locale } from "./config";
  * Route keys map 1:1 to folder names under `src/app/[locale]`.
  * Public URLs use localized segments, the proxy rewrites them to the internal folders.
  */
-export type SectionKey = "services" | "projects" | "blog" | "about" | "contact";
+export type SectionKey = "services" | "demos" | "blog" | "about" | "contact";
 export type RouteKey = "home" | SectionKey;
 
 export const sectionSegments: Record<SectionKey, Record<Locale, string>> = {
   services: { az: "xidmetler", en: "services", ru: "uslugi" },
-  projects: { az: "layiheler", en: "projects", ru: "proekty" },
+  demos: { az: "demolar", en: "demos", ru: "demo" },
   blog: { az: "bloq", en: "blog", ru: "blog" },
   about: { az: "haqqimizda", en: "about", ru: "o-nas" },
   contact: { az: "elaqe", en: "contact", ru: "kontakty" },
 };
 
 export const sectionKeys = Object.keys(sectionSegments) as SectionKey[];
+
+/**
+ * Former portfolio segments. There is no confirmed client work to show yet, so
+ * these URLs (and every case-study URL below them) redirect to the demo gallery
+ * instead of returning 404s. See `src/proxy.ts`.
+ */
+export const legacyPortfolioSegments = ["layiheler", "projects", "proekty"] as const;
 
 /** Slugs of every content item per locale, keyed by section then by stable id. */
 export type SlugMap = Partial<Record<SectionKey, Record<string, Record<Locale, string>>>>;
@@ -29,6 +36,16 @@ export function href(locale: Locale, route: RouteKey, slug?: string): string {
   const prefix = localePrefix(locale);
   if (route === "home") return prefix || "/";
   return `${prefix}/${sectionSegments[route][locale]}${slug ? `/${slug}` : ""}`;
+}
+
+/**
+ * Link to the project brief form on the contact page. Query params pre-select
+ * answers in the form, e.g. `{ service: "web", request: "demo", industry: "cafe" }`.
+ */
+export function briefHref(locale: Locale, params: Record<string, string | undefined> = {}): string {
+  const entries = Object.entries(params).filter((entry): entry is [string, string] => Boolean(entry[1]));
+  const qs = new URLSearchParams(entries).toString();
+  return `${href(locale, "contact")}${qs ? `?${qs}` : ""}#brief`;
 }
 
 export function sectionFromSegment(segment: string, locale: Locale): SectionKey | undefined {

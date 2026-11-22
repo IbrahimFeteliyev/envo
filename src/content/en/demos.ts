@@ -1,0 +1,193 @@
+import type { DemoText } from "../types";
+
+/**
+ * Original Envo sample websites. The businesses are fictional and every page
+ * that shows them is labelled "Demo" — never present them as client work and
+ * never add results, reviews or real contact details here.
+ */
+export const demos: DemoText[] = [
+  {
+    id: "cafe",
+    slug: "cafe-restaurant",
+    industry: "Café & restaurant",
+    brand: "Saxsı",
+    cardText: "Menu, table booking, address and opening hours on one page — guests get to know the place before they arrive.",
+    features: ["Online menu", "Table booking", "Address & opening hours"],
+    metaDescription:
+      "An Envo demo website for a café or restaurant: online menu, table booking, address and opening hours sections.",
+    site: {
+      nav: { offer: "Menu", booking: "Book", visit: "Find us" },
+      eyebrow: "Café · Kitchen · Coffee",
+      title: "From morning coffee to *evening dinners*",
+      text: "A seasonal menu, a warm atmosphere and easy booking. Reserve your table in just a few clicks.",
+      primaryCta: "Book a table",
+      secondaryCta: "See the menu",
+      artChips: ["Open today", "Table booking"],
+      highlights: [
+        { title: "Fresh ingredients", text: "Dishes made fresh every day and a menu that follows the seasons." },
+        { title: "A cosy space", text: "For breakfast, a business meeting or a family dinner." },
+        { title: "Online booking", text: "Choose your table in advance and skip the wait when you arrive." },
+      ],
+      offerTitle: "From the menu",
+      offerText: "Seasonal flavors, home-style cooking and freshly brewed coffee.",
+      offers: [
+        { name: "Breakfast set", text: "Cheese, fresh herbs, eggs and tandoor bread", tag: "Morning" },
+        { name: "Piti", text: "A traditional lamb and chickpea stew, slow-cooked in a clay pot" },
+        { name: "Seasonal salad", text: "Fresh vegetables, pomegranate and olive oil", tag: "Vegan" },
+        { name: "Homemade desserts", text: "Baklava and shekerbura pastries, baked fresh every day" },
+        { name: "Brewed tea", text: "With thyme and lemon, served in a traditional pear-shaped glass" },
+        { name: "Coffee menu", text: "Espresso, cappuccino and cold brew", tag: "New" },
+      ],
+      booking: {
+        title: "Table booking",
+        text: "Choose the day, time and number of guests.",
+        groups: [
+          { label: "Day", options: ["Today", "Tomorrow", "Saturday"] },
+          { label: "Time", options: ["13:00", "19:00", "20:30"] },
+          { label: "Guests", options: ["2", "4", "6+"] },
+        ],
+        submit: "Confirm booking",
+      },
+      visitTitle: "Come and visit us",
+      visitText: "Give us a call before you come, or book your table online.",
+    },
+  },
+  {
+    id: "beauty",
+    slug: "beauty-salon",
+    industry: "Beauty salon",
+    brand: "Ləçək",
+    cardText: "A service catalog and online booking — clients pick the right service and time slot easily from their phone.",
+    features: ["Service catalog", "Online booking", "Mobile-friendly design"],
+    metaDescription:
+      "An Envo demo website for a beauty salon: service catalog, online booking, address and opening hours sections.",
+    site: {
+      nav: { offer: "Services", booking: "Book", visit: "Find us" },
+      eyebrow: "Hair · Nails · Skincare",
+      title: "Time for yourself, *beautifully spent*",
+      text: "Hair, nail and skincare services under one roof. Choose a time that suits you online.",
+      primaryCta: "Book online",
+      secondaryCta: "View services",
+      artChips: ["Slots available today", "Online booking"],
+      highlights: [
+        { title: "A personal approach", text: "Before every treatment, we listen to what you want and suggest the option that suits you." },
+        { title: "Easy booking", text: "Choose the right service and time in just a few steps." },
+        { title: "A calm atmosphere", text: "Take time for yourself in a relaxed, unhurried setting." },
+      ],
+      offerTitle: "Services",
+      offerText: "From everyday care to special occasions — choose the service that suits you.",
+      offers: [
+        { name: "Haircut & styling", text: "A cut and style that suit your face shape" },
+        { name: "Hair coloring", text: "Single tone, ombré and color correction" },
+        { name: "Manicure & pedicure", text: "Classic and e-file treatments, gel polish", tag: "Popular" },
+        { name: "Facials", text: "Cleansing, hydration and masks" },
+        { name: "Brows & lashes", text: "Shaping, tinting and lamination" },
+        { name: "Special occasion package", text: "Hairstyling and makeup in one appointment", tag: "Package" },
+      ],
+      booking: {
+        title: "Online booking",
+        text: "Choose the service, day and time.",
+        groups: [
+          { label: "Service", options: ["Hair", "Nails", "Skincare"] },
+          { label: "Day", options: ["Today", "Tomorrow", "Friday"] },
+          { label: "Time", options: ["11:00", "15:30", "18:00"] },
+        ],
+        submit: "Confirm appointment",
+      },
+      visitTitle: "Visit our salon",
+      visitText: "Call us to change your appointment or ask a question.",
+    },
+  },
+  {
+    id: "auto",
+    slug: "auto-service",
+    industry: "Auto service",
+    brand: "Tork",
+    cardText: "A service list, online booking and your address — drivers choose what they need and plan their visit in advance.",
+    features: ["Service list", "Online service booking", "Address & opening hours"],
+    metaDescription:
+      "An Envo demo website for an auto service: service list, online service booking, address and opening hours sections.",
+    site: {
+      nav: { offer: "Services", booking: "Book", visit: "Find us" },
+      eyebrow: "Diagnostics · Repairs · Maintenance",
+      title: "Your car is *in safe hands*",
+      text: "From diagnostics to engine repair. Book your service slot online and skip the queue.",
+      primaryCta: "Book a service",
+      secondaryCta: "View services",
+      artChips: ["Diagnostics", "Online booking"],
+      highlights: [
+        { title: "Diagnostics first", text: "We don’t guess what’s wrong — we check first." },
+        { title: "Transparent work", text: "We agree on the work with you before we start." },
+        { title: "Easy booking", text: "Choose a day and time that suit you online." },
+      ],
+      offerTitle: "Services",
+      offerText: "Essential services, from routine maintenance to complex repairs.",
+      offers: [
+        { name: "Computer diagnostics", text: "Checks of electronic systems and fault codes" },
+        { name: "Oil & filter change", text: "Engine oil, air and cabin filters", tag: "Quick" },
+        { name: "Brake system", text: "Pad, disc and brake fluid checks" },
+        { name: "Suspension & running gear", text: "Shock absorbers, mounts and wheel balancing" },
+        { name: "Air conditioning", text: "Recharging, cleaning and leak checks" },
+        { name: "Engine repair", text: "Step-by-step repairs based on diagnostics" },
+      ],
+      booking: {
+        title: "Service booking",
+        text: "Choose the service, day and time.",
+        groups: [
+          { label: "Service", options: ["Diagnostics", "Oil change", "Brakes"] },
+          { label: "Day", options: ["Today", "Tomorrow", "Saturday"] },
+          { label: "Time", options: ["09:00", "12:30", "16:00"] },
+        ],
+        submit: "Confirm booking",
+      },
+      visitTitle: "Visit the workshop",
+      visitText: "Give us a call before you come, or choose your time online.",
+    },
+  },
+  {
+    id: "dental",
+    slug: "dental-clinic",
+    industry: "Dental clinic",
+    brand: "Mina Dental",
+    cardText: "Treatment areas, online appointment booking and key facts about the clinic — patients can take the first step with ease.",
+    features: ["Treatment areas", "Appointment booking", "Mobile-friendly design"],
+    metaDescription:
+      "An Envo demo website for a dental clinic: treatment areas, online appointment booking, address and opening hours.",
+    site: {
+      nav: { offer: "Services", booking: "Appointments", visit: "Find us" },
+      eyebrow: "Check-ups · Treatment · Aesthetics",
+      title: "*Comfortable visits* for a healthy smile",
+      text: "From preventive check-ups to cosmetic treatment. Choose your appointment time online.",
+      primaryCta: "Book an appointment",
+      secondaryCta: "View services",
+      artChips: ["Next available appointment", "Online booking"],
+      highlights: [
+        { title: "A careful examination", text: "After your check-up, we discuss the treatment plan together with you." },
+        { title: "Easy appointments", text: "Choose a day and time that suit you online." },
+        { title: "For the whole family", text: "Dental care for children and adults in one place." },
+      ],
+      offerTitle: "Services",
+      offerText: "Core treatment areas, from preventive care to cosmetic dentistry.",
+      offers: [
+        { name: "Preventive check-up", text: "A general examination and a personal treatment plan" },
+        { name: "Professional cleaning", text: "Tartar removal and polishing", tag: "Popular" },
+        { name: "Cavity treatment", text: "Restoration with modern filling materials" },
+        { name: "Children’s dentistry", text: "Calm, comfortable visits for young patients" },
+        { name: "Teeth whitening", text: "An in-clinic cosmetic whitening procedure" },
+        { name: "Orthodontics", text: "Correction with braces and clear aligners", tag: "Consultation" },
+      ],
+      booking: {
+        title: "Book an appointment",
+        text: "Choose the type of visit, day and time.",
+        groups: [
+          { label: "Visit type", options: ["Check-up", "Cleaning", "Treatment"] },
+          { label: "Day", options: ["Today", "Tomorrow", "Friday"] },
+          { label: "Time", options: ["10:00", "14:00", "17:30"] },
+        ],
+        submit: "Confirm appointment",
+      },
+      visitTitle: "Visit our clinic",
+      visitText: "Call us to change your appointment time or ask a question.",
+    },
+  },
+];

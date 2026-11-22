@@ -1,11 +1,15 @@
-import { Mail, MessageCircle, Plus } from "lucide-react";
+import { Mail, MessageCircle, PenLine, Plus } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AccentText } from "@/components/ui/accent-text";
 import { Eyebrow, Section } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import type { Faq as FaqItem } from "@/content/types";
 import { getI18n } from "@/i18n/get-dictionary";
+import { briefHref } from "@/i18n/routing";
 import { faqSchema, JsonLd } from "@/lib/jsonld";
+
+const chip =
+  "inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2.5 text-sm font-medium text-ink ring-1 ring-line transition hover:bg-cloud";
 
 /** FAQ with native <details> (no JS) + FAQPage structured data. */
 export async function Faq({
@@ -21,7 +25,7 @@ export async function Faq({
   subtitle?: string;
   withSchema?: boolean;
 }) {
-  const { t } = await getI18n();
+  const { locale, t } = await getI18n();
   const list = items ?? t.home.faq.items;
 
   return (
@@ -40,22 +44,22 @@ export async function Faq({
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-sm text-muted">{subtitle ?? t.home.faq.subtitle}</p>
               <div className="mt-8 flex flex-wrap gap-2">
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2.5 text-sm font-medium text-ink ring-1 ring-line transition hover:bg-cloud"
-                >
-                  <Mail className="size-4" aria-hidden="true" />
-                  {siteConfig.email}
+                <a href={briefHref(locale)} className={chip}>
+                  <PenLine className="size-4" aria-hidden="true" />
+                  {t.home.faq.ask}
                 </a>
-                <a
-                  href={siteConfig.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2.5 text-sm font-medium text-ink ring-1 ring-line transition hover:bg-cloud"
-                >
-                  <MessageCircle className="size-4" aria-hidden="true" />
-                  WhatsApp
-                </a>
+                {siteConfig.email && (
+                  <a href={`mailto:${siteConfig.email}`} className={chip}>
+                    <Mail className="size-4" aria-hidden="true" />
+                    {siteConfig.email}
+                  </a>
+                )}
+                {siteConfig.whatsapp && (
+                  <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className={chip}>
+                    <MessageCircle className="size-4" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                )}
               </div>
             </Reveal>
           </div>

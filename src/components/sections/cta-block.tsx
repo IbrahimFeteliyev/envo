@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { LayoutTemplate, MessageCircle } from "lucide-react";
 import { Magnetic } from "@/components/motion/interactive";
 import { Reveal } from "@/components/motion/reveal";
 import { AccentText } from "@/components/ui/accent-text";
@@ -45,22 +45,28 @@ export async function CtaBlock({ title, text }: { title?: string; text?: string 
                 {c.primary}
               </ButtonLink>
             </Magnetic>
-            <ButtonAnchor
-              href={siteConfig.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="outline-light"
-              size="lg"
-              icon={<MessageCircle className="size-5" aria-hidden="true" />}
-            >
-              {c.secondary}
-            </ButtonAnchor>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-8 inline-flex items-center gap-2.5 text-sm text-white/55">
-              <span className="size-2 animate-pulse-ring rounded-full bg-emerald-400" />
-              {c.response}
-            </p>
+            {/* WhatsApp only once Envo confirms the number; otherwise point to the demo gallery. */}
+            {siteConfig.whatsapp ? (
+              <ButtonAnchor
+                href={siteConfig.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline-light"
+                size="lg"
+                icon={<MessageCircle className="size-5" aria-hidden="true" />}
+              >
+                {c.whatsapp}
+              </ButtonAnchor>
+            ) : (
+              <ButtonLink
+                href={href(locale, "demos")}
+                variant="outline-light"
+                size="lg"
+                icon={<LayoutTemplate className="size-5" aria-hidden="true" />}
+              >
+                {c.secondary}
+              </ButtonLink>
+            )}
           </Reveal>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { Footer } from "@/components/layout/footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { AccentText } from "@/components/ui/accent-text";
 import { Eyebrow } from "@/components/ui/section";
@@ -8,7 +10,11 @@ import { href } from "@/i18n/routing";
 export default async function NotFound() {
   const { locale, t } = await getI18n();
   const n = t.notFound;
+  // Renders inside the root layout only (it replaces the (site)/(demo) subtree), so it adds the site chrome itself.
   return (
+    <>
+      <SiteHeader />
+      <main id="main" className="relative">
     <section className="relative overflow-hidden pb-24 pt-36 md:pt-44">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2">
         <div>
@@ -34,5 +40,8 @@ export default async function NotFound() {
         </div>
       </div>
     </section>
+      </main>
+      <Footer />
+    </>
   );
 }

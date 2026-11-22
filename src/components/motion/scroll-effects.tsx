@@ -1,10 +1,7 @@
 "use client";
 
-import { AnimatePresence, m, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { Quote } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
-import { EASE_OUT_EXPO } from "./reveal";
+import { m, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { useRef, type ReactNode } from "react";
 
 /* ───────── Sticky stacking cards (desktop) ───────── */
 
@@ -108,109 +105,6 @@ function ProcessStep({
         <p className="mt-3 max-w-xl text-[1.05rem] leading-relaxed text-white/70">{step.text}</p>
       </m.div>
     </li>
-  );
-}
-
-/* ───────── Testimonials slider ───────── */
-
-export interface TestimonialItem {
-  quote: string;
-  author: string;
-  role: string;
-  client: string;
-  result: { value: string; label: string };
-  color: string;
-}
-
-export function TestimonialsSlider({ items, interval = 7000 }: { items: TestimonialItem[]; interval?: number }) {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const item = items[index];
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setTimeout(() => setIndex((i) => (i + 1) % items.length), interval);
-    return () => clearTimeout(id);
-  }, [index, paused, interval, items.length]);
-
-  return (
-    <div
-      className="grid gap-10 lg:grid-cols-12 lg:gap-16"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
-      <div className="relative lg:col-span-8">
-        <Quote className="size-10 text-accent" strokeWidth={1.5} aria-hidden="true" />
-        <div className="relative mt-6 min-h-[15rem] md:min-h-[13rem]" aria-live="polite">
-          <AnimatePresence mode="wait">
-            <m.figure
-              key={index}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-            >
-              <blockquote className="text-[1.6rem] font-medium leading-[1.3] tracking-[-0.03em] text-ink md:text-[2.15rem]">
-                “{item.quote}”
-              </blockquote>
-              <figcaption className="mt-8 flex items-center gap-4">
-                <span
-                  className="grid size-12 place-items-center rounded-full text-sm font-semibold text-white"
-                  style={{ background: item.color }}
-                  aria-hidden="true"
-                >
-                  {item.author
-                    .replace(/^Dr\.?\s|^д-р\s/i, "")
-                    .split(" ")
-                    .map((w) => w[0])
-                    .join("")
-                    .slice(0, 2)}
-                </span>
-                <span>
-                  <span className="block font-semibold text-ink">{item.author}</span>
-                  <span className="block text-sm text-muted">{item.role}</span>
-                </span>
-              </figcaption>
-            </m.figure>
-          </AnimatePresence>
-        </div>
-      </div>
-
-      <div className="lg:col-span-4">
-        <div className="grid gap-2" role="tablist" aria-label="Testimonials">
-          {items.map((t, i) => (
-            <button
-              key={t.client}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              onClick={() => setIndex(i)}
-              className={cn(
-                "group relative overflow-hidden rounded-2xl px-5 py-4 text-left transition-colors",
-                i === index ? "bg-mist" : "hover:bg-mist/60",
-              )}
-            >
-              <span className="flex items-center justify-between gap-4">
-                <span className={cn("font-medium", i === index ? "text-ink" : "text-muted")}>{t.client}</span>
-                <span className={cn("font-mono text-sm", i === index ? "text-accent" : "text-subtle")}>{t.result.value}</span>
-              </span>
-              {i === index && (
-                <m.span
-                  key={`${index}-${paused}`}
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 h-0.5 bg-accent"
-                  initial={{ width: "0%" }}
-                  animate={{ width: paused ? "0%" : "100%" }}
-                  transition={{ duration: paused ? 0 : interval / 1000, ease: "linear" }}
-                />
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 

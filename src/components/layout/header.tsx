@@ -10,6 +10,7 @@ import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { buttonClasses, ArrowSwap } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { SlugMap } from "@/i18n/routing";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
@@ -31,7 +32,8 @@ export interface HeaderProps {
   links: { href: string; label: string }[];
   services: NavService[];
   slugMap: SlugMap;
-  contact: { email: string; phone: string; phoneHref: string };
+  /** Confirmed contact channels only (null until Envo confirms them). */
+  contact: { email: string | null; phone: string | null; phoneHref: string | null };
   labels: {
     services: string;
     allServices: string;
@@ -119,7 +121,7 @@ export function Header(props: HeaderProps) {
                 : "bg-white/0",
             )}
           >
-            <Link href={homeHref} aria-label={`Naxis — ${labels.home}`} className="rounded-full">
+            <Link href={homeHref} aria-label={`${siteConfig.name} — ${labels.home}`} className="rounded-full">
               <Logo />
             </Link>
 

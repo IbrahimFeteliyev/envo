@@ -24,7 +24,7 @@ export async function SiteHeader() {
       servicesHref={href(locale, "services")}
       contactHref={href(locale, "contact")}
       links={[
-        { href: href(locale, "projects"), label: t.nav.projects },
+        { href: href(locale, "demos"), label: t.nav.demos },
         { href: href(locale, "about"), label: t.nav.about },
         { href: href(locale, "blog"), label: t.nav.blog },
         { href: href(locale, "contact"), label: t.nav.contact },

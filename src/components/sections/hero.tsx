@@ -1,4 +1,4 @@
-import { ArrowUpRight, Star, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BadgeCheck, BellRing } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AccentText } from "@/components/ui/accent-text";
@@ -12,22 +12,29 @@ import {
   Panel,
   PhoneFrame,
   ShopScreen,
+  type Palette,
 } from "@/components/visuals/mockups";
 import { Capsule, GlassCube, Orb, Ring } from "@/components/visuals/shapes";
-import { siteConfig } from "@/config/site";
-import { getProjects, getServices } from "@/content";
+import { getServices } from "@/content";
 import { getI18n } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
 import { StarterBar } from "./starter-bar";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
+/** Neutral mockup palettes — generic "your brand" screens, not client work. */
+const palettes: Record<"shop" | "booking" | "crm" | "chat", Palette> = {
+  shop: { brand: "#e8890c", surface: "#fbf1e1", ink: "#3a2306" },
+  booking: { brand: "#0b7f86", surface: "#dff0f0", ink: "#06292c" },
+  crm: { brand: "#0e8f7e", surface: "#e3f4f0", ink: "#06302a" },
+  chat: { brand: "#5b4bff", surface: "#ecebff", ink: "#17124d" },
+};
+
 export async function Hero() {
   const { locale, t } = await getI18n();
   const h = t.home.hero;
   const s = t.home.stage;
   const services = getServices(locale);
-  const palettes = Object.fromEntries(getProjects(locale).map((p) => [p.id, p.visual]));
 
   const layers: StageLayer[] = [
     {
@@ -45,7 +52,7 @@ export async function Hero() {
       className: "hidden md:block left-[20%] top-[2%] w-[58em]",
       node: (
         <BrowserFrame url={s.url}>
-          <ShopScreen palette={palettes.kehreba} title={s.shopTitle} cta={s.shopCta} />
+          <ShopScreen palette={palettes.shop} brandName={s.shopBrand} title={s.shopTitle} cta={s.shopCta} />
         </BrowserFrame>
       ),
     },
@@ -56,7 +63,7 @@ export async function Hero() {
       className: "left-[5%] top-[5%] h-[40em] w-[19em] md:left-[5%] md:top-[19%] md:h-[35.5em] md:w-[17em]",
       node: (
         <PhoneFrame className="h-full">
-          <HealthScreen palette={palettes["mercan-clinics"]} greeting={s.appGreeting} next={s.appNext} doctor={s.appDoctor} />
+          <HealthScreen palette={palettes.booking} greeting={s.appGreeting} heading={s.appHeading} next={s.appNext} doctor={s.appDoctor} />
         </PhoneFrame>
       ),
     },
@@ -67,7 +74,7 @@ export async function Hero() {
       className: "hidden md:block right-[2.5%] top-[7%] w-[23em]",
       node: (
         <Panel>
-          <DashboardScreen palette={palettes["xezer-logistics"]} title={s.crmTitle} revenueLabel={s.crmRevenue} />
+          <DashboardScreen palette={palettes.crm} title={s.crmTitle} revenueLabel={s.crmRevenue} />
         </Panel>
       ),
     },
@@ -79,7 +86,7 @@ export async function Hero() {
       node: (
         <Panel className="h-full">
           <ChatScreen
-            palette={palettes["bulud-bank"]}
+            palette={palettes.chat}
             title={s.chatTitle}
             status={s.chatOnline}
             user={s.chatUser}
@@ -90,38 +97,34 @@ export async function Hero() {
       ),
     },
     {
-      id: "chip-conversion",
+      id: "chip-lead",
       depth: 1.5,
       order: 4,
       className: "right-[6%] top-[6%] md:left-[10.5%] md:right-auto md:top-[10%]",
       node: (
         <Panel className="flex items-center gap-[0.8em] py-[0.8em] pl-[0.8em] pr-[1.4em]">
           <span className="grid size-[2.6em] place-items-center rounded-full bg-mint text-mint-ink">
-            <TrendingUp className="size-[1.2em]" />
+            <BellRing className="size-[1.2em]" />
           </span>
           <span>
-            <span className="block text-[0.75em] text-muted">{s.chipConversion}</span>
-            <span className="block text-[1.35em] font-semibold leading-tight tracking-[-0.03em]">+38%</span>
+            <span className="block text-[0.75em] text-muted">{s.chipLead}</span>
+            <span className="block text-[1.05em] font-semibold leading-tight tracking-[-0.02em]">{s.chipLeadValue}</span>
           </span>
         </Panel>
       ),
       float: { duration: 8, distance: -9, rotate: -2 },
     },
     {
-      id: "chip-speed",
+      id: "chip-demo",
       depth: 1.3,
       order: 5,
       className: "hidden md:block left-[31%] bottom-[3%]",
       node: (
         <Panel className="flex items-center gap-[0.8em] py-[0.7em] pl-[0.7em] pr-[1.3em]">
-          <span className="relative grid size-[2.8em] place-items-center">
-            <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#e7f6ee" strokeWidth="4" />
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#0f8a58" strokeWidth="4" strokeLinecap="round" strokeDasharray="92.3 94.2" />
-            </svg>
-            <span className="text-[0.8em] font-bold text-mint-ink">98</span>
+          <span className="grid size-[2.6em] place-items-center rounded-full bg-accent-soft text-accent-strong">
+            <BadgeCheck className="size-[1.25em]" />
           </span>
-          <span className="text-[0.95em] font-semibold tracking-[-0.02em]">{s.chipSpeed}</span>
+          <span className="text-[0.95em] font-semibold tracking-[-0.02em]">{s.chipDemo}</span>
         </Panel>
       ),
       float: { duration: 9, distance: -8, rotate: 1.5 },
@@ -216,30 +219,13 @@ export async function Hero() {
           />
         </div>
 
-        <div className="fade-up mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted" style={i(4)}>
-          <span className="flex items-center gap-3">
-            <span className="flex -space-x-2" aria-hidden="true">
-              {["#ff4b2b", "#6d4aff", "#0f8a58", "#e1561c"].map((c, n) => (
-                <span
-                  key={c}
-                  className="grid size-7 place-items-center rounded-full text-[10px] font-semibold text-white ring-2 ring-white"
-                  style={{ background: c }}
-                >
-                  {["K", "B", "X", "M"][n]}
-                </span>
-              ))}
+        <div className="fade-up mt-7 flex justify-center" style={i(4)}>
+          <a href="#demos" className="group inline-flex items-center gap-2 text-sm font-medium text-ink">
+            <span className="grid size-6 place-items-center rounded-full bg-ink text-white">
+              <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
             </span>
-            <span className="flex items-center gap-1 font-medium text-ink">
-              <Star className="size-4 fill-accent text-accent" aria-hidden="true" />
-              {siteConfig.rating.value}/5
-            </span>
-            <span>{t.common.rating}</span>
-          </span>
-          <span className="hidden h-4 w-px bg-line-strong sm:block" aria-hidden="true" />
-          <Link href={href(locale, "projects")} className="group inline-flex items-center gap-1.5 font-medium text-ink">
-            {h.proof} · {t.cta.viewWork}
-            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
+            {h.demosLink}
+          </a>
         </div>
       </div>
 

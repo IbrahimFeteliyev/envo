@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/layout/footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { siteConfig } from "@/config/site";
@@ -54,7 +52,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     keywords: t.meta.keywords,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,
-    publisher: siteConfig.legalName,
+    publisher: siteConfig.legalName ?? siteConfig.name,
     formatDetection: { telephone: false, email: false, address: false },
     robots: {
       index: true,
@@ -85,20 +83,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {t.nav.skipToContent}
         </a>
         <MotionProvider>
-          <SmoothScroll>
-            <SiteHeader />
-            <main id="main" className="relative">
-              {children}
-            </main>
-            <Footer />
-          </SmoothScroll>
+          {/* Site pages add the header/footer in (site)/layout; demo pages use their own chrome. */}
+          <SmoothScroll>{children}</SmoothScroll>
         </MotionProvider>
-        <JsonLd
-          data={[
-            organizationSchema(locale, t.meta.siteDescription, t.contact.address),
-            websiteSchema(t.meta.siteDescription),
-          ]}
-        />
+        <JsonLd data={[organizationSchema(locale, t.meta.siteDescription), websiteSchema(t.meta.siteDescription)]} />
       </body>
     </html>
   );

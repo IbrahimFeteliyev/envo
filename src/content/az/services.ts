@@ -11,10 +11,10 @@ export const services: ServiceText[] = [
     excerpt:
       "Korporativ saytlardan e-ticarət platformalarına qədər — Next.js üzərində qurulan, axtarış sistemləri üçün optimallaşdırılmış və konversiyaya yönəlmiş veb həllər.",
     intro:
-      "Veb saytınız şirkətinizin günün 24 saatı işləyən ən yaxşı satış meneceridir. Biz brendinizi düzgün təqdim edən, Google-da yüksək mövqe tutan və ziyarətçiləri müştəriyə çevirən saytlar hazırlayırıq. Strategiya, UX dizayn, proqramlaşdırma və analitika vahid komanda tərəfindən idarə olunur — buna görə nəticə həm gözəl, həm də ölçülə bilən olur.",
-    metaTitle: "Veb sayt hazırlanması Bakıda — korporativ sayt və e-ticarət",
+      "Veb saytınız şirkətinizin günün 24 saatı işləyən təqdimatıdır. Biz brendinizi düzgün təqdim edən, axtarışda tapılan və ziyarətçiləri müştəriyə çevirməyə yönəlmiş saytlar hazırlayırıq. Strategiya, UX dizayn, proqramlaşdırma və analitika vahid planla idarə olunur. Qərar verməzdən əvvəl istiqaməti görməyiniz üçün işə ilkin demo ilə başlayırıq.",
+    metaTitle: "Veb sayt hazırlanması — korporativ sayt, e-ticarət və landing",
     metaDescription:
-      "Bakıda peşəkar veb sayt hazırlanması: korporativ saytlar, e-ticarət, landing səhifələr və veb platformalar. Next.js, SEO və yüksək sürət. Pulsuz konsultasiya alın.",
+      "Peşəkar veb sayt hazırlanması: korporativ saytlar, e-ticarət, landing səhifələr və veb platformalar. Next.js, SEO və yüksək sürət. İlkin demo ilə başlayın.",
     highlights: ["Korporativ saytlar", "E-ticarət platformaları", "Landing səhifələr", "Veb platformalar və SaaS"],
     features: [
       {
@@ -25,12 +25,12 @@ export const services: ServiceText[] = [
       {
         icon: "cart",
         title: "E-ticarət platformaları",
-        text: "Yerli və beynəlxalq ödəniş sistemləri, anbar və çatdırılma inteqrasiyaları ilə onlayn mağazalar.",
+        text: "Ödəniş sistemləri, anbar və çatdırılma inteqrasiyaları ilə onlayn mağazalar.",
       },
       {
         icon: "rocket",
         title: "Landing səhifələr",
-        text: "Reklam kampaniyaları üçün A/B testlərlə təkmilləşdirilən, yüksək konversiyalı səhifələr.",
+        text: "Reklam kampaniyaları üçün A/B testlərlə təkmilləşdirilən, konversiyaya yönəlmiş səhifələr.",
       },
       {
         icon: "layers",
@@ -48,43 +48,40 @@ export const services: ServiceText[] = [
         text: "Komandanızın kod bilmədən məzmunu yeniləməsi üçün intuitiv CMS və təlim.",
       },
     ],
-    benefits: [
-      { value: "<1.5s", label: "Orta yüklənmə müddəti" },
-      { value: "95+", label: "Lighthouse performans balı" },
-      { value: "+40%", label: "Orta konversiya artımı" },
-    ],
     process: [
-      { title: "Kəşf və analiz", text: "Biznes məqsədlərini, auditoriyanı və rəqibləri araşdırır, sayt xəritəsini qururuq.", duration: "1 həftə" },
-      { title: "UX/UI dizayn", text: "Prototiplər, vizual konsepsiya və bütün ekranlar üçün dizayn sistemi hazırlayırıq.", duration: "2–3 həftə" },
-      { title: "Proqramlaşdırma", text: "Front-end, admin panel və inteqrasiyaları iki həftəlik sprintlərlə qururuq.", duration: "3–6 həftə" },
-      { title: "Test və buraxılış", text: "Sürət, təhlükəsizlik və SEO yoxlamalarından sonra saytı yayımlayırıq.", duration: "1 həftə" },
-      { title: "Böyümə", text: "Analitika əsasında A/B testlər aparır, konversiyanı davamlı artırırıq.", duration: "Davamlı" },
+      { title: "Tanışlıq", text: "Biznesi, saytın məqsədini və əsas ehtiyacları dəqiqləşdiririk." },
+      { title: "İlkin demo", text: "Razılaşdırılmış istiqamət üzrə saytın ilkin görünüşünü təqdim edirik." },
+      { title: "Rəy və düzəlişlər", text: "Demo üzrə rəyi toplayır, məzmunu və tərtibatı dəqiqləşdiririk." },
+      { title: "Yayıma hazırlıq", text: "Razılaşdırılmış işi tamamlayır, yoxlayır və yayıma hazırlayırıq." },
     ],
     deliverables: [
-      "UX araşdırması və sayt xəritəsi",
+      "Sayt xəritəsi və məzmun strukturu",
       "Fərdi UI dizayn və dizayn sistemi",
       "Responsiv front-end və admin panel",
       "Texniki SEO və analitika qurulumu",
       "Hosting, domen və SSL quraşdırılması",
       "Komandaya təlim və sənədləşmə",
     ],
-    pricing: { from: "2 500 AZN", timeline: "4–10 həftə" },
     faqs: [
       {
+        q: "İlkin demo nədir?",
+        a: "İlkin demo razılaşdırılmış istiqamət üzrə saytın ilkin görünüşüdür. O, son qərardan əvvəl saytın quruluşunu, üslubunu və əsas bölmələrini görməyə kömək edir. Demonun şərtləri müraciətdən sonra ayrıca razılaşdırılır.",
+      },
+      {
         q: "Veb saytın hazırlanması nə qədər vaxt aparır?",
-        a: "Landing səhifə 2–3 həftəyə, korporativ sayt 4–6 həftəyə, e-ticarət platforması isə 8–12 həftəyə hazır olur. Dəqiq müddəti kəşf mərhələsindən sonra yazılı şəkildə təqdim edirik.",
+        a: "Müddət səhifələrin sayından, funksionallıqdan, inteqrasiyalardan və məzmunun hazır olmasından asılıdır. Tanışlıqdan sonra mərhələlər üzrə planı və müddəti yazılı şəkildə razılaşdırırıq.",
       },
       {
         q: "Saytın məzmununu özümüz idarə edə biləcəyik?",
-        a: "Bəli. Hər layihədə rahat idarəetmə paneli qururuq və komandanıza təlim keçirik. Mətnləri, şəkilləri, məhsulları və bloq yazılarını proqramçı olmadan yeniləyə bilərsiniz.",
+        a: "Bəli. Rahat idarəetmə paneli qurur və komandanıza istifadə qaydasını göstəririk. Mətnləri, şəkilləri, məhsulları və bloq yazılarını proqramçı olmadan yeniləyə bilərsiniz.",
       },
       {
-        q: "SEO xidməti qiymətə daxildir?",
-        a: "Texniki SEO — sürət optimallaşdırması, meta teqlər, sitemap, strukturlaşdırılmış data və analitika — hər layihəyə daxildir. Məzmun strategiyası və link qurma ayrıca paket kimi təklif olunur.",
+        q: "SEO işləri layihəyə daxildir?",
+        a: "Texniki SEO — sürət optimallaşdırması, meta teqlər, sitemap, strukturlaşdırılmış data və analitika — veb sayt layihəsinin tərkib hissəsi kimi planlaşdırılır. Məzmun strategiyası və link qurma ayrıca razılaşdırılır.",
       },
       {
         q: "Buraxılışdan sonra dəstək verirsiniz?",
-        a: "Bəli. Buraxılışdan sonra 3 ay pulsuz texniki dəstək veririk, daha sonra isə ehtiyacınıza uyğun aylıq dəstək və inkişaf paketləri təklif edirik.",
+        a: "Bəli, buraxılışdan sonra texniki dəstək və inkişaf xidməti təklif edirik. Dəstəyin həcmi və şərtləri ehtiyacınıza uyğun ayrıca razılaşdırılır.",
       },
     ],
   },
@@ -98,10 +95,10 @@ export const services: ServiceText[] = [
     excerpt:
       "React Native və Flutter ilə iOS və Android üçün yüksək performanslı, intuitiv və App Store-a hazır mobil tətbiqlər — ideyadan yayıma qədər.",
     intro:
-      "Müştərilərinizin vaxtının böyük hissəsi smartfonda keçir. Biz onların cibində brendinizin ən faydalı aləti olacaq tətbiqlər yaradırıq. İstifadəçi araşdırmasından başlayır, sevilən interfeys dizayn edir, sabit və təhlükəsiz kod yazırıq. App Store və Google Play-də yayım, analitika və davamlı yeniləmələr də bizim üzərimizdədir.",
+      "Müştərilərinizin vaxtının böyük hissəsi smartfonda keçir. Biz onların cibində brendinizin faydalı alətinə çevrilən tətbiqlər hazırlayırıq. İstifadəçi ssenarilərindən başlayır, rahat interfeys dizayn edir, sabit və təhlükəsiz kod yazırıq. App Store və Google Play-də yayım, analitika və yeniləmələr də işin bir hissəsi ola bilər.",
     metaTitle: "Mobil tətbiq hazırlanması — iOS və Android tətbiqləri",
     metaDescription:
-      "iOS və Android üçün mobil tətbiq hazırlanması: React Native, Flutter, UX dizayn, backend və App Store yayımı. Bakıda təcrübəli mobil komanda.",
+      "iOS və Android üçün mobil tətbiq hazırlanması: React Native, Flutter, UX dizayn, backend və App Store yayımı.",
     highlights: ["iOS və Android", "React Native və Flutter", "UX/UI dizayn", "Yayım və dəstək"],
     features: [
       {
@@ -127,7 +124,7 @@ export const services: ServiceText[] = [
       {
         icon: "bell",
         title: "Push bildirişlər və analitika",
-        text: "Seqmentləşdirilmiş bildirişlər və istifadəçi davranışının dərin analitikası.",
+        text: "Seqmentləşdirilmiş bildirişlər və istifadəçi davranışının analitikası.",
       },
       {
         icon: "store",
@@ -135,17 +132,12 @@ export const services: ServiceText[] = [
         text: "Mağazalarda yayım, ASO optimallaşdırması və versiya yeniləmələrinin idarə olunması.",
       },
     ],
-    benefits: [
-      { value: "4.8★", label: "Tətbiqlərimizin orta reytinqi" },
-      { value: "−35%", label: "Cross-platform ilə xərclərə qənaət" },
-      { value: "99.9%", label: "Qəzasız sessiyaların payı" },
-    ],
     process: [
-      { title: "Məhsul strategiyası", text: "İstifadəçi ssenarilərini, MVP funksiyalarını və uğur metriklərini müəyyən edirik.", duration: "1–2 həftə" },
-      { title: "Prototip və dizayn", text: "Klikabel prototipi real istifadəçilərlə test edir, sonra son dizaynı hazırlayırıq.", duration: "2–4 həftə" },
-      { title: "İnkişaf", text: "Tətbiqi, backend-i və admin paneli sprintlərlə qurur, hər həftə test versiyası paylaşırıq.", duration: "6–10 həftə" },
-      { title: "QA və yayım", text: "Onlarla real cihazda test edir, App Store və Google Play-də yayımlayırıq.", duration: "1–2 həftə" },
-      { title: "Böyümə", text: "Analitika, A/B testlər və yeni funksiyalarla tətbiqi inkişaf etdiririk.", duration: "Davamlı" },
+      { title: "Məhsul strategiyası", text: "İstifadəçi ssenarilərini, MVP funksiyalarını və uğur metriklərini müəyyən edirik." },
+      { title: "Prototip və dizayn", text: "Klikabel prototipi istifadəçilərlə yoxlayır, sonra son dizaynı hazırlayırıq." },
+      { title: "İnkişaf", text: "Tətbiqi, backend-i və admin paneli mərhələlərlə qurur, test versiyalarını sizinlə paylaşırıq." },
+      { title: "QA və yayım", text: "Real cihazlarda test edir, App Store və Google Play-də yayımlayırıq." },
+      { title: "Böyümə", text: "Analitika, A/B testlər və yeni funksiyalarla tətbiqi inkişaf etdiririk." },
     ],
     deliverables: [
       "Məhsul strategiyası və MVP planı",
@@ -155,19 +147,18 @@ export const services: ServiceText[] = [
       "Analitika və push bildiriş sistemi",
       "Mağazalarda yayım və ASO",
     ],
-    pricing: { from: "6 000 AZN", timeline: "8–16 həftə" },
     faqs: [
       {
         q: "Native yoxsa cross-platform tətbiq seçməliyəm?",
-        a: "Layihələrin əksəriyyəti üçün React Native və ya Flutter ideal seçimdir: xərcləri 30–40% azaldır və hər iki platformada eyni təcrübə verir. Ağır qrafika və ya xüsusi cihaz funksiyaları tələb olunduqda native həll tövsiyə edirik.",
+        a: "Bir çox layihə üçün React Native və ya Flutter uyğun seçimdir: bir kod bazası ilə hər iki platformada eyni təcrübə verir və inkişaf xərclərini azalda bilər. Ağır qrafika və ya xüsusi cihaz funksiyaları tələb olunduqda native həll tövsiyə edirik.",
       },
       {
         q: "Tətbiqin App Store-a yüklənməsi ilə siz məşğul olursunuz?",
-        a: "Bəli. Developer hesablarının açılması, mağaza səhifələrinin hazırlanması, yoxlama prosesi və bütün sonrakı yeniləmələr bizim üzərimizdədir.",
+        a: "Bəli. Mağaza səhifələrinin hazırlanması, yoxlama prosesi və sonrakı yeniləmələr işin tərkibinə daxil edilə bilər. Developer hesabları sizin şirkətinizin adına açılır.",
       },
       {
         q: "MVP ilə başlamaq mümkündür?",
-        a: "Əlbəttə. Çox vaxt əsas funksiyalarla 8–10 həftəyə MVP buraxmağı, real istifadəçi rəyi əsasında isə tətbiqi mərhələli inkişaf etdirməyi tövsiyə edirik.",
+        a: "Əlbəttə. Çox vaxt əsas funksiyalarla MVP buraxmağı, real istifadəçi rəyi əsasında isə tətbiqi mərhələli inkişaf etdirməyi tövsiyə edirik.",
       },
       {
         q: "Mövcud tətbiqimizi təkmilləşdirə bilərsiniz?",
@@ -183,9 +174,9 @@ export const services: ServiceText[] = [
     navText: "AI agentlər, çatbotlar və ağıllı avtomatlaşdırma",
     tagline: "Biznes proseslərinizi ağıllı avtomatlaşdırma ilə sürətləndirin.",
     excerpt:
-      "Azərbaycan dilini anlayan AI agentlər, sənəd emalı, bilik bazası üzərində axtarış və proqnozlaşdırıcı analitika — real gəlir gətirən süni intellekt inteqrasiyaları.",
+      "Azərbaycan dilini anlayan AI agentlər, sənəd emalı, bilik bazası üzərində axtarış və proqnozlaşdırıcı analitika — biznes məqsədinə bağlı süni intellekt inteqrasiyaları.",
     intro:
-      "Süni intellekt artıq gələcəyin texnologiyası deyil — rəqiblərinizin bu gün istifadə etdiyi alətdir. Biz şirkətinizin məlumatları və prosesləri üzərində işləyən, təhlükəsiz və ölçülə bilən AI həlləri qururuq. Hər layihəyə investisiyanın geri dönüşünü hesablamaqla başlayırıq, sonra isə kiçik, sürətli pilotla dəyəri sübut edirik.",
+      "Süni intellekt artıq gələcəyin texnologiyası deyil — bu gün gündəlik işdə istifadə olunan alətdir. Biz şirkətinizin məlumatları və prosesləri üzərində işləyən, təhlükəsiz və ölçülə bilən AI həlləri qururuq. Hər layihəyə gözlənilən faydanı müəyyən etməklə başlayır, sonra kiçik pilotla dəyəri yoxlayırıq.",
     metaTitle: "Süni intellekt həlləri — AI agentlər və çatbotlar biznes üçün",
     metaDescription:
       "Biznes üçün süni intellekt həlləri: Azərbaycan dilində AI çatbotlar, sənəd emalı, RAG bilik bazaları və proses avtomatlaşdırılması. Pilot layihə ilə başlayın.",
@@ -222,43 +213,37 @@ export const services: ServiceText[] = [
         text: "Keyfiyyətə nəzarət, obyektlərin tanınması və video analitika həlləri.",
       },
     ],
-    benefits: [
-      { value: "−60%", label: "Müştəri dəstəyi xərclərində azalma" },
-      { value: "24/7", label: "Fasiləsiz işləyən AI agentlər" },
-      { value: "10×", label: "Sənəd emalında sürət" },
-    ],
     process: [
-      { title: "AI auditi", text: "Avtomatlaşdırma üçün ən yüksək ROI verən prosesləri və məlumat mənbələrini müəyyən edirik.", duration: "1 həftə" },
-      { title: "Pilot", text: "Real məlumatlarla 3–4 həftəlik pilot qurur, dəqiqliyi və dəyəri ölçürük.", duration: "3–4 həftə" },
-      { title: "İnteqrasiya", text: "Həlli mövcud sistemlərinizə təhlükəsiz şəkildə inteqrasiya edirik.", duration: "3–6 həftə" },
-      { title: "Monitorinq", text: "Keyfiyyət, xərc və istifadəçi rəyini izləyən idarəetmə paneli qururuq.", duration: "1 həftə" },
-      { title: "Təkmilləşdirmə", text: "Modelləri yeni məlumatlarla davamlı olaraq yaxşılaşdırırıq.", duration: "Davamlı" },
+      { title: "AI auditi", text: "Avtomatlaşdırma üçün ən çox fayda verə biləcək prosesləri və məlumat mənbələrini müəyyən edirik." },
+      { title: "Pilot", text: "Real məlumatlarla kiçik pilot qurur, dəqiqliyi və dəyəri ölçürük." },
+      { title: "İnteqrasiya", text: "Həlli mövcud sistemlərinizə təhlükəsiz şəkildə inteqrasiya edirik." },
+      { title: "Monitorinq", text: "Keyfiyyət, xərc və istifadəçi rəyini izləyən idarəetmə paneli qururuq." },
+      { title: "Təkmilləşdirmə", text: "Həlli yeni məlumatlar və rəylər əsasında davamlı yaxşılaşdırırıq." },
     ],
     deliverables: [
-      "AI imkanlarının auditi və ROI hesablaması",
+      "AI imkanlarının auditi və fayda hesablaması",
       "Pilot həll və dəqiqlik hesabatı",
       "İstehsal üçün hazır AI xidməti",
       "Mövcud sistemlərlə inteqrasiya",
       "Monitorinq və keyfiyyət paneli",
       "Məlumat təhlükəsizliyi siyasəti",
     ],
-    pricing: { from: "4 000 AZN", timeline: "4–12 həftə" },
     faqs: [
       {
         q: "AI çatbot Azərbaycan dilini yaxşı anlayırmı?",
-        a: "Bəli. Müasir dil modelləri Azərbaycan dilində yüksək keyfiyyətlə işləyir. Biz əlavə olaraq sizin terminologiyanız və tez-tez verilən suallarınız əsasında sistemi tənzimləyir, cavabları real dialoqlar üzərində test edirik.",
+        a: "Müasir dil modelləri Azərbaycan dilində işləyə bilir. Biz sistemi sizin terminologiyanız və tez-tez verilən suallarınız əsasında tənzimləyir, cavabları real dialoq nümunələri üzərində yoxlayırıq.",
       },
       {
         q: "Şirkət məlumatlarımız təhlükəsiz qalacaqmı?",
-        a: "Məlumatlarınız modellərin öyrədilməsinə istifadə olunmur. Ehtiyac olduqda həlli öz serverlərinizdə və ya yerli bulud infrastrukturunda yerləşdiririk, giriş hüquqlarını rollar üzrə idarə edirik.",
+        a: "Məlumatların harada saxlanılacağını və necə emal ediləcəyini layihənin əvvəlində birlikdə müəyyən edirik. Ehtiyac olduqda həll öz serverlərinizdə yerləşdirilə, giriş hüquqları isə rollar üzrə idarə oluna bilər.",
       },
       {
         q: "Hansı AI modellərindən istifadə edirsiniz?",
         a: "Tapşırığa görə OpenAI, Anthropic Claude və açıq mənbəli modellər arasında seçim edirik. Keyfiyyət, sürət və xərc balansını pilot mərhələsində ölçərək qərar veririk.",
       },
       {
-        q: "AI layihəsinin geri dönüşünü necə ölçürsünüz?",
-        a: "Hər layihədən əvvəl əsas göstəriciləri — cavab müddəti, avtomatik həll olunan sorğuların payı, əməliyyat xərcləri — müəyyən edir və pilotdan sonra real nəticələri hesabatda təqdim edirik.",
+        q: "AI layihəsinin faydasını necə ölçürsünüz?",
+        a: "Layihədən əvvəl əsas göstəriciləri — cavab müddəti, avtomatik həll olunan sorğuların payı, əməliyyat xərcləri — birlikdə müəyyən edir və pilotdan sonra faktiki nəticələri hesabatda təqdim edirik.",
       },
     ],
   },
@@ -272,7 +257,7 @@ export const services: ServiceText[] = [
     excerpt:
       "Satış, anbar, maliyyə və insan resursları proseslərini birləşdirən fərdi CRM və ERP sistemləri — Excel cədvəllərinin yerinə sizin iş axınınıza uyğun platforma.",
     intro:
-      "Hazır proqramlar biznesinizi öz şablonlarına uyğunlaşdırmağa məcbur edir. Biz isə əksinə — sistemi sizin proseslərinizə uyğun qururuq. Satışdan anbara, maliyyədən hesabatlara qədər bütün məlumatlar bir yerdə toplanır, rəhbərlik qərarları isə təxminlərə deyil, real vaxt rejimində yenilənən rəqəmlərə əsaslanır.",
+      "Hazır proqramlar biznesinizi öz şablonlarına uyğunlaşdırmağa məcbur edir. Biz isə əksinə — sistemi sizin proseslərinizə uyğun qururuq. Satışdan anbara, maliyyədən hesabatlara qədər məlumatlar bir yerdə toplanır, rəhbərlik qərarları isə real vaxt rejimində yenilənən rəqəmlərə əsaslanır.",
     metaTitle: "CRM və ERP sistemlərinin hazırlanması — fərdi biznes sistemləri",
     metaDescription:
       "Fərdi CRM və ERP sistemlərinin hazırlanması: satış hunisi, anbar, maliyyə, HR, 1C və bank inteqrasiyaları, BI hesabatlar. Biznesinizi vahid sistemdən idarə edin.",
@@ -309,17 +294,12 @@ export const services: ServiceText[] = [
         text: "Sistemə ofisdən, evdən və ya səfərdən — istənilən cihazdan təhlükəsiz giriş.",
       },
     ],
-    benefits: [
-      { value: "+30%", label: "Satış komandasının məhsuldarlığı" },
-      { value: "−45%", label: "Manual əməliyyatlarda azalma" },
-      { value: "100%", label: "Real vaxt rejimində hesabatlılıq" },
-    ],
     process: [
-      { title: "Proses xəritəsi", text: "Şöbələrlə görüşür, mövcud iş axınlarını və problemli nöqtələri sənədləşdiririk.", duration: "2 həftə" },
-      { title: "Arxitektura", text: "Modulları, məlumat strukturunu və inteqrasiyaları layihələndiririk.", duration: "1–2 həftə" },
-      { title: "Mərhələli inkişaf", text: "Ən kritik moduldan başlayaraq sistemi mərhələlərlə istifadəyə veririk.", duration: "8–16 həftə" },
-      { title: "Miqrasiya və təlim", text: "Köhnə məlumatları köçürür, hər şöbə üçün praktiki təlimlər keçirik.", duration: "2 həftə" },
-      { title: "Dəstək", text: "SLA əsasında texniki dəstək və yeni modulların inkişafını davam etdiririk.", duration: "Davamlı" },
+      { title: "Proses xəritəsi", text: "Şöbələrlə görüşür, mövcud iş axınlarını və problemli nöqtələri sənədləşdiririk." },
+      { title: "Arxitektura", text: "Modulları, məlumat strukturunu və inteqrasiyaları layihələndiririk." },
+      { title: "Mərhələli inkişaf", text: "Ən kritik moduldan başlayaraq sistemi mərhələlərlə istifadəyə veririk." },
+      { title: "Miqrasiya və təlim", text: "Köhnə məlumatları köçürür, hər şöbə üçün praktiki təlimlər keçirik." },
+      { title: "Dəstək", text: "Razılaşdırılmış şərtlərlə texniki dəstək və yeni modulların inkişafını davam etdiririk." },
     ],
     deliverables: [
       "Proses xəritəsi və texniki tapşırıq",
@@ -327,25 +307,24 @@ export const services: ServiceText[] = [
       "1C, bank və digər inteqrasiyalar",
       "BI panellər və avtomatik hesabatlar",
       "Məlumat miqrasiyası",
-      "Təlim, sənədləşmə və SLA dəstəyi",
+      "Təlim və sənədləşmə",
     ],
-    pricing: { from: "8 000 AZN", timeline: "10–20 həftə" },
     faqs: [
       {
         q: "Hazır CRM əvəzinə fərdi sistem niyə daha yaxşıdır?",
-        a: "Hazır sistemlər ümumi şablonlara əsaslanır və hər istifadəçi üçün aylıq ödəniş tələb edir. Fərdi sistem isə tam olaraq sizin proseslərinizə uyğun qurulur, sizə məxsus olur və biznes böyüdükcə əlavə xərc olmadan genişlənir.",
+        a: "Hazır sistemlər ümumi şablonlara əsaslanır və çox vaxt hər istifadəçi üçün aylıq ödəniş tələb edir. Fərdi sistem isə sizin proseslərinizə uyğun qurulur, sizə məxsus olur və biznes böyüdükcə genişləndirilə bilər.",
       },
       {
         q: "1C və bank sistemləri ilə inteqrasiya mümkündür?",
-        a: "Bəli. 1C, yerli bankların API-ləri, e-qaimə sistemi, IP telefoniya və mesajlaşma platformaları ilə inteqrasiya təcrübəmiz var.",
+        a: "Bəli. 1C, bankların API-ləri, e-qaimə sistemi, IP telefoniya və mesajlaşma platformaları ilə inteqrasiya qurmaq mümkündür. Konkret sistemlərin imkanlarını tanışlıq mərhələsində yoxlayırıq.",
       },
       {
         q: "Sistemi mərhələlərlə tətbiq etmək olar?",
-        a: "Bəli, və biz məhz bunu tövsiyə edirik. Ən çox dəyər verən moduldan başlayırıq — adətən CRM və ya anbar — və 6–8 həftəyə ilk nəticələri görürsünüz.",
+        a: "Bəli, və biz məhz bunu tövsiyə edirik. Ən çox dəyər verən moduldan başlayırıq — adətən CRM və ya anbar — və sistemi addım-addım genişləndiririk.",
       },
       {
         q: "Köhnə məlumatlarımız itməyəcək?",
-        a: "Excel, 1C və ya köhnə sistemlərdəki bütün məlumatları yoxlayaraq köçürür, miqrasiyadan sonra hər şöbə ilə birlikdə doğruluğunu təsdiqləyirik.",
+        a: "Excel, 1C və ya köhnə sistemlərdəki məlumatları yoxlayaraq köçürür, miqrasiyadan sonra hər şöbə ilə birlikdə doğruluğunu təsdiqləyirik.",
       },
     ],
   },

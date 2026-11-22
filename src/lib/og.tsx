@@ -69,7 +69,7 @@ export async function renderOg({
             <rect x="0" y="22" width="18" height="18" rx="5" fill="#0b0b10" />
             <path d="M22 22H40A18 18 0 0 1 22 40Z" fill={accent} />
           </svg>
-          <span style={{ fontSize: 38, fontWeight: 700, letterSpacing: -2 }}>naxis</span>
+          <span style={{ fontSize: 38, fontWeight: 700, letterSpacing: -2 }}>{siteConfig.name.toLowerCase()}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 940 }}>
@@ -81,7 +81,8 @@ export async function renderOg({
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 22, color: "#6e6e79", fontWeight: 500 }}>
-          <span>{siteConfig.url.replace(/^https?:\/\//, "")}</span>
+          {/* Print the domain only once the confirmed domain is configured (NEXT_PUBLIC_SITE_URL). */}
+          <span>{siteConfig.hasConfirmedDomain ? siteConfig.url.replace(/^https?:\/\//, "") : siteConfig.name}</span>
           <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#10b981" }} />
             Web · Mobile · AI · CRM/ERP

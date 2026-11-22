@@ -50,11 +50,6 @@ export type IconName =
   | "sparkles"
   | "lightbulb";
 
-export interface Stat {
-  value: string;
-  label: string;
-}
-
 export interface Step {
   title: string;
   text: string;
@@ -91,57 +86,81 @@ export interface ServiceText {
   metaDescription: string;
   highlights: string[];
   features: { icon: IconName; title: string; text: string }[];
-  benefits: Stat[];
   process: Step[];
   deliverables: string[];
-  pricing: { from: string; timeline: string };
   faqs: Faq[];
 }
 
 export type Service = ServiceMeta & ServiceText;
 
-/* ───────────────────────── Projects ───────────────────────── */
+/* ───────────────────────── Demo websites ───────────────────────── */
 
-export type ProjectVisualKind = "web-shop" | "web-estate" | "dashboard" | "mobile-health" | "mobile-fitness" | "ai-chat";
+/**
+ * Original sample websites made by Envo for common industries. They are
+ * always labelled as demos and are never presented as client work.
+ */
+export type DemoId = "cafe" | "beauty" | "auto" | "dental";
 
-export interface ProjectMeta {
-  id: string;
-  service: ServiceId;
-  year: number;
-  featured: boolean;
+export type DemoIcon = "cafe" | "beauty" | "auto" | "dental";
+
+export interface DemoMeta {
+  id: DemoId;
   order: number;
-  stack: string[];
-  visual: {
-    kind: ProjectVisualKind;
-    /** Brand color of the (fictional) client. */
+  icon: DemoIcon;
+  /** `dark` renders the sample site on a dark background. */
+  scheme: "light" | "dark";
+  palette: {
+    /** Primary brand colour of the sample business. */
     brand: string;
-    /** Soft background behind the mockup. */
+    /** Text colour used on top of `brand`. */
+    onBrand: string;
+    /** Page background. */
     surface: string;
-    /** Darker ink used inside the mockup. */
+    /** Secondary background for cards and bands. */
+    soft: string;
+    /** Main text colour. */
     ink: string;
   };
 }
 
-export interface ProjectText {
-  id: string;
+export interface DemoText {
+  id: DemoId;
   slug: string;
-  client: string;
-  title: string;
+  /** Industry name shown on cards, e.g. "Kafe və restoran". */
   industry: string;
-  location: string;
-  duration: string;
-  excerpt: string;
+  /** Name of the fictional sample business. */
+  brand: string;
+  /** Short card copy: what such a site can show. */
+  cardText: string;
+  /** Feature chips on the card. */
+  features: string[];
   metaDescription: string;
-  /** Headline result shown on cards, e.g. "+64% online sales". */
-  highlight: string;
-  challenge: string;
-  solution: string;
-  approach: string[];
-  results: Stat[];
-  testimonial?: { quote: string; author: string; role: string };
+  site: {
+    nav: { offer: string; booking: string; visit: string };
+    eyebrow: string;
+    /** Hero headline; *asterisks* mark the accent words. */
+    title: string;
+    text: string;
+    primaryCta: string;
+    secondaryCta: string;
+    /** Small floating labels in the hero artwork. */
+    artChips: [string, string];
+    highlights: { title: string; text: string }[];
+    offerTitle: string;
+    offerText: string;
+    offers: { name: string; text: string; tag?: string }[];
+    booking: {
+      title: string;
+      text: string;
+      groups: { label: string; options: string[] }[];
+      submit: string;
+    };
+    visitTitle: string;
+    visitText: string;
+  };
 }
 
-export type Project = ProjectMeta & ProjectText;
+export type Demo = DemoMeta & DemoText;
 
 /* ───────────────────────── Blog ───────────────────────── */
 
@@ -159,7 +178,6 @@ export type PostCategory = "web" | "mobile" | "ai" | "crm" | "strategy";
 export interface PostMeta {
   id: string;
   category: PostCategory;
-  author: string;
   date: string;
   updated?: string;
   featured?: boolean;
@@ -178,29 +196,11 @@ export interface PostText {
 
 export type Post = PostMeta & PostText & { readingMinutes: number; categoryLabel: string };
 
-/* ───────────────────────── Team ───────────────────────── */
-
-export interface TeamMeta {
-  id: string;
-  hue: number;
-  linkedin?: string;
-}
-
-export interface TeamText {
-  id: string;
-  name: string;
-  role: string;
-  bio: string;
-}
-
-export type TeamMember = TeamMeta & TeamText;
-
 /* ───────────────────────── Locale bundle ───────────────────────── */
 
 export interface LocaleContent {
   services: ServiceText[];
-  projects: ProjectText[];
+  demos: DemoText[];
   posts: PostText[];
-  team: TeamText[];
   postCategories: Record<PostCategory, string>;
 }

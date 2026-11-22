@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowRight, Check, Loader2, Lock } from "lucide-react";
+import { ArrowRight, Check, Info, Loader2, Lock } from "lucide-react";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { EASE_OUT_EXPO } from "@/components/motion/reveal";
 import { submitLead } from "@/lib/leads";
@@ -21,6 +21,8 @@ export interface ContactFormLabels {
   phonePlaceholder: string;
   company: string;
   companyPlaceholder: string;
+  topic: string;
+  industry: string;
   service: string;
   budget: string;
   timeline: string;
@@ -32,6 +34,7 @@ export interface ContactFormLabels {
   successTitle: string;
   successText: string;
   again: string;
+  disabled: string;
   privacy: string;
   errors: { required: string; email: string; phone: string; consent: string; generic: string };
 }
@@ -41,6 +44,8 @@ type Values = {
   email: string;
   phone: string;
   company: string;
+  topic: string;
+  industry: string;
   service: string;
   budget: string;
   timeline: string;
@@ -48,7 +53,19 @@ type Values = {
   consent: boolean;
 };
 
-const empty: Values = { name: "", email: "", phone: "", company: "", service: "", budget: "", timeline: "", message: "", consent: false };
+const empty: Values = {
+  name: "",
+  email: "",
+  phone: "",
+  company: "",
+  topic: "",
+  industry: "",
+  service: "",
+  budget: "",
+  timeline: "",
+  message: "",
+  consent: false,
+};
 
 function validate(v: Values, e: ContactFormLabels["errors"]) {
   const errors: Partial<Record<keyof Values, string>> = {};
@@ -61,36 +78,52 @@ function validate(v: Values, e: ContactFormLabels["errors"]) {
 }
 
 /**
- * Lead form — validated on the client, submitted through `submitLead()`
- * (`src/lib/leads.ts`) which is the single place to plug in a backend/CRM.
+ * Project brief form — validated on the client and delivered by the
+ * `submitLead` Server Action (`src/lib/leads.ts`). When lead delivery is not
+ * configured (`enabled` is false) the form stays visible but cannot be sent.
+ *
+ * Query params pre-select answers, e.g. `?service=web&request=demo&industry=cafe`
+ * (hero planner, service pages and the "demo for my business" buttons).
  */
 export function ContactForm({
   labels,
+  topics,
+  industries,
   services,
   budgets,
   timelines,
   locale,
+  enabled,
 }: {
   labels: ContactFormLabels;
+  topics: Option[];
+  industries: Option[];
   services: Option[];
   budgets: Option[];
   timelines: Option[];
   locale: string;
+  enabled: boolean;
 }) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const noticeId = useId();
 
-  // Prefill from the hero planner / service CTAs (?service=web&budget=b2&timeline=t3).
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const pick = (key: "service" | "budget" | "timeline", list: Option[]) => {
+    const pick = (key: string, list: Option[]) => {
       const value = params.get(key);
       return value && list.some((o) => o.value === value) ? value : "";
     };
-    const prefill = { service: pick("service", services), budget: pick("budget", budgets), timeline: pick("timeline", timelines) };
-    if (prefill.service || prefill.budget || prefill.timeline) setValues((v) => ({ ...v, ...prefill }));
-  }, [services, budgets, timelines]);
+    const prefill = {
+      topic: pick("request", topics),
+      industry: pick("industry", industries),
+      service: pick("service", services),
+      budget: pick("budget", budgets),
+      timeline: pick("timeline", timelines),
+    };
+    if (Object.values(prefill).some(Boolean)) setValues((v) => ({ ...v, ...prefill }));
+  }, [topics, industries, services, budgets, timelines]);
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -99,6 +132,7 @@ export function ContactForm({
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!enabled) return;
     const found = validate(values, labels.errors);
     setErrors(found);
     if (Object.keys(found).length) {
@@ -107,8 +141,13 @@ export function ContactForm({
       return;
     }
     setStatus("sending");
-    const ok = await submitLead({ ...values, locale, source: "contact-page" }).catch(() => false);
-    setStatus(ok ? "done" : "error");
+    const result = await submitLead({
+      ...values,
+      industry: values.topic === "demo" ? values.industry : "",
+      locale,
+      source: "contact-page",
+    }).catch(() => ({ ok: false }));
+    setStatus(result.ok ? "done" : "error");
   }
 
   return (
@@ -146,6 +185,23 @@ export function ContactForm({
           </m.div>
         ) : (
           <m.form key="form" exit={{ opacity: 0, y: -10 }} onSubmit={onSubmit} noValidate className="space-y-7">
+            <ChipGroup label={labels.topic} name="topic" options={topics} value={values.topic} onChange={(v) => set("topic", v)} />
+
+            <AnimatePresence initial={false}>
+              {values.topic === "demo" && (
+                <m.div
+                  key="industry"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+                  className="overflow-hidden"
+                >
+                  <ChipGroup label={labels.industry} name="industry" options={industries} value={values.industry} onChange={(v) => set("industry", v)} />
+                </m.div>
+              )}
+            </AnimatePresence>
+
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={labels.name} error={errors.name} required>
                 {(id, describedBy) => (
@@ -205,11 +261,19 @@ export function ContactForm({
               </p>
             )}
 
+            {!enabled && (
+              <p id={noticeId} className="flex items-start gap-3 rounded-2xl bg-mist px-4 py-3 text-sm text-body ring-1 ring-line">
+                <Info className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden="true" />
+                {labels.disabled}
+              </p>
+            )}
+
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                disabled={status === "sending"}
-                className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent-strong pl-7 pr-2 font-medium text-white shadow-glow transition hover:bg-accent-hover disabled:opacity-70"
+                disabled={!enabled || status === "sending"}
+                aria-describedby={!enabled ? noticeId : undefined}
+                className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent-strong pl-7 pr-2 font-medium text-white shadow-glow transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
               >
                 {status === "sending" ? labels.sending : labels.submit}
                 <span className="grid size-10 place-items-center rounded-full bg-white/20">

@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
-import { getPosts, getProjects, getServices, getSlugsFor } from "@/content";
+import { getPosts, getServices, getSlugsFor } from "@/content";
 import { defaultLocale, localeMeta, locales, type Locale } from "@/i18n/config";
 import { alternatesFor, sectionKeys, type RouteKey } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/utils";
 
-/** Multilingual sitemap with hreflang alternates for every URL. */
+/**
+ * Multilingual sitemap with hreflang alternates for every URL.
+ * Individual demo websites are `noindex` (fictional sample businesses) and are
+ * left out; the demo gallery itself is listed.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = getPosts(defaultLocale)[0]?.date ?? "2026-01-01";
 
@@ -28,15 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...sectionKeys.flatMap((section) =>
       entry(section, {
         lastModified: latestPost,
-        priority: section === "services" ? 0.9 : 0.7,
+        priority: section === "services" || section === "demos" ? 0.9 : 0.7,
         changeFrequency: section === "blog" ? "weekly" : "monthly",
       }),
     ),
     ...getServices(defaultLocale).flatMap((s) =>
       entry("services", { slugs: getSlugsFor("services", s.id), lastModified: latestPost, priority: 0.9, changeFrequency: "monthly" }),
-    ),
-    ...getProjects(defaultLocale).flatMap((p) =>
-      entry("projects", { slugs: getSlugsFor("projects", p.id), lastModified: `${p.year}-12-01`, priority: 0.6, changeFrequency: "yearly" }),
     ),
     ...getPosts(defaultLocale).flatMap((p) =>
       entry("blog", { slugs: getSlugsFor("blog", p.id), lastModified: p.updated ?? p.date, priority: 0.6, changeFrequency: "monthly" }),

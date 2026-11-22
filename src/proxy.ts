@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, type Locale } from "./i18n/config";
-import { sectionFromAnySegment, sectionSegments, type SectionKey } from "./i18n/routing";
+import { legacyPortfolioSegments, sectionFromAnySegment, sectionSegments, type SectionKey } from "./i18n/routing";
 import { getSlugMap } from "./content";
 
 /** slug (any locale) → all localized slugs of that item, per section. */
@@ -18,6 +18,7 @@ const slugIndex: Partial<Record<SectionKey, Map<string, Record<Locale, string>>>
  *  - `/en/services/...`    → served as-is
  *  - `/ru/uslugi/...`      → rewrite to `/ru/services/...`
  *  - `/az/...`, `/services` (in az), `/ru/services` → 308 to the canonical localized URL
+ *  - `/layiheler/...`, `/en/projects/...` (former portfolio) → 307 to the demo gallery
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -32,6 +33,17 @@ export function proxy(request: NextRequest) {
   }
 
   const [segment, ...rest] = parts;
+
+  // The portfolio is hidden until there is confirmed client work: old portfolio
+  // and case-study URLs go to the demo gallery (temporary, so it can return).
+  if (segment && (legacyPortfolioSegments as readonly string[]).includes(segment)) {
+    const url = request.nextUrl.clone();
+    const prefix = locale === defaultLocale ? "" : `/${locale}`;
+    url.pathname = `${prefix}/${sectionSegments.demos[locale]}`;
+    url.search = "";
+    return NextResponse.redirect(url, 307);
+  }
+
   let section: SectionKey | undefined;
   let canonicalSegment = segment;
 

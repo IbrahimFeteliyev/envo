@@ -112,21 +112,3 @@ export function PostCover({ cover, className, label }: { cover: PostMeta["cover"
     </div>
   );
 }
-
-/** Abstract geometric portrait used until real team photos are added. */
-export function TeamPortrait({ name, hue, className, initials: showInitials = true }: { name: string; hue: number; className?: string; initials?: boolean }) {
-  const initials = name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
-  const c1 = `hsl(${hue} 85% 62%)`;
-  const c2 = `hsl(${(hue + 40) % 360} 80% 92%)`;
-  return (
-    <div aria-hidden="true" className={cn("relative isolate overflow-hidden", className)} style={{ background: c2 }}>
-      <div className="absolute -bottom-[18%] left-1/2 h-[62%] w-[78%] -translate-x-1/2 rounded-t-full" style={{ background: `linear-gradient(180deg, ${c1}, hsl(${hue} 60% 40%))` }} />
-      <div className="absolute left-1/2 top-[18%] size-[34%] -translate-x-1/2 rounded-full" style={{ background: `radial-gradient(circle at 35% 30%, #fff, ${c1} 60%, hsl(${hue} 60% 38%))` }} />
-      {showInitials && <span className="absolute bottom-3 right-4 font-mono text-xs font-medium tracking-widest text-ink/50">{initials}</span>}
-    </div>
-  );
-}

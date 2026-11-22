@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { LogoMark } from "@/components/brand/logo";
+import { siteConfig } from "@/config/site";
 import { localeMeta, locales } from "@/i18n/config";
 import { href } from "@/i18n/routing";
 import "./globals.css";
@@ -8,7 +9,7 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "404 — Naxis",
+  title: `404 — ${siteConfig.name}`,
   description: "Səhifə tapılmadı · Page not found · Страница не найдена",
   robots: { index: false, follow: true },
 };

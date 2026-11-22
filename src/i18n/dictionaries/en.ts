@@ -3,37 +3,41 @@ import type { Dictionary } from "./az";
 /**
  * English UI dictionary.
  * Words wrapped in *asterisks* are rendered as the italic serif accent.
+ *
+ * Copy rule: no figures, client names, reviews, ratings, prices, timeframes or
+ * contact details that Envo has not confirmed.
  */
 const en: Dictionary = {
   meta: {
-    siteTitle: "Naxis — Web Development, Mobile Apps, AI & CRM | Baku",
-    titleTemplate: "%s | Naxis",
+    siteTitle: "Envo — Websites, Mobile Apps, AI & CRM/ERP Solutions",
+    titleTemplate: "%s | Envo",
     siteDescription:
-      "Naxis is a technology studio in Baku: website development, mobile apps, AI solutions and CRM/ERP systems. We carry your business into its digital future.",
+      "Envo is a digital agency. We build websites, mobile apps, AI solutions and CRM/ERP systems.",
     keywords: [
       "website development",
-      "web development Baku",
+      "custom website",
+      "demo website",
       "mobile app development",
       "AI solutions for business",
       "AI chatbot",
       "CRM system",
       "ERP system",
-      "IT company Baku",
+      "digital agency",
     ],
     home: {
-      title: "Naxis — Web Development, Mobile Apps, AI & CRM | Baku",
+      title: "Envo — Websites, Mobile Apps, AI & CRM/ERP Solutions",
       description:
-        "A premium technology studio in Baku: website development, iOS and Android apps, AI agents and custom CRM/ERP systems. Book a free consultation.",
+        "Envo is a digital agency that builds websites, iOS and Android apps, AI solutions and custom CRM/ERP systems. Browse demo websites for your industry.",
     },
     services: {
       title: "Services — Web, Mobile, AI & CRM/ERP Development",
       description:
-        "Website development, mobile apps, AI solutions and CRM/ERP systems. End-to-end digital services, from strategy through to ongoing support.",
+        "Website development, mobile apps, AI solutions and CRM/ERP systems. Digital services from strategy through to support.",
     },
-    projects: {
-      title: "Projects — Portfolio & Case Studies",
+    demos: {
+      title: "Demo Websites — Café, Beauty Salon, Auto Service & Dental Clinic",
       description:
-        "Selected work by Naxis: digital products delivering measurable results in e-commerce, banking, healthcare, logistics and real estate.",
+        "Demo websites Envo has created for different industries. See what your website could look like and request a demo for your business.",
     },
     blog: {
       title: "Blog — Technology, Design & Business",
@@ -41,21 +45,20 @@ const en: Dictionary = {
         "Practical articles and guides on web development, mobile apps, artificial intelligence and digital transformation.",
     },
     about: {
-      title: "About Us — A Technology Studio in Baku",
+      title: "About Us — Envo Digital Agency",
       description:
-        "Since 2018, Naxis and its team of 40+ specialists have built digital products for clients in 12 countries. Meet our story, values and team.",
+        "Envo is a digital agency that builds websites, mobile apps, AI solutions and CRM/ERP systems. Our services and how we work.",
     },
     contact: {
       title: "Contact — Let’s Discuss Your Project",
-      description:
-        "Contact Naxis: tell us about your project and we’ll reply within 24 hours. 90A Nizami St, Baku. Phone, email and WhatsApp.",
+      description: "Contact Envo: send a project inquiry or request a demo website for your business.",
     },
   },
 
   nav: {
     home: "Home",
     services: "Services",
-    projects: "Projects",
+    demos: "Demos",
     about: "About",
     blog: "Blog",
     contact: "Contact",
@@ -66,46 +69,31 @@ const en: Dictionary = {
     skipToContent: "Skip to main content",
     allServices: "All services",
     megaTitle: "Have a project in mind?",
-    megaText: "Let’s turn your idea into a technical plan in a free 45-minute consultation.",
-    megaCta: "Book a consultation",
+    megaText: "Tell us about it in a few sentences — and let’s turn your idea into a clear plan together.",
+    megaCta: "Send an inquiry",
     getInTouch: "Get in touch",
   },
 
   cta: {
     startProject: "Start a project",
     discussProject: "Let’s discuss your project",
-    viewWork: "See our work",
     viewAll: "View all",
     learnMore: "Learn more",
     readArticle: "Read article",
-    viewCase: "View case study",
     getQuote: "Get a quote",
     contactUs: "Contact us",
-    allProjects: "All projects",
     allPosts: "All articles",
     allServices: "All services",
     view: "View",
+    viewDemo: "View demo",
+    viewDemos: "View demo websites",
+    requestDemo: "Request a demo for my business",
   },
 
   common: {
     minRead: "min read",
-    readingTime: "Reading time",
-    published: "Published",
-    author: "Author",
-    client: "Client",
-    industry: "Industry",
-    service: "Service",
-    year: "Year",
-    duration: "Duration",
-    location: "Location",
-    all: "All",
-    startingFrom: "Starting from",
-    from: "",
-    timeline: "Timeline",
-    tech: "Tech stack",
     breadcrumb: "Breadcrumb",
-    projectsCount: "projects",
-    rating: "client satisfaction",
+    all: "All",
   },
 
   form: {
@@ -130,9 +118,8 @@ const en: Dictionary = {
       titleLine1: "Your digital future,",
       titleLine2: "*masterfully* built.",
       subtitle:
-        "Naxis is a technology studio based in Baku. We take businesses to the next level with websites, mobile apps, AI solutions and CRM/ERP systems.",
-      proof: "120+ projects",
-      scroll: "Scroll down",
+        "Envo is a digital agency. We take businesses to the next level with websites, mobile apps, AI solutions and CRM/ERP systems.",
+      demosLink: "See demo websites for your industry",
     },
     starter: {
       aria: "Project planner",
@@ -143,150 +130,132 @@ const en: Dictionary = {
       timeline: "Timeline",
       timelinePlaceholder: "When should we start?",
       submit: "Get a quote",
-      note: "Average response time — 2 hours",
     },
     stage: {
-      url: "kehreba.az",
+      url: "yourbrand.com",
+      shopBrand: "Your Brand",
       shopTitle: "Autumn collection",
       shopCta: "Add to cart",
-      chatTitle: "Bulud AI",
+      chatTitle: "AI assistant",
       chatOnline: "Online",
-      chatUser: "How can I raise my card limit?",
-      chatBot: "In the mobile app, go to “Cards” and tap “Change limit”. Shall I open it for you?",
+      chatUser: "When will my order arrive?",
+      chatBot: "Your order is on its way. Shall I send you the tracking link?",
       chatInput: "Type a message…",
       crmTitle: "Sales pipeline",
       crmRevenue: "Monthly revenue",
       appGreeting: "Good morning",
+      appHeading: "My appointments",
       appNext: "Next appointment",
-      appDoctor: "Dr. Gunay Ahmadova",
-      chipConversion: "Conversion",
-      chipSpeed: "Lighthouse",
-      chipAi: "AI agent active",
-    },
-    clients: {
-      title: "Companies that trust us",
+      appDoctor: "Dental check-up",
+      chipLead: "New inquiry",
+      chipLeadValue: "From the website · just now",
+      chipDemo: "Initial demo ready",
+      chipAi: "AI assistant active",
     },
     services: {
       eyebrow: "Services",
       title: "*End-to-end* digital solutions for your business",
       subtitle:
-        "From strategy to design, engineering to support — the entire product cycle under one team.",
+        "From strategy to design, engineering to support — the entire product cycle with one partner.",
     },
-    projects: {
-      eyebrow: "Selected work",
-      title: "Projects with *measurable* results",
+    demos: {
+      eyebrow: "Demo websites",
+      title: "What could your website *look like*?",
       subtitle:
-        "We start every project with a business goal and finish it with numbers. Here’s some of our latest work.",
-    },
-    stats: {
-      eyebrow: "Naxis in numbers",
-      title: "Eight years of turning *ideas* into products",
-      items: [
-        { value: 120, suffix: "+", label: "Projects delivered" },
-        { value: 8, suffix: "", label: "Years of experience" },
-        { value: 40, suffix: "+", label: "Specialists" },
-        { value: 12, suffix: "", label: "Countries served" },
-      ],
-    },
-    why: {
-      eyebrow: "Why Naxis",
-      title: "Not a contractor — a *technology partner*",
-      subtitle: "80% of our clients come back to us for a second project. The reason is simple.",
-      items: [
-        {
-          title: "Focused on business outcomes",
-          text: "We start every project with a measurable goal: sales, leads, time saved. Beautiful design is the means, not the end.",
-        },
-        {
-          title: "A fully transparent process",
-          text: "Live demos every two weeks, an open task board and fixed pricing. The only surprises are pleasant ones.",
-        },
-        {
-          title: "One team, full cycle",
-          text: "Strategists, designers, engineers and AI specialists sit at the same table — no lost context, no delays.",
-        },
-        {
-          title: "International standards",
-          text: "We hold ourselves to the code quality, security and accessibility standards of global product companies.",
-        },
-        {
-          title: "Long-term support",
-          text: "Launch is only the beginning. We grow your product with SLA-backed support and continuous development.",
-        },
-      ],
-      metricLabel: "Client return rate",
-      demoLabel: "Sprint demo",
-      uptimeLabel: "Uptime SLA",
+        "Sample websites Envo has created for different industries. They aren’t client work — they’re demos to help you choose a direction.",
+      moreTitle: "Don’t see your industry here?",
+      moreText: "Tell us about your business — and together we’ll shape the direction of an initial demo for your industry.",
     },
     process: {
       eyebrow: "Process",
-      title: "From idea to *launch*",
-      subtitle: "Clear phases, fixed timelines and your input at every step.",
+      title: "How *we work*",
+      subtitle:
+        "On website projects, we work with an initial demo so you can see the direction before you make a decision.",
+      serviceLink: "Website development",
       steps: [
         {
           title: "Discovery",
-          text: "We research your business goals, users and market. The outcome is a clear product strategy and a technical plan.",
-          duration: "1–2 weeks",
+          text: "We clarify your business, the purpose of the site and your key needs.",
         },
         {
-          title: "Design",
-          text: "We create prototypes, a visual concept and a design system, and test them with real users.",
-          duration: "2–4 weeks",
+          title: "Initial demo",
+          text: "We present a first look at the site, based on the agreed direction.",
         },
         {
-          title: "Development",
-          text: "We build in two-week sprints and show you a working version at the end of each one.",
-          duration: "4–12 weeks",
+          title: "Feedback & revisions",
+          text: "We gather your feedback on the demo and refine the content and layout.",
         },
         {
-          title: "Launch",
-          text: "After performance, security and quality checks, we put the product in your users’ hands.",
-          duration: "1 week",
-        },
-        {
-          title: "Growth",
-          text: "We keep evolving your product with analytics, A/B tests and new features.",
-          duration: "Ongoing",
+          title: "Launch preparation",
+          text: "We complete the agreed work, test it and get it ready to go live.",
         },
       ],
     },
-    testimonials: {
-      eyebrow: "Testimonials",
-      title: "What our partners *say*",
+    why: {
+      eyebrow: "Why Envo",
+      title: "Not a contractor — a *technology partner*",
+      subtitle:
+        "We start every project with your business goal, keep the process transparent and shape the result together with you.",
+      items: [
+        {
+          title: "Focused on business goals",
+          text: "We start every project with a clear goal: inquiries, sales or time saved. Beautiful design isn’t the goal — it’s the means of reaching it.",
+        },
+        {
+          title: "A transparent process",
+          text: "You see the outcome of every stage: from the initial demo to launch, we move forward with your feedback.",
+        },
+        {
+          title: "One partner, four disciplines",
+          text: "We build web, mobile, AI and CRM/ERP solutions under a single plan — with no context lost between separate contractors.",
+        },
+        {
+          title: "Modern standards",
+          text: "We follow modern best practices for code quality, security and accessibility.",
+        },
+        {
+          title: "Support & development",
+          text: "We agree together on the scope and terms of post-launch support and development.",
+        },
+      ],
+      goalsLabel: "Project goal",
+      goals: ["Inquiries", "Online sales", "Time saved"],
+      flow: ["Demo", "Feedback", "Launch"],
     },
     blog: {
       eyebrow: "Blog",
       title: "*Thoughts* on technology and business",
-      subtitle: "Articles and guides drawn from our team’s hands-on experience.",
+      subtitle: "Practical articles and guides on web, mobile, AI and business systems.",
     },
     faq: {
       eyebrow: "FAQ",
       title: "Frequently asked *questions*",
-      subtitle: "Can’t find the answer you need? Write to us — we reply within a few hours.",
+      subtitle: "Can’t find the answer you need? Write to us through the inquiry form.",
+      ask: "Ask a question",
       items: [
         {
-          q: "How is the cost of a project calculated?",
-          a: "Pricing depends on the project’s scope, functionality and timeline. After a discovery call, we send a written, fixed-price proposal broken down into phases — with no hidden costs.",
+          q: "How is the cost of a project determined?",
+          a: "Pricing depends on the project’s scope, functionality and timeline. After the discovery stage, we set out the scope of work, phases and price in a written proposal.",
         },
         {
           q: "How long does a project take?",
-          a: "A landing page takes 2–3 weeks, a corporate website 4–6 weeks, and a mobile app or CRM system 2–4 months. We split large projects into phases and deliver first results fast.",
+          a: "The timeline depends on the scope of work, integrations and how ready your content is. After the discovery stage, we agree on a phased plan and timeline together.",
         },
         {
-          q: "Do you work with international clients?",
-          a: "Yes. We have clients in 12 countries. We work in Azerbaijani, English and Russian and adapt our communication to your time zone.",
+          q: "What is an initial demo?",
+          a: "An initial demo is a first look at your website, based on the agreed direction. It helps you see the site’s structure, style and key sections before you make a final decision. The terms of the demo are agreed separately once you get in touch.",
         },
         {
           q: "Do you provide support after launch?",
-          a: "Yes. Every project includes 3 months of free technical support. After that, we offer SLA-based monthly support and development plans.",
+          a: "Yes. We offer support and development services after launch. The scope and terms of support are agreed separately in the project proposal.",
         },
         {
           q: "Can you upgrade our existing system?",
-          a: "Absolutely. We start with a technical and UX audit, then give you a well-reasoned recommendation: either phased improvements or a rebuild from scratch.",
+          a: "Yes. We start with a technical and UX audit, then give you a well-reasoned recommendation for either phased improvements or a rebuild.",
         },
         {
           q: "Do you sign non-disclosure agreements (NDAs)?",
-          a: "Yes. We can sign an NDA before our first meeting. All code and intellectual property rights are fully transferred to you at the end of the project.",
+          a: "Yes. When needed, we can sign an NDA before discussing the details of your project. Terms covering code and intellectual property rights are set out in the contract.",
         },
       ],
     },
@@ -295,10 +264,10 @@ const en: Dictionary = {
   ctaBlock: {
     eyebrow: "Next step",
     title: "Let’s build your next *big project* together",
-    text: "In a free 45-minute consultation, we’ll listen to your idea and give you an initial proposal covering the technical approach, timeline and budget.",
+    text: "Tell us about your project — we’ll listen to your idea and put together a proposal covering the solution, phases and next steps.",
     primary: "Start a project",
-    secondary: "Message us on WhatsApp",
-    response: "Average response time — 2 hours",
+    secondary: "View demo websites",
+    whatsapp: "Message us on WhatsApp",
   },
 
   servicesPage: {
@@ -306,64 +275,65 @@ const en: Dictionary = {
     title: "*Four disciplines* that grow your business",
     subtitle:
       "Each service is strong on its own; together they form a single digital ecosystem. Your website brings customers in, your app keeps them, AI speeds up your processes — and CRM runs it all.",
-    ecosystem: "One ecosystem",
-    modelsEyebrow: "Engagement",
-    modelsTitle: "Choose how we *work together*",
-    models: [
-      {
-        title: "Fixed-price project",
-        text: "A clear brief with a fixed budget and timeline. Ideal for a new website, app or MVP.",
-        tag: "Most popular",
-      },
-      {
-        title: "Dedicated team",
-        text: "A team of designers, engineers and managers working full-time on your product.",
-        tag: "Built for scale",
-      },
-      {
-        title: "Support & development",
-        text: "SLA-based technical support, monitoring and monthly development hours.",
-        tag: "Long-term",
-      },
-    ],
     stackEyebrow: "Technologies",
     stackTitle: "A reliable, *modern* tech stack",
+    demoEyebrow: "Demo websites",
+    demoTitle: "Thinking about a website? *Start with a demo*",
+    demoText:
+      "Our sample websites for a café, a beauty salon, an auto service and a dental clinic show what your website could look like.",
   },
 
   serviceDetail: {
     featuresEyebrow: "Capabilities",
     featuresTitle: "What we *offer*",
-    benefitsEyebrow: "Results",
-    benefitsTitle: "The results our clients *achieve* on average",
     processEyebrow: "Process",
     processTitle: "How we work, *step by step*",
-    deliverablesTitle: "What you get at the end of the project",
+    deliverablesTitle: "What the project can include",
     stackTitle: "Technologies",
-    relatedEyebrow: "Case studies",
-    relatedTitle: "Our *projects* in this area",
     faqTitle: "Frequently asked *questions*",
     otherServices: "Other services",
-    pricingNote: "The exact price is confirmed after the discovery call.",
+    asideTitle: "Let’s discuss your project",
+    pricingNote: "Price and timeline depend on the project’s scope and are agreed in writing after the discovery stage.",
+    demoEyebrow: "Initial demo",
+    demoTitle: "*See your website* before you decide",
+    demoText:
+      "On website projects, we prepare an initial demo based on the agreed direction. Browse our sample websites by industry, or request a demo for your business.",
   },
 
-  projectsPage: {
-    eyebrow: "Portfolio",
-    title: "*Projects* that speak in numbers",
+  demosPage: {
+    eyebrow: "Demos",
+    title: "*Demo websites* by industry",
     subtitle:
-      "See how we’ve helped companies in banking, retail, healthcare, logistics and real estate grow digitally.",
-    filterLabel: "Filter by service",
+      "Sample websites Envo has created for different industries. Open any demo to explore its sections, features and mobile layout.",
+    note: "All websites on this page are Envo demo samples. They aren’t client work; names, copy and visuals are for illustration only.",
+    ctaTitle: "Want a demo for your business?",
+    ctaText:
+      "In your inquiry, briefly describe your business and what you expect from your website — and we’ll shape the direction of the demo together.",
   },
 
-  projectDetail: {
-    overview: "Overview",
-    challenge: "Challenge",
-    solution: "Solution",
-    approach: "Approach",
-    results: "Results",
-    resultsTitle: "The *results* in numbers",
-    stack: "Tech stack",
-    next: "Next project",
-    gallery: "Screens",
+  demo: {
+    badge: "Demo",
+    label: "Sample website",
+    allDemos: "All demos",
+    envoHome: "Envo home page",
+    cta: "Request a demo for my business",
+    ctaShort: "Request a demo",
+    disclaimer:
+      "This is a demo website created by Envo. The business name, copy and visuals are for illustration only and don’t belong to a real company.",
+    bookingNotice:
+      "Demo mode: this form doesn’t send any requests. We can build a feature like this into a real website for your business.",
+    placeholders: {
+      addressLabel: "Address",
+      address: "Your business address",
+      phoneLabel: "Phone",
+      phone: "Your phone number",
+      hoursLabel: "Opening hours",
+      hours: "Your opening hours",
+    },
+    outroEyebrow: "Envo demo",
+    outroTitle: "A website like this can be built *for your business* too",
+    outroText: "Briefly describe your business in your inquiry — and we’ll define the direction of an initial demo together.",
+    otherDemos: "Other demos",
   },
 
   blogPage: {
@@ -380,78 +350,58 @@ const en: Dictionary = {
     share: "Share",
     copyLink: "Copy link",
     copied: "Copied!",
-    writtenBy: "Written by",
     relatedTitle: "Related *articles*",
     back: "All articles",
     ctaTitle: "Have a project in this area?",
-    ctaText: "Book a free consultation with our experts.",
+    ctaText: "Tell us about your project — and let’s work out the next steps together.",
   },
 
   about: {
     hero: {
       eyebrow: "About us",
-      title: "We weave digital products *like intricate patterns*",
+      title: "We build *digital solutions* for businesses",
       subtitle:
-        "We’re a Baku studio of strategists, designers and engineers. Since 2018, we’ve been helping businesses grow through technology.",
+        "Envo is a digital agency that builds websites, mobile apps, AI solutions and CRM/ERP systems.",
     },
-    word: {
-      term: "naxış",
-      phonetic: "[na·xış]",
-      type: "noun",
-      definition:
-        "Azerbaijani for “pattern”: a whole, harmonious composition woven from thousands of precisely connected elements.",
-    },
-    story: {
-      eyebrow: "Our story",
-      title: "Our name comes from the Azerbaijani *carpet*",
+    intro: {
+      eyebrow: "Who we are",
+      title: "We connect technology to *business goals*",
       paragraphs: [
-        "Master carpet weavers tie thousands of knots with great patience and precision, creating works that are passed down for generations. Each knot is small, but together they tell a complete story.",
-        "We build digital products the same way. Every pixel, every line of code and every decision is part of the larger pattern. Strategy, design, engineering and AI aren’t separate disciplines — together, they create a harmonious experience for your customers.",
-        "What began as a team of three now brings together more than 40 specialists and clients in 12 countries. But our principle hasn’t changed: do fewer things, and do them perfectly.",
+        "Envo covers a business’s digital needs in one place: from a website that attracts customers and a mobile app people use every day, to AI that speeds up processes and a CRM/ERP that brings all your work into a single system.",
+        "We don’t start a project by choosing technology — we start by understanding the business goal. Then we build the solution in phases, together with your feedback.",
+        "On website projects, we prepare an initial demo so you can see the direction before you make a decision — that way, expectations are clear from the start.",
       ],
     },
-    values: {
-      eyebrow: "Our values",
-      title: "The principles that *set us apart*",
+    directions: {
+      eyebrow: "Disciplines",
+      title: "We serve businesses across *four disciplines*",
+      subtitle: "Each discipline works on its own; together, they form a single digital system.",
+    },
+    approach: {
+      eyebrow: "Approach",
+      title: "How we *approach* a project",
       items: [
         {
-          title: "Human-centered design",
-          text: "We test every decision against the needs of real users. Simplicity is the hardest work — and the most valuable.",
+          title: "We start with the goal",
+          text: "The first question isn’t “which technology?” but “what does the business need to achieve?” We choose the solution to fit that goal.",
         },
         {
-          title: "Engineering precision",
-          text: "Clean code, automated tests and well-considered architecture. Fast today, scalable tomorrow.",
+          title: "We show first",
+          text: "Whenever possible, we share a first look or a prototype early on, so decisions are made based on a real example.",
         },
         {
-          title: "Full transparency",
-          text: "Open processes, honest estimates and clear communication at every stage.",
+          title: "Clear communication",
+          text: "We explain the goal, outcome and next step of every stage in plain language.",
         },
         {
-          title: "Long-term partnership",
-          text: "The relationship doesn’t end when the project does. Most of our clients have been with us for years.",
+          title: "Lasting solutions",
+          text: "We build solutions on modern technology that are easy to manage and can be extended later.",
         },
       ],
     },
-    timeline: {
-      eyebrow: "Our journey",
-      title: "From three people to *forty*",
-      items: [
-        { year: "2018", title: "The beginning", text: "Naxis was founded by a team of three in a small office in Baku." },
-        { year: "2020", title: "Going mobile", text: "We launched our mobile team and started working with our first international client." },
-        { year: "2022", title: "Business systems", text: "We opened our CRM/ERP department and successfully delivered our 50th project." },
-        { year: "2024", title: "AI lab", text: "We set up an in-house lab dedicated to Azerbaijani-language AI solutions." },
-        { year: "2026", title: "Today", text: "40+ specialists, 120+ projects and clients in 12 countries." },
-      ],
-    },
-    team: {
-      eyebrow: "Team",
-      title: "The people *behind* Naxis",
-      subtitle: "A leadership team that brings together product thinking, design sensibility and engineering expertise.",
-    },
-    careers: {
-      title: "Join our team",
-      text: "We’re always looking for talented designers and engineers. Send us your CV and portfolio.",
-      cta: "Send your CV",
+    demo: {
+      title: "On website projects, we start with an initial demo",
+      text: "Browse our sample websites for a café, a beauty salon, an auto service and a dental clinic, or request a demo for your business.",
     },
   },
 
@@ -460,19 +410,17 @@ const en: Dictionary = {
       eyebrow: "Contact",
       title: "Let’s *talk*",
       subtitle:
-        "Tell us about your project in a few sentences — we’ll get back to you within 24 hours and set up a free consultation.",
+        "Tell us about your project in a few sentences — we’ll review your inquiry and get in touch for an introductory conversation.",
     },
     channels: {
+      title: "Reach us directly",
       email: "Email",
       phone: "Phone",
       whatsapp: "WhatsApp",
-      whatsappText: "Message us for a quick reply",
+      whatsappText: "Send a message",
       office: "Office",
-      hours: "Office hours",
-      hoursValue: "Mon – Fri, 09:00 – 19:00",
       map: "Open in Maps",
     },
-    address: "90A Nizami St, Baku AZ1010",
     form: {
       title: "Project inquiry",
       subtitle: "You don’t have to fill in every field — what matters most is that you share your idea with us.",
@@ -484,6 +432,13 @@ const en: Dictionary = {
       phonePlaceholder: "+994 50 000 00 00",
       company: "Company",
       companyPlaceholder: "Company name",
+      topic: "Type of inquiry",
+      topicOptions: [
+        { value: "project", label: "Project inquiry" },
+        { value: "demo", label: "A demo for my business" },
+      ],
+      industry: "Your industry",
+      industryOther: "Other industry",
       service: "Service you’re interested in",
       budget: "Estimated budget",
       timeline: "When would you like to start?",
@@ -493,46 +448,48 @@ const en: Dictionary = {
       submit: "Send inquiry",
       sending: "Sending…",
       successTitle: "Thank you!",
-      successText: "We’ve received your inquiry. One of our managers will be in touch within 24 hours.",
+      successText: "We’ve received your inquiry and will be in touch soon.",
       again: "Send another inquiry",
+      disabled: "Online inquiries are currently unavailable.",
       errors: {
         required: "Please fill in this field",
         email: "Please enter a valid email address",
         phone: "Please enter a valid phone number",
         consent: "Please give your consent to continue",
-        generic: "Something went wrong. Please try again.",
+        generic: "We couldn’t send your inquiry. Please try again a little later.",
       },
-      privacy: "Your data is never shared with third parties.",
+      privacy: "Your data is used only to respond to your inquiry.",
     },
     next: {
       title: "What happens after you reach out?",
       steps: [
-        "Our manager gets in touch within 24 hours",
-        "We hold a free 45-minute consultation",
-        "Within a week, we present a technical and financial proposal",
+        "We review your inquiry",
+        "We get in touch for an introductory conversation",
+        "We agree on the next steps together",
       ],
+    },
+    demoCard: {
+      title: "Thinking about a website?",
+      text: "Before you get in touch, browse demo websites for your industry.",
     },
   },
 
   footer: {
-    tagline: "A Baku technology studio crafting digital products with mastery.",
-    newsletterTitle: "Monthly tech newsletter",
-    newsletterText: "Once a month — no spam, only useful reads.",
-    newsletterPlaceholder: "Your email address",
-    newsletterCta: "Subscribe",
-    newsletterSuccess: "Thanks! You’re subscribed.",
+    tagline: "A digital agency building websites, mobile apps, AI solutions and CRM/ERP systems.",
     services: "Services",
     company: "Company",
     contact: "Contact",
+    contactText: "Use the inquiry form for your project or demo request.",
+    briefLink: "Inquiry form",
     follow: "Follow us",
     rights: "All rights reserved.",
-    madeIn: "Made with love in Baku",
+    disciplines: "Web · Mobile · AI · CRM/ERP",
     backToTop: "Back to top",
   },
 
   notFound: {
     eyebrow: "Error 404",
-    title: "This page has strayed from the *pattern*",
+    title: "This page *couldn’t be found*",
     text: "The page you’re looking for has been moved, deleted or never existed.",
     home: "Back to home",
     contact: "Contact us",

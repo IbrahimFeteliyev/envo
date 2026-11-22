@@ -1,10 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Naxis mark — four modular primitives in a 2×2 grid, one per discipline
- * (web, mobile, AI, systems). Together they form a single "pattern" (naxış),
- * the accent quarter points forward. On hover the tiles shift like a pattern
- * being re-woven.
+ * Envo mark — four modular primitives in a 2×2 grid, one per discipline
+ * (web, mobile, AI, systems); the accent quarter points forward. On hover the
+ * tiles shift and settle back into place.
  */
 export function LogoMark({ className, accent = "var(--color-accent)" }: { className?: string; accent?: string }) {
   const tile = "transition-transform duration-700 ease-[var(--ease-spring)] [transform-box:fill-box] [transform-origin:center]";
@@ -28,7 +27,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
       )}
     >
       <LogoMark className="size-[26px]" />
-      <span className="text-[1.375rem] font-semibold leading-none tracking-[-0.055em]">naxis</span>
+      <span className="text-[1.375rem] font-semibold leading-none tracking-[-0.055em]">envo</span>
     </span>
   );
 }

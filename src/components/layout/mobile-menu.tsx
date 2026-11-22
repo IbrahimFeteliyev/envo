@@ -154,16 +154,22 @@ export function MobileMenu({
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </span>
         </Link>
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2">
-            <Mail className="size-4" aria-hidden="true" />
-            {contact.email}
-          </a>
-          <a href={contact.phoneHref} className="inline-flex items-center gap-2">
-            <Phone className="size-4" aria-hidden="true" />
-            {contact.phone}
-          </a>
-        </div>
+        {(contact.email || (contact.phone && contact.phoneHref)) && (
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            {contact.email && (
+              <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2">
+                <Mail className="size-4" aria-hidden="true" />
+                {contact.email}
+              </a>
+            )}
+            {contact.phone && contact.phoneHref && (
+              <a href={contact.phoneHref} className="inline-flex items-center gap-2">
+                <Phone className="size-4" aria-hidden="true" />
+                {contact.phone}
+              </a>
+            )}
+          </div>
+        )}
       </m.div>
     </m.div>
   );

@@ -1,14 +1,22 @@
-import type { PostText } from "../types";
+import type { PostCategory, PostText } from "../types";
+
+export const postCategories: Record<PostCategory, string> = {
+  web: "Veb inkişaf",
+  mobile: "Mobil",
+  ai: "Süni intellekt",
+  crm: "CRM/ERP",
+  strategy: "Strategiya",
+};
 
 export const posts: PostText[] = [
   {
     id: "website-cost-2026",
     slug: "veb-sayt-qiymeti-2026",
-    title: "2026-cı ildə veb sayt hazırlatmağın real qiyməti: nələrə diqqət etməli?",
+    title: "2026-cı ildə veb saytın qiyməti nədən asılıdır: nələrə diqqət etməli?",
     excerpt:
-      "Eyni tapşırıq üçün 500 AZN də, 15 000 AZN də təklif ala bilərsiniz. Fərq haradan gəlir və büdcənizi necə düzgün planlaşdırmalısınız?",
+      "Eyni tapşırıq üçün bir-birindən bir neçə dəfə fərqlənən təkliflər ala bilərsiniz. Fərq haradan gəlir və büdcənizi necə düzgün planlaşdırmalısınız?",
     metaDescription:
-      "Veb sayt hazırlanmasının qiyməti 2026-cı ildə nədən asılıdır? Korporativ sayt, e-ticarət və landing səhifə üçün real büdcələr və gizli xərclər.",
+      "Veb sayt hazırlanmasının qiyməti 2026-cı ildə nədən asılıdır? Korporativ sayt, e-ticarət və landing səhifə büdcəsini formalaşdıran amillər və gizli xərclər.",
     tags: ["Veb sayt", "Büdcə", "E-ticarət"],
     body: [
       {
@@ -30,10 +38,10 @@ export const posts: PostText[] = [
           "Sürət, təhlükəsizlik və SEO tələbləri",
         ],
       },
-      { type: "h2", text: "2026-cı il üçün orientir büdcələr" },
+      { type: "h2", text: "Sayt növləri və büdcə" },
       {
         type: "p",
-        text: "Bakı bazarında keyfiyyətli landing səhifə adətən 1 500–3 000 AZN, korporativ sayt 2 500–8 000 AZN, e-ticarət platforması isə 8 000 AZN-dən başlayır. Fərdi veb platformalar və SaaS məhsullar üçün büdcə funksionallıqdan asılı olaraq daha yüksək olur.",
+        text: "Landing səhifə adətən ən sadə formatdır, korporativ sayt daha çox səhifə və məzmun idarəetməsi tələb edir, e-ticarət platforması isə ödəniş, anbar və çatdırılma inteqrasiyaları ilə daha mürəkkəb olur. Fərdi veb platformalar və SaaS məhsullar üçün büdcə funksionallıqdan asılı olaraq daha da artır. Dəqiq qiyməti yalnız tapşırıq aydınlaşdıqdan sonra müəyyən etmək mümkündür.",
       },
       {
         type: "callout",
@@ -43,17 +51,16 @@ export const posts: PostText[] = [
       { type: "h2", text: "Gizli xərclər haqqında unutmayın" },
       {
         type: "p",
-        text: "Hosting, domen, SSL sertifikatı, ödənişli plaginlər və lisenziyalar, eləcə də məzmunun hazırlanması çox vaxt ilkin təklifə daxil olmur. Ən böyük gizli xərc isə yavaş və ya səhv qurulmuş saytın itirdiyi müştərilərdir. Bir saniyəlik gecikmə konversiyanı 7%-ə qədər azalda bilər.",
+        text: "Hosting, domen, SSL sertifikatı, ödənişli plaginlər və lisenziyalar, eləcə də məzmunun hazırlanması çox vaxt ilkin təklifə daxil olmur. Ən böyük gizli xərc isə yavaş və ya səhv qurulmuş saytın itirdiyi müştərilərdir: səhifə nə qədər gec açılırsa, ziyarətçinin onu tərk etmə ehtimalı bir o qədər artır.",
       },
       { type: "h2", text: "Saytı xərc deyil, investisiya kimi qiymətləndirin" },
       {
         type: "p",
-        text: "Düzgün qurulmuş sayt özünü bir neçə ay ərzində ödəyə bilər. Ona görə də əsas sual “nə qədər?” deyil, “bu sayt mənə nə qədər qazandıracaq?” olmalıdır. Layihəyə başlamazdan əvvəl məqsədləri — müraciətlərin sayı, onlayn satış, brend tanınması — rəqəmlərlə müəyyən edin və tərəfdaşınızdan bu məqsədlərə necə çatacağını soruşun.",
+        text: "Düzgün qurulmuş sayt zamanla öz xərcini qaytara bilər. Ona görə də əsas sual “nə qədər?” deyil, “bu sayt mənə nə qədər qazandıracaq?” olmalıdır. Layihəyə başlamazdan əvvəl məqsədləri — müraciətlərin sayı, onlayn satış, brend tanınması — rəqəmlərlə müəyyən edin və tərəfdaşınızdan bu məqsədlərə necə çatacağını soruşun.",
       },
       {
         type: "quote",
         text: "Ucuz sayt iki dəfə ödənilir: bir dəfə hazırlananda, bir dəfə də yenidən qurulanda.",
-        cite: "Rauf Əliyev, Naxis",
       },
     ],
   },
@@ -109,7 +116,7 @@ export const posts: PostText[] = [
       },
       {
         type: "p",
-        text: "Ən yaxşı strategiya kiçik başlamaqdır: bir kanal və ən çox təkrarlanan 20–30 sual üzrə 3–4 həftəlik pilot. Nəticələr ölçüldükdən sonra asistentin imkanlarını və kanallarını genişləndirmək həm sürətli, həm də risksiz olur.",
+        text: "Ən yaxşı strategiya kiçik başlamaqdır: bir kanal və ən çox təkrarlanan suallar üzrə qısa pilot. Nəticələr ölçüldükdən sonra asistentin imkanlarını və kanallarını genişləndirmək həm sürətli, həm də risksiz olur.",
       },
     ],
   },
@@ -160,7 +167,7 @@ export const posts: PostText[] = [
         type: "ol",
         items: [
           "Mövcud prosesləri sənədləşdirin və əsas problemləri prioritetləşdirin",
-          "Ən çox dəyər verən moduldan başlayın və 6–8 həftəyə ilk nəticəni alın",
+          "Ən çox dəyər verən moduldan başlayın və ilk nəticəni tez görün",
           "Komandanı erkən mərhələdən cəlb edin və təlimə vaxt ayırın",
         ],
       },
@@ -201,8 +208,8 @@ export const posts: PostText[] = [
       },
       {
         type: "callout",
-        title: "Bizim təcrübəmiz",
-        text: "Naxis-də hər iki texnologiya ilə işləyirik. Son iki ildə buraxdığımız tətbiqlərin orta reytinqi 4.8-dir və seçimi hər dəfə məhsulun tələblərinə əsasən edirik.",
+        title: "Bizim yanaşmamız",
+        text: "Envo-da texnologiyanı əvvəlcədən seçmirik: qərarı məhsulun tələblərinə, komandanızın təcrübəsinə və gələcək planlarınıza əsasən veririk.",
       },
       { type: "h2", text: "Native nə vaxt lazımdır?" },
       {
@@ -223,7 +230,7 @@ export const posts: PostText[] = [
     body: [
       {
         type: "p",
-        text: "İstifadəçilərin yarıdan çoxu 3 saniyədən gec açılan mobil saytı tərk edir. Google isə Core Web Vitals göstəricilərini axtarış nəticələrində sıralama amili kimi istifadə edir. Başqa sözlə, yavaş sayt həm müştəri, həm də görünürlük itirir.",
+        text: "Ziyarətçilərin əhəmiyyətli hissəsi gec açılan mobil saytı gözləmədən tərk edir. Google isə Core Web Vitals göstəricilərini axtarış nəticələrində sıralama amillərindən biri kimi nəzərə alır. Başqa sözlə, yavaş sayt həm müştəri, həm də görünürlük itirir.",
       },
       { type: "h2", text: "Üç əsas göstərici" },
       {
@@ -246,8 +253,8 @@ export const posts: PostText[] = [
       },
       {
         type: "callout",
-        title: "Real nəticə",
-        text: "Kəhrəba layihəsində mobil yüklənmə müddətini 6 saniyədən 1.2 saniyəyə endirdikdən sonra konversiya 38% artdı.",
+        title: "Praktik məsləhət",
+        text: "Optimallaşdırmaya ölçməklə başlayın: dəyişikliklərdən əvvəl və sonra real istifadəçi məlumatlarını (Chrome UX Report, analitika) müqayisə edin ki, təsiri təxminlə deyil, rəqəmlə görəsiniz.",
       },
       { type: "h2", text: "CLS: stabil səhifə, rahat istifadəçi" },
       {
@@ -257,7 +264,6 @@ export const posts: PostText[] = [
       {
         type: "quote",
         text: "Performans dizaynın bir hissəsidir. Ən gözəl interfeys belə, gec açılırsa, heç kim onu görməyəcək.",
-        cite: "Tural Məmmədov, Naxis",
       },
     ],
   },
@@ -308,7 +314,7 @@ export const posts: PostText[] = [
       {
         type: "callout",
         title: "Başlamaq üçün",
-        text: "Naxis komandası ilə 45 dəqiqəlik pulsuz strateji sessiyada biznesiniz üçün ilk üç prioritet addımı birlikdə müəyyən edə bilərsiniz.",
+        text: "Envo ilə ilkin söhbətdə biznesiniz üçün ilk prioritet addımları birlikdə müəyyən edə bilərik. Müraciət formasından bizə yazın.",
       },
     ],
   },

@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { localeMeta, type Locale } from "@/i18n/config";
-import type { Faq, Post, Project, Service, TeamMember } from "@/content/types";
+import type { Faq, Post, Service } from "@/content/types";
 import { absoluteUrl } from "./utils";
 
 type Schema = Record<string, unknown>;
@@ -21,35 +21,48 @@ export function JsonLd({ data }: { data: Schema | Schema[] }) {
   );
 }
 
-export function organizationSchema(locale: Locale, description: string, address: string): Schema {
+/**
+ * Organization data. Only fields confirmed in `siteConfig` are emitted —
+ * legal name, contacts, address and social profiles appear once they are set.
+ */
+export function organizationSchema(locale: Locale, description: string): Schema {
+  const { legalName, email, phone, address, socials } = siteConfig;
+  const sameAs = Object.values(socials).filter(Boolean);
   return {
     "@type": "Organization",
     "@id": ORG_ID,
     name: siteConfig.name,
-    legalName: siteConfig.legalName,
+    ...(legalName ? { legalName } : {}),
     url: siteConfig.url,
     logo: absoluteUrl("/icon.svg"),
     description,
-    foundingDate: String(siteConfig.foundingYear),
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address,
-      addressLocality: siteConfig.address.city,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: siteConfig.address.country,
-    },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: siteConfig.email,
-        telephone: siteConfig.phone,
-        availableLanguage: ["az", "en", "ru"],
-      },
-    ],
-    sameAs: Object.values(siteConfig.socials),
+    ...(email ? { email } : {}),
+    ...(phone ? { telephone: phone } : {}),
+    ...(address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: address.street,
+            addressLocality: address.city,
+            ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+            addressCountry: address.country,
+          },
+        }
+      : {}),
+    ...(email || phone
+      ? {
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              contactType: "sales",
+              ...(email ? { email } : {}),
+              ...(phone ? { telephone: phone } : {}),
+              availableLanguage: ["az", "en", "ru"],
+            },
+          ],
+        }
+      : {}),
+    ...(sameAs.length ? { sameAs } : {}),
     inLanguage: localeMeta[locale].htmlLang,
   };
 }
@@ -63,38 +76,6 @@ export function websiteSchema(description: string): Schema {
     description,
     publisher: { "@id": ORG_ID },
     inLanguage: ["az", "en", "ru"],
-  };
-}
-
-export function localBusinessSchema(locale: Locale, address: string, description: string): Schema {
-  return {
-    "@type": "ProfessionalService",
-    "@id": `${siteConfig.url}/#localbusiness`,
-    name: siteConfig.name,
-    url: siteConfig.url,
-    image: absoluteUrl("/icon.svg"),
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    priceRange: "$$$",
-    description,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address,
-      addressLocality: siteConfig.address.city,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: siteConfig.address.country,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: siteConfig.address.lat, longitude: siteConfig.address.lng },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "19:00",
-      },
-    ],
-    parentOrganization: { "@id": ORG_ID },
-    inLanguage: localeMeta[locale].htmlLang,
   };
 }
 
@@ -121,8 +102,8 @@ export function faqSchema(faqs: Faq[]): Schema {
   };
 }
 
+/** Service description without prices or service-area claims. */
 export function serviceSchema(service: Service, url: string, locale: Locale): Schema {
-  const price = Number(service.pricing.from.replace(/[^\d]/g, ""));
   return {
     "@type": "Service",
     "@id": `${absoluteUrl(url)}#service`,
@@ -131,7 +112,6 @@ export function serviceSchema(service: Service, url: string, locale: Locale): Sc
     description: service.metaDescription,
     url: absoluteUrl(url),
     provider: { "@id": ORG_ID },
-    areaServed: [{ "@type": "Country", name: "Azerbaijan" }, "Worldwide"],
     inLanguage: localeMeta[locale].htmlLang,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -141,18 +121,11 @@ export function serviceSchema(service: Service, url: string, locale: Locale): Sc
         itemOffered: { "@type": "Service", name: f.title, description: f.text },
       })),
     },
-    ...(price
-      ? {
-          offers: {
-            "@type": "Offer",
-            priceSpecification: { "@type": "PriceSpecification", minPrice: price, priceCurrency: "AZN" },
-          },
-        }
-      : {}),
   };
 }
 
-export function articleSchema(post: Post, url: string, locale: Locale, author?: TeamMember): Schema {
+/** Blog posts are published by the organisation (no individual authors are confirmed). */
+export function articleSchema(post: Post, url: string, locale: Locale): Schema {
   return {
     "@type": "BlogPosting",
     "@id": `${absoluteUrl(url)}#article`,
@@ -169,27 +142,8 @@ export function articleSchema(post: Post, url: string, locale: Locale, author?: 
       .map((b) => ("text" in b ? b.text : "items" in b ? b.items.join(" ") : ""))
       .join(" ")
       .split(/\s+/).length,
-    author: author
-      ? { "@type": "Person", name: author.name, jobTitle: author.role, worksFor: { "@id": ORG_ID } }
-      : { "@id": ORG_ID },
+    author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-  };
-}
-
-export function projectSchema(project: Project, url: string, locale: Locale): Schema {
-  return {
-    "@type": "CreativeWork",
-    "@id": `${absoluteUrl(url)}#work`,
-    name: project.title,
-    description: project.metaDescription,
-    url: absoluteUrl(url),
-    image: absoluteUrl(`${url}/opengraph-image`),
-    dateCreated: String(project.year),
-    creator: { "@id": ORG_ID },
-    about: project.industry,
-    keywords: project.stack.join(", "),
-    inLanguage: localeMeta[locale].htmlLang,
-    sourceOrganization: { "@type": "Organization", name: project.client },
   };
 }
 

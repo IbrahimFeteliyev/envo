@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * "Naxış" — a carpet-like field woven from the four logo primitives.
+ * Decorative field built from the four logo primitives (used on the 404 page).
  * Deterministic (no randomness) so server and client output always match.
  */
 export function PatternField({ cols = 14, rows = 5, className }: { cols?: number; rows?: number; className?: string }) {
@@ -12,7 +12,7 @@ export function PatternField({ cols = 14, rows = 5, className }: { cols?: number
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      // Mirror around the centre column like a carpet medallion.
+      // Mirror around the centre column for a symmetric composition.
       const mc = Math.min(c, cols - 1 - c);
       const mr = Math.min(r, rows - 1 - r);
       const seed = (mc * 7 + mr * 13 + mc * mr * 3) % 11;

@@ -86,7 +86,7 @@ function Bar({ w, className, style }: { w: string; className?: string; style?: C
   return <span className={cn("block h-[0.55em] rounded-full bg-black/[0.08]", className)} style={{ width: w, ...style }} />;
 }
 
-/* ───────────────────────── Jewellery art (Kəhrəba) ───────────────────────── */
+/* ───────────────────────── Jewellery art (generic shop) ───────────────────────── */
 
 function Jewel({ variant, brand }: { variant: number; brand: string }) {
   const gold = `linear-gradient(140deg, color-mix(in oklab, ${brand} 45%, #fff), ${brand} 45%, color-mix(in oklab, ${brand} 65%, #000))`;
@@ -121,9 +121,9 @@ function Jewel({ variant, brand }: { variant: number; brand: string }) {
 
 /* ───────────────────────── Screens ───────────────────────── */
 
-export function ShopScreen({ palette, title = "Autumn collection", cta = "Add to cart", brandName = "Kəhrəba" }: { palette: Palette; title?: string; cta?: string; brandName?: string }) {
+export function ShopScreen({ palette, title = "Autumn collection", cta = "Add to cart", brandName = "Brand" }: { palette: Palette; title?: string; cta?: string; brandName?: string }) {
   const { brand, surface, ink } = palette;
-  const prices = ["1 240", "860", "2 150", "540"];
+  const products = [0, 1, 2, 3];
   return (
     <div className="flex flex-col gap-[1.4em] bg-white p-[1.6em]">
       <div className="flex items-center justify-between">
@@ -165,61 +165,15 @@ export function ShopScreen({ palette, title = "Autumn collection", cta = "Add to
       </div>
 
       <div className="grid grid-cols-4 gap-[0.9em]">
-        {prices.map((price, i) => (
-          <div key={price} className="flex flex-col gap-[0.5em]">
+        {products.map((i) => (
+          <div key={i} className="flex flex-col gap-[0.5em]">
             <div className="grid aspect-square place-items-center rounded-[0.8em] bg-[#f6f5f2]">
               <Jewel variant={i} brand={brand} />
             </div>
             <Bar w="80%" />
-            <span className="text-[0.8em] font-semibold" style={{ color: ink }}>
-              {price} AZN
-            </span>
+            <Bar w="45%" style={{ background: ink, opacity: 0.35 }} />
           </div>
         ))}
-      </div>
-    </div>
-  );
-}
-
-export function EstateScreen({ palette }: { palette: Palette }) {
-  const { brand, surface, ink } = palette;
-  return (
-    <div className="grid grid-cols-[1.1fr_1fr] gap-[1.2em] bg-white p-[1.6em]">
-      <div className="relative overflow-hidden rounded-[1em]" style={{ background: `linear-gradient(180deg, ${surface}, #fff)` }}>
-        {/* Building */}
-        <div className="absolute bottom-0 left-[14%] h-[82%] w-[34%] rounded-t-[0.5em]" style={{ background: ink }}>
-          <div className="absolute inset-[10%] opacity-60" style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent 0 0.9em, rgb(255 255 255 / 0.35) 0.9em 1.3em), repeating-linear-gradient(90deg, transparent 0 0.6em, " + ink + " 0.6em 0.9em)" }} />
-        </div>
-        <div className="absolute bottom-0 left-[52%] h-[60%] w-[30%] rounded-t-[0.5em]" style={{ background: brand }}>
-          <div className="absolute inset-[12%] opacity-50" style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent 0 0.9em, rgb(255 255 255 / 0.45) 0.9em 1.3em)" }} />
-        </div>
-        <div className="absolute bottom-[38%] left-[22%] h-[1.4em] w-[18%] rounded-[0.3em] ring-[0.18em] ring-white" style={{ background: brand }} />
-        <span className="absolute left-[1em] top-[1em] rounded-full bg-white px-[0.8em] py-[0.35em] text-[0.7em] font-semibold" style={{ color: ink }}>
-          3D tour
-        </span>
-      </div>
-      <div className="flex flex-col gap-[0.9em]">
-        <span className="font-mono text-[0.7em] uppercase tracking-[0.14em]" style={{ color: brand }}>
-          Sahil Residence
-        </span>
-        <p className="text-[1.6em] font-semibold leading-[1.05] tracking-[-0.04em]" style={{ color: ink }}>
-          3+1 · 142 m²
-        </p>
-        <div className="grid grid-cols-3 gap-[0.5em]">
-          {["12", "Sea", "2027"].map((v) => (
-            <div key={v} className="rounded-[0.6em] bg-[#f5f5f2] p-[0.6em] text-center text-[0.75em] font-semibold" style={{ color: ink }}>
-              {v}
-            </div>
-          ))}
-        </div>
-        <div className="space-y-[0.45em]">
-          <Bar w="100%" />
-          <Bar w="86%" />
-          <Bar w="64%" />
-        </div>
-        <span className="mt-auto inline-flex h-[2.4em] items-center justify-center rounded-full text-[0.85em] font-medium text-white" style={{ background: brand }}>
-          Request a viewing
-        </span>
       </div>
     </div>
   );
@@ -294,7 +248,7 @@ export function KanbanScreen({ palette }: { palette: Palette }) {
       <div className="flex flex-col gap-[1em] p-[1.3em]">
         <div className="flex items-center justify-between">
           <span className="text-[1.1em] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
-            Orders · Baku → Tbilisi
+            Orders · This week
           </span>
           <span className="rounded-full px-[0.7em] py-[0.25em] text-[0.65em] font-semibold text-white" style={{ background: brand }}>
             Live
@@ -324,10 +278,10 @@ export function KanbanScreen({ palette }: { palette: Palette }) {
 
 export function ChatScreen({
   palette,
-  title = "Bulud AI",
+  title = "AI assistant",
   status = "Online",
-  user = "How can I raise my card limit?",
-  bot = "Open “Cards” in the app and tap “Change limit”. Shall I open it for you?",
+  user = "When will my order arrive?",
+  bot = "Your order is on its way. Shall I send you the tracking link?",
   input = "Type a message…",
 }: {
   palette: Palette;
@@ -378,11 +332,13 @@ export function ChatScreen({
 export function HealthScreen({
   palette,
   greeting = "Good morning",
+  heading = "My appointments",
   next = "Next appointment",
-  doctor = "Dr. Gunay Ahmadova",
+  doctor = "Dental check-up",
 }: {
   palette: Palette;
   greeting?: string;
+  heading?: string;
   next?: string;
   doctor?: string;
 }) {
@@ -393,7 +349,7 @@ export function HealthScreen({
         <div>
           <p className="text-[0.7em] text-muted">{greeting}</p>
           <p className="text-[1.15em] font-semibold tracking-[-0.03em]" style={{ color: ink }}>
-            Aysel 👋
+            {heading}
           </p>
         </div>
         <span className="relative grid size-[2.2em] place-items-center rounded-full bg-black/[0.05]">

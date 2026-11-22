@@ -1,18 +1,24 @@
-import { Activity, Gauge, Handshake, Layers3, ShieldCheck, Target } from "lucide-react";
-import { CountUp } from "@/components/motion/interactive";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { ArrowRight, Check, Handshake, Layers3, ShieldCheck, Target, Activity } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { Icon } from "@/components/ui/icon";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { TeamPortrait } from "@/components/visuals/post-cover";
 import { Orb } from "@/components/visuals/shapes";
-import { getTeam } from "@/content";
+import { getServices } from "@/content";
 import { getI18n } from "@/i18n/get-dictionary";
 import { cn } from "@/lib/utils";
 
-/** Stats band + bento grid explaining why clients choose the studio. */
+const toneChip: Record<string, string> = {
+  sky: "bg-sky text-sky-ink",
+  peach: "bg-peach text-peach-ink",
+  lilac: "bg-lilac text-lilac-ink",
+  mint: "bg-mint text-mint-ink",
+};
+
+/** Bento grid explaining how Envo works — approach only, no unconfirmed figures. */
 export async function WhyUs() {
   const { locale, t } = await getI18n();
   const w = t.home.why;
-  const team = getTeam(locale).slice(0, 5);
+  const services = getServices(locale);
   const [focus, transparent, oneTeam, standards, support] = w.items;
 
   const tile = "relative overflow-hidden rounded-[2rem] p-7 md:p-8";
@@ -22,20 +28,7 @@ export async function WhyUs() {
       <div className="container-x">
         <SectionHeader eyebrow={w.eyebrow} title={w.title} subtitle={w.subtitle} />
 
-        {/* Stats */}
-        <Stagger className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-line-strong/70 ring-1 ring-line-strong/70 md:mt-16 lg:grid-cols-4">
-          {t.home.stats.items.map((stat) => (
-            <StaggerItem key={stat.label} className="bg-white p-6 md:p-8">
-              <p className="text-[2.75rem] font-semibold leading-none tracking-[-0.05em] text-ink md:text-[4rem]">
-                <CountUp to={stat.value} suffix={stat.suffix} />
-              </p>
-              <p className="mt-3 text-sm text-muted md:text-base">{stat.label}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        {/* Bento */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
+        <div className="mt-14 grid gap-6 md:mt-16 lg:grid-cols-12">
           <Reveal className={cn(tile, "bg-ink text-white lg:col-span-5 lg:row-span-2")}>
             <Orb className="absolute -right-16 -top-16 size-64 opacity-90" />
             <div className="relative flex h-full flex-col">
@@ -45,10 +38,17 @@ export async function WhyUs() {
               <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{focus.title}</h3>
               <p className="mt-3 max-w-sm text-white/60">{focus.text}</p>
               <div className="mt-12 lg:mt-auto">
-                <p className="text-[5.5rem] font-semibold leading-none tracking-[-0.06em] md:text-[7rem]">
-                  <CountUp to={80} suffix="%" />
-                </p>
-                <p className="mt-2 text-white/60">{w.metricLabel}</p>
+                <p className="eyebrow text-white/50">{w.goalsLabel}</p>
+                <ul className="mt-4 space-y-2.5">
+                  {w.goals.map((goal) => (
+                    <li key={goal} className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-4 py-3.5 text-lg font-medium ring-1 ring-white/10">
+                      <span className="grid size-6 place-items-center rounded-full bg-accent-strong">
+                        <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                      </span>
+                      {goal}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </Reveal>
@@ -59,17 +59,21 @@ export async function WhyUs() {
             </span>
             <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em] md:text-2xl">{transparent.title}</h3>
             <p className="mt-2 text-muted">{transparent.text}</p>
-            <div className="mt-7 flex items-end gap-1.5" aria-hidden="true">
-              {[40, 55, 48, 70, 62, 85, 78, 100].map((h, i) => (
-                <span key={i} className="flex flex-1 flex-col items-center gap-2">
+            <ol className="mt-7 flex flex-wrap items-center gap-2" aria-label={transparent.title}>
+              {w.flow.map((stage, i) => (
+                <li key={stage} className="flex items-center gap-2">
                   <span
-                    className={cn("w-full rounded-md", i === 7 ? "bg-accent" : "bg-sky-ink/20")}
-                    style={{ height: `${h * 0.6}px` }}
-                  />
-                </span>
+                    className={cn(
+                      "rounded-full px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider ring-1",
+                      i === 0 ? "bg-accent-soft text-accent-hover ring-accent-muted" : "bg-mist text-body ring-line",
+                    )}
+                  >
+                    {stage}
+                  </span>
+                  {i < w.flow.length - 1 && <ArrowRight className="size-3.5 text-subtle" aria-hidden="true" />}
+                </li>
               ))}
-            </div>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-subtle">{w.demoLabel} · 2w</p>
+            </ol>
           </Reveal>
 
           <Reveal delay={0.1} className={cn(tile, "bg-white ring-1 ring-black/[0.05] lg:col-span-3")}>
@@ -78,11 +82,14 @@ export async function WhyUs() {
             </span>
             <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em]">{oneTeam.title}</h3>
             <p className="mt-2 text-muted">{oneTeam.text}</p>
-            <div className="mt-6 flex -space-x-3">
-              {team.map((m) => (
-                <TeamPortrait key={m.id} name={m.name} hue={m.hue} initials={false} className="size-11 rounded-full ring-[3px] ring-white" />
+            <ul className="mt-6 flex gap-2">
+              {services.map((s) => (
+                <li key={s.id} title={s.shortTitle} className={cn("grid size-11 place-items-center rounded-xl", toneChip[s.tone])}>
+                  <Icon name={s.icon} className="size-5" />
+                  <span className="sr-only">{s.shortTitle}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </Reveal>
 
           <Reveal delay={0.05} className={cn(tile, "bg-white ring-1 ring-black/[0.05] lg:col-span-3")}>
@@ -92,7 +99,7 @@ export async function WhyUs() {
             <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em]">{standards.title}</h3>
             <p className="mt-2 text-muted">{standards.text}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["WCAG 2.2", "OWASP", "Core Web Vitals", "ISO 27001-ready"].map((b) => (
+              {["WCAG 2.2", "OWASP", "Core Web Vitals"].map((b) => (
                 <span key={b} className="rounded-full bg-mist px-3 py-1 font-mono text-[11px] text-body ring-1 ring-line">
                   {b}
                 </span>
@@ -101,18 +108,9 @@ export async function WhyUs() {
           </Reveal>
 
           <Reveal delay={0.1} className={cn(tile, "bg-white ring-1 ring-black/[0.05] lg:col-span-4")}>
-            <div className="flex items-start justify-between gap-6">
-              <span className="grid size-12 place-items-center rounded-2xl bg-peach text-peach-ink">
-                <Handshake className="size-6" aria-hidden="true" />
-              </span>
-              <div className="text-right">
-                <p className="flex items-center justify-end gap-2 text-3xl font-semibold tracking-[-0.04em]">
-                  <Gauge className="size-6 text-mint-ink" aria-hidden="true" />
-                  99.9%
-                </p>
-                <p className="text-sm text-muted">{w.uptimeLabel}</p>
-              </div>
-            </div>
+            <span className="grid size-12 place-items-center rounded-2xl bg-peach text-peach-ink">
+              <Handshake className="size-6" aria-hidden="true" />
+            </span>
             <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em]">{support.title}</h3>
             <p className="mt-2 text-muted">{support.text}</p>
           </Reveal>

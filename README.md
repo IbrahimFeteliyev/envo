@@ -1,10 +1,12 @@
-# Naxis — digital studio website
+# Envo — digital agency website
 
-Marketing site for a Baku-based IT agency: websites, mobile apps, AI solutions and CRM/ERP systems.
-Frontend only — Next.js 16 (App Router, Cache Components), Tailwind CSS 4, Framer Motion.
+Marketing site for Envo, a digital agency that builds websites, mobile apps, AI solutions and CRM/ERP systems.
+Frontend + one Server Action for lead delivery — Next.js 16 (App Router, Cache Components), Tailwind CSS 4, Framer Motion.
 
-> **Brand placeholders.** "Naxis", the logo, contacts, clients, team, projects and blog posts are realistic
-> placeholders. Change the brand in `src/config/site.ts`; content lives in `src/content/`.
+> **Only confirmed information.** Contacts, legal name, domain, address and socials live in `src/config/site.ts`
+> and are `null` until Envo confirms them — components, metadata and JSON-LD hide anything that is `null`.
+> The site shows no client logos, testimonials, ratings, company statistics, team, history or starting prices.
+> Demo websites are original Envo samples, always labelled "Demo" and never presented as client work.
 
 ## Run
 
@@ -15,95 +17,82 @@ npm run build && npm start
 npm run typecheck  # route types + TypeScript
 ```
 
-Copy `.env.example` → `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the production domain
-(used for canonical URLs, sitemap, Open Graph and JSON-LD).
+Copy `.env.example` → `.env.local`:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Envo's confirmed production domain (canonical URLs, sitemap, Open Graph, JSON-LD). Falls back to `http://localhost:3000`. |
+| `LEADS_WEBHOOK_URL` | Endpoint that receives project/demo requests as JSON (CRM webhook, form service…). Without it the form is shown but cannot be submitted. Set it in the build environment — the contact page is prerendered. |
 
 ## Structure
 
 ```
 src/
   app/
-    [locale]/                 # root layout per language (az | en | ru)
-      page.tsx                # home
-      services/ [slug]/       # services + service detail
-      projects/ [slug]/       # portfolio + case study
-      blog/ [slug]/           # blog + article
-      about/  contact/
-      opengraph-image.tsx     # build-time OG images (one per page type)
-      not-found.tsx           # localized 404 (inside the layout)
-    global-not-found.tsx      # 404 for URLs that match no route
+    [locale]/                   # root layout per language (az | en | ru): html/body, fonts, JSON-LD
+      (site)/                   # Envo pages with header + footer
+        page.tsx                # home
+        services/ [slug]/       # services + service detail
+        demos/                  # demo website gallery
+        blog/ [slug]/  about/  contact/
+      (demo)/demos/[slug]/      # full-screen sample websites (Envo demo bar, no site header/footer, noindex)
+      not-found.tsx             # localized 404 (adds header/footer itself)
+      opengraph-image.tsx       # build-time OG images (one per page type)
+    global-not-found.tsx        # 404 for URLs that match no route
     sitemap.ts robots.ts manifest.ts icon.svg apple-icon.tsx
-  proxy.ts                    # locale routing, localized slugs, 404s (Next 16 "middleware")
-  i18n/                       # locale config, routing helpers, dictionaries
-  content/                    # typed content: meta (shared) + az/en/ru text
+  proxy.ts                      # locale routing, localized slugs, 404s, legacy portfolio redirects
+  i18n/                         # locale config, routing helpers, dictionaries
+  content/                      # typed content: meta (shared) + az/en/ru text (services, demos, posts)
   components/
-    sections/                 # page sections (hero, services showcase, process, FAQ, CTA…)
-    visuals/                  # coded mockups, 3D CSS shapes, generative covers, logo pattern
-    motion/                   # reveal, stack cards, parallax, tilt, smooth scroll (client)
-    layout/                   # header, mega menu, mobile menu, footer
-    cards/ forms/ blog/ ui/ brand/
-  lib/                        # seo.ts (metadata), jsonld.tsx, og.tsx, leads.ts, utils.ts
-  config/site.ts              # brand name, URL, contacts, socials
+    sections/                   # hero, services showcase, demo gallery, how we work, FAQ, CTA…
+    demo/                       # sample website blocks, demo bar, booking widget, scaled live preview
+    visuals/                    # coded mockups, 3D CSS shapes, generative covers
+    motion/ layout/ cards/ forms/ blog/ ui/ brand/
+  lib/                          # seo.ts, jsonld.tsx, og.tsx, leads.ts (Server Action), utils.ts
+  config/site.ts                # brand name + confirmed contacts
 ```
+
+## Demo websites
+
+- Content: `src/content/{az,en,ru}/demos.ts` (copy) + `demoMeta` in `src/content/meta.ts` (palette, icon, light/dark).
+  Industries: cafe & restaurant, beauty salon, auto service, dental clinic.
+- One set of components (`components/demo/demo-site.tsx`) renders both the full demo page and the card preview.
+  Layout uses container queries, so the card shows a scaled 1280px desktop canvas that "scrolls" on hover.
+- Demo pages are `noindex` and excluded from the sitemap (fictional sample businesses). Contact details inside a demo
+  are explicit placeholders; the booking widget never sends anything and explains that it is a demo.
+- "Request a demo for my business" links open the contact brief with `?service=web&request=demo&industry=<id>`, which
+  pre-selects the request type and industry.
 
 ## Internationalization
 
-- **Azerbaijani is primary** and has no URL prefix: `/xidmetler/veb-sayt-hazirlanmasi`.
-  English and Russian are prefixed: `/en/services/website-development`, `/ru/uslugi/razrabotka-saytov`.
+- **Azerbaijani is primary** and has no URL prefix: `/xidmetler/veb-sayt-hazirlanmasi`, `/demolar/kafe-restoran`.
+  English and Russian are prefixed: `/en/demos/cafe-restaurant`, `/ru/demo/kafe-restoran`.
 - Section names **and** content slugs are localized. `src/proxy.ts` rewrites public URLs to the internal
-  `app/[locale]/…` folders, 308-redirects non-canonical URLs (`/az/...`, `/services` in az, a slug from
-  another language) and returns a real 404 for unknown slugs.
-- Every page emits `hreflang` alternates (incl. `x-default`), and the language switcher keeps the visitor on
-  the equivalent page.
+  `app/[locale]/…` folders, 308-redirects non-canonical URLs and returns a real 404 for unknown slugs.
+- The former portfolio (`/layiheler`, `/en/projects`, `/ru/proekty` and every case-study URL) 307-redirects to the
+  demo gallery until there is confirmed client work to publish.
 - UI strings: `src/i18n/dictionaries/{az,en,ru}.ts`. `az.ts` defines the `Dictionary` type, so a missing key
   in another language is a TypeScript error. Words wrapped in `*asterisks*` render as the italic serif accent.
-- Content: `src/content/{az,en,ru}/` (text) + `src/content/meta.ts` (ids, colors, dates, tech stack).
-  A missing translation falls back to Azerbaijani instead of breaking the page.
-- Server code reads the locale with `next/root-params` (`getI18n()` in `src/i18n/get-dictionary.ts`).
-
-**Add a language:** extend `locales` + `localeMeta` in `src/i18n/config.ts`, add segments in
-`src/i18n/routing.ts`, a dictionary, and a `src/content/<locale>/` folder — then register it in
-`src/content/index.ts` and `src/i18n/get-dictionary.ts`.
-
-## Content & CMS
-
-All content goes through `src/content/index.ts` (`getServices`, `getProject`, `getPosts`, …). To move to a
-headless CMS (Sanity, Strapi, Payload…) replace those functions — components don't change. Blog bodies are
-structured blocks (`p`, `h2`, `ul`, `quote`, `callout`…) rendered as semantic HTML with an auto TOC.
-
-Project and service artwork is **coded** (`components/visuals/`): device mockups in each client's brand
-colours, rendered as HTML/CSS — zero image weight, always sharp. When real screenshots exist, render them
-with `next/image` in `ProjectVisual` (AVIF/WebP is already configured in `next.config.ts`).
 
 ## Lead generation
 
-- Hero "project planner" (Airbnb-style bar: service · budget · timeline) deep-links to the contact form,
-  which reads the query string and pre-selects the answers.
-- Contact form: client-side validation, accessible errors, success state.
-- **Backend hook:** `src/lib/leads.ts` → `submitLead()` / `subscribeNewsletter()`. Replace the bodies with a
-  Server Action, API route, CRM webhook (HubSpot, Bitrix24, amoCRM…) or email service.
+- Hero "project planner" (service · budget · timeline) deep-links to the contact form, which reads the query string
+  and pre-selects the answers. Service pages and demo buttons do the same (`briefHref()` in `src/i18n/routing.ts`).
+- `src/lib/leads.ts` → `submitLead()` is a Server Action that re-validates the brief and POSTs it as JSON to
+  `LEADS_WEBHOOK_URL`. There is no fake success state: without the variable the form is disabled with a notice.
 
 ## SEO
 
 - Unique title/description/canonical/hreflang/Open Graph/Twitter per page (`src/lib/seo.ts`).
-- Build-time OG images per page with Geist (Azerbaijani + Cyrillic glyphs) — `src/lib/og.tsx`.
-- JSON-LD: Organization, WebSite, ProfessionalService, Service (+ offers), BlogPosting, CreativeWork,
-  FAQPage, BreadcrumbList, ItemList, AboutPage, ContactPage (`src/lib/jsonld.tsx`).
-- `sitemap.xml` with per-URL language alternates, `robots.txt`, web manifest, SVG + Apple icons.
-- Every page is statically prerendered; semantic landmarks, one `h1` per page, breadcrumbs.
+- Build-time OG images per page with Geist (Azerbaijani + Cyrillic glyphs) — `src/lib/og.tsx`. The domain is printed
+  only when `NEXT_PUBLIC_SITE_URL` is set.
+- JSON-LD: Organization (only confirmed fields), WebSite, Service (no prices), BlogPosting (published by the
+  organisation), FAQPage, BreadcrumbList, ItemList, AboutPage, ContactPage (`src/lib/jsonld.tsx`).
 
 ## Design system
 
 Tokens are in `src/app/globals.css` (`@theme`): ink/paper neutrals, a single vermilion accent
 (`accent` for decoration and large text, `accent-strong` for white-on-accent buttons — WCAG AA), four soft
-service tones (sky, peach, lilac, mint), radii, shadows and easing curves.
-Type: Geist (UI + display), Geist Mono (labels), Cormorant Garamond italic (accent words) — all verified to
-include Azerbaijani `ə Ə ı İ ğ` and Cyrillic.
-
-## Performance notes
-
-- Hero headline and entrance animations are pure CSS, so they paint before hydration.
-- Framer Motion features are code-split (`LazyMotion`), reduced-motion is respected everywhere, Lenis smooth
-  scroll is disabled for reduced motion and on touch.
-- Below-the-fold sections use `content-visibility: auto`; Tailwind CSS is inlined (`experimental.inlineCss`).
-- 3D visuals are CSS (no WebGL), decorative effects avoid filters/blend modes that are costly to rasterize.
+service tones (sky, peach, lilac, mint), radii, shadows and easing curves. Demo websites use their own palette
+through CSS variables (`--d-*`) so they never change the Envo tokens.
+Type: Geist (UI + display), Geist Mono (labels), Cormorant Garamond italic (accent words).

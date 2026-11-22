@@ -1,9 +1,9 @@
-import { Check } from "lucide-react";
+import { ArrowDown, Check } from "lucide-react";
 import { StackCards } from "@/components/motion/scroll-effects";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { ServiceVisual } from "@/components/visuals/project-visual";
+import { ServiceVisual } from "@/components/visuals/service-visual";
 import { getServices } from "@/content";
 import { getI18n } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
@@ -52,13 +52,14 @@ export async function ServicesShowcase() {
           <ButtonLink href={href(locale, "services", s.slug)} arrow>
             {t.cta.learnMore}
           </ButtonLink>
-          <p className="text-sm text-muted">
-            {t.common.startingFrom}{" "}
-            <span className="font-semibold text-ink">
-              {s.pricing.from}
-              {t.common.from}
-            </span>
-          </p>
+          {s.id === "web" && (
+            <a href="#demos" className="group inline-flex items-center gap-2 text-sm font-medium text-ink">
+              <span className="grid size-6 place-items-center rounded-full bg-mist ring-1 ring-line">
+                <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+              </span>
+              {t.cta.viewDemos}
+            </a>
+          )}
         </div>
       </div>
       <ServiceVisual id={s.id} tone={s.tone} className="group min-h-[18rem] lg:min-h-0" />

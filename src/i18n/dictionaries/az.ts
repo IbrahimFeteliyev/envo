@@ -1,37 +1,41 @@
 /**
  * Azerbaijani UI dictionary — the source of truth for the `Dictionary` type.
  * Words wrapped in *asterisks* are rendered as the italic serif accent.
+ *
+ * Copy rule: no figures, client names, reviews, ratings, prices, timeframes or
+ * contact details that Envo has not confirmed.
  */
 const az = {
   meta: {
-    siteTitle: "Naxis — Veb sayt, mobil tətbiq, AI və CRM həlləri | Bakı",
-    titleTemplate: "%s | Naxis",
+    siteTitle: "Envo — Veb sayt, mobil tətbiq, AI və CRM/ERP həlləri",
+    titleTemplate: "%s | Envo",
     siteDescription:
-      "Naxis — Bakıda texnologiya studiyası. Veb sayt hazırlanması, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri. Biznesinizi rəqəmsal gələcəyə daşıyırıq.",
+      "Envo — rəqəmsal agentlik. Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayırıq.",
     keywords: [
       "veb sayt hazırlanması",
-      "sayt sifarişi Bakı",
+      "sayt sifarişi",
+      "demo sayt",
       "mobil tətbiq hazırlanması",
       "süni intellekt həlləri",
       "AI çatbot",
       "CRM sistemi",
       "ERP sistemi",
-      "IT şirkəti Bakı",
+      "rəqəmsal agentlik",
     ],
     home: {
-      title: "Naxis — Veb sayt, mobil tətbiq, AI və CRM həlləri | Bakı",
+      title: "Envo — Veb sayt, mobil tətbiq, AI və CRM/ERP həlləri",
       description:
-        "Bakıda premium texnologiya studiyası: veb sayt hazırlanması, iOS və Android tətbiqləri, AI agentlər və fərdi CRM/ERP sistemləri. Pulsuz konsultasiya alın.",
+        "Envo veb saytlar, iOS və Android tətbiqləri, süni intellekt həlləri və fərdi CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir. Sahənizə uyğun demo saytlara baxın.",
     },
     services: {
       title: "Xidmətlər — veb, mobil, süni intellekt və CRM/ERP",
       description:
-        "Veb sayt hazırlanması, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri. Strategiyadan dəstəyə qədər tam dövrəli rəqəmsal xidmətlər.",
+        "Veb sayt hazırlanması, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri. Strategiyadan dəstəyə qədər rəqəmsal xidmətlər.",
     },
-    projects: {
-      title: "Layihələr — portfolio və keys araşdırmaları",
+    demos: {
+      title: "Demo veb saytlar — kafe, gözəllik salonu, avtoservis, stomatologiya",
       description:
-        "Naxis-in seçilmiş layihələri: e-ticarət, bank, səhiyyə, logistika və daşınmaz əmlak sahələrində ölçülə bilən nəticələr verən rəqəmsal məhsullar.",
+        "Envo-nun müxtəlif sahələr üçün hazırladığı demo saytlar. Saytınızın necə görünə biləcəyinə baxın və biznesiniz üçün demo istəyin.",
     },
     blog: {
       title: "Bloq — texnologiya, dizayn və biznes haqqında",
@@ -39,21 +43,20 @@ const az = {
         "Veb inkişaf, mobil tətbiqlər, süni intellekt və rəqəmsal transformasiya haqqında praktik məqalələr və bələdçilər.",
     },
     about: {
-      title: "Haqqımızda — Bakının texnologiya studiyası",
+      title: "Haqqımızda — Envo rəqəmsal agentliyi",
       description:
-        "Naxis 2018-ci ildən bəri 40+ mütəxəssisdən ibarət komanda ilə 12 ölkədə müştərilər üçün rəqəmsal məhsullar yaradır. Hekayəmiz, dəyərlərimiz və komandamız.",
+        "Envo veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir. Xidmətlərimiz və iş yanaşmamız.",
     },
     contact: {
       title: "Əlaqə — layihənizi müzakirə edək",
-      description:
-        "Naxis ilə əlaqə: layihəniz haqqında yazın, 24 saat ərzində cavab verək. Bakı, Nizami küçəsi 90A. Telefon, e-poçt və WhatsApp.",
+      description: "Envo ilə əlaqə: layihə müraciəti göndərin və ya biznesiniz üçün demo sayt istəyin.",
     },
   },
 
   nav: {
     home: "Ana səhifə",
     services: "Xidmətlər",
-    projects: "Layihələr",
+    demos: "Demolar",
     about: "Haqqımızda",
     blog: "Bloq",
     contact: "Əlaqə",
@@ -64,46 +67,31 @@ const az = {
     skipToContent: "Əsas məzmuna keç",
     allServices: "Bütün xidmətlər",
     megaTitle: "Layihəniz var?",
-    megaText: "45 dəqiqəlik pulsuz konsultasiyada ideyanızı texniki plana çevirək.",
-    megaCta: "Konsultasiya al",
+    megaText: "Bir neçə cümlə ilə yazın — ideyanızı birlikdə aydın plana çevirək.",
+    megaCta: "Müraciət et",
     getInTouch: "Bizə yazın",
   },
 
   cta: {
     startProject: "Layihəyə başla",
     discussProject: "Layihəni müzakirə edək",
-    viewWork: "İşlərimizə baxın",
     viewAll: "Hamısına bax",
     learnMore: "Ətraflı",
     readArticle: "Məqaləni oxu",
-    viewCase: "Keysə bax",
     getQuote: "Təklif al",
     contactUs: "Bizimlə əlaqə",
-    allProjects: "Bütün layihələr",
     allPosts: "Bütün yazılar",
     allServices: "Bütün xidmətlər",
     view: "Bax",
+    viewDemo: "Demoya bax",
+    viewDemos: "Demo saytlara bax",
+    requestDemo: "Biznesim üçün demo istəyirəm",
   },
 
   common: {
     minRead: "dəq oxu",
-    readingTime: "Oxuma müddəti",
-    published: "Dərc edilib",
-    author: "Müəllif",
-    client: "Müştəri",
-    industry: "Sahə",
-    service: "Xidmət",
-    year: "İl",
-    duration: "Müddət",
-    location: "Məkan",
-    all: "Hamısı",
-    startingFrom: "Başlanğıc qiymət",
-    from: "-dən",
-    timeline: "Müddət",
-    tech: "Texnologiyalar",
     breadcrumb: "Naviqasiya",
-    projectsCount: "layihə",
-    rating: "müştəri məmnuniyyəti",
+    all: "Hamısı",
   },
 
   form: {
@@ -128,9 +116,8 @@ const az = {
       titleLine1: "Rəqəmsal gələcəyinizi",
       titleLine2: "*ustalıqla* qururuq.",
       subtitle:
-        "Naxis — Bakıda yerləşən texnologiya studiyasıdır. Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri ilə biznesinizi növbəti səviyyəyə daşıyırıq.",
-      proof: "120+ layihə",
-      scroll: "Aşağı sürüşdürün",
+        "Envo — rəqəmsal agentlikdir. Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri ilə biznesinizi növbəti səviyyəyə daşıyırıq.",
+      demosLink: "Sahənizə uyğun demo saytlara baxın",
     },
     starter: {
       aria: "Layihə planlayıcısı",
@@ -141,150 +128,132 @@ const az = {
       timeline: "Müddət",
       timelinePlaceholder: "Nə vaxt başlayaq?",
       submit: "Təklif al",
-      note: "Orta cavab müddəti — 2 saat",
     },
     stage: {
-      url: "kehreba.az",
+      url: "brendiniz.az",
+      shopBrand: "Brendiniz",
       shopTitle: "Payız kolleksiyası",
       shopCta: "Səbətə at",
-      chatTitle: "Bulud AI",
+      chatTitle: "AI asistent",
       chatOnline: "Onlayn",
-      chatUser: "Kartımın limitini necə artıra bilərəm?",
-      chatBot: "Mobil tətbiqdə “Kartlar” bölməsinə keçin və “Limiti dəyiş” düyməsini seçin. Sizin üçün açım?",
+      chatUser: "Sifarişim nə vaxt çatdırılacaq?",
+      chatBot: "Sifarişiniz yoldadır. İzləmə linkini sizə göndərim?",
       chatInput: "Mesaj yazın…",
       crmTitle: "Satış hunisi",
       crmRevenue: "Aylıq gəlir",
       appGreeting: "Sabahınız xeyir",
+      appHeading: "Qəbullarım",
       appNext: "Növbəti qəbul",
-      appDoctor: "Dr. Günay Əhmədova",
-      chipConversion: "Konversiya",
-      chipSpeed: "Lighthouse",
-      chipAi: "AI agent aktivdir",
-    },
-    clients: {
-      title: "Bizə etibar edən şirkətlər",
+      appDoctor: "Diş müayinəsi",
+      chipLead: "Yeni müraciət",
+      chipLeadValue: "Saytdan · indicə",
+      chipDemo: "İlkin demo hazırdır",
+      chipAi: "AI asistent aktivdir",
     },
     services: {
       eyebrow: "Xidmətlər",
       title: "Biznesiniz üçün *tam dövrəli* rəqəmsal həllər",
       subtitle:
-        "Strategiyadan dizayna, proqramlaşdırmadan dəstəyə qədər — bütün məhsul dövrəsi bir komandada.",
+        "Strategiyadan dizayna, proqramlaşdırmadan dəstəyə qədər — bütün məhsul dövrəsi bir tərəfdaşla.",
     },
-    projects: {
-      eyebrow: "Seçilmiş işlər",
-      title: "Nəticəsi *ölçülən* layihələr",
+    demos: {
+      eyebrow: "Demo veb saytlar",
+      title: "Saytınız *necə görünə bilər*?",
       subtitle:
-        "Hər layihəni biznes məqsədi ilə başlayır, rəqəmlərlə yekunlaşdırırıq. Budur son işlərimizdən bəziləri.",
-    },
-    stats: {
-      eyebrow: "Rəqəmlərlə Naxis",
-      title: "Səkkiz ildir ki, *ideyaları* məhsula çeviririk",
-      items: [
-        { value: 120, suffix: "+", label: "Tamamlanmış layihə" },
-        { value: 8, suffix: "", label: "İllik təcrübə" },
-        { value: 40, suffix: "+", label: "Mütəxəssis" },
-        { value: 12, suffix: "", label: "Ölkədə müştəri" },
-      ],
-    },
-    why: {
-      eyebrow: "Niyə Naxis",
-      title: "Podratçı yox, *texnoloji tərəfdaş*",
-      subtitle: "Müştərilərimizin 80%-i ikinci layihə üçün yenidən bizə qayıdır. Səbəbi sadədir.",
-      items: [
-        {
-          title: "Biznes nəticəsinə fokus",
-          text: "Hər layihəni ölçülə bilən məqsədlə başlayırıq: satış, müraciət, vaxt qənaəti. Gözəl dizayn — vasitədir, məqsəd deyil.",
-        },
-        {
-          title: "Tam şəffaf proses",
-          text: "İki həftədən bir canlı demo, açıq tapşırıq lövhəsi və sabit qiymət. Sürprizlər yalnız xoş olanlar olur.",
-        },
-        {
-          title: "Bir komanda, tam dövrə",
-          text: "Strateq, dizayner, mühəndis və AI mütəxəssisi eyni masada oturur — məlumat itkisi və gecikmə olmadan.",
-        },
-        {
-          title: "Beynəlxalq standartlar",
-          text: "Kod keyfiyyəti, təhlükəsizlik və əlçatanlıq üzrə qlobal məhsul şirkətlərinin standartları ilə işləyirik.",
-        },
-        {
-          title: "Uzunmüddətli dəstək",
-          text: "Buraxılış — yalnız başlanğıcdır. SLA əsasında dəstək və davamlı inkişafla məhsulunuzu böyüdürük.",
-        },
-      ],
-      metricLabel: "Müştərilərin geri dönüş əmsalı",
-      demoLabel: "Sprint demo",
-      uptimeLabel: "Uptime SLA",
+        "Müxtəlif sahələr üçün Envo-nun hazırladığı nümunə saytlar. Bunlar müştəri işi deyil — istiqaməti seçməyə kömək edən demolardır.",
+      moreTitle: "Sahənizi burada görmürsünüz?",
+      moreText: "Biznesiniz haqqında yazın — sizin sahəniz üçün ilkin demonun istiqamətini birlikdə müəyyən edək.",
     },
     process: {
       eyebrow: "Proses",
-      title: "İdeyadan *buraxılışa* qədər",
-      subtitle: "Aydın mərhələlər, sabit müddətlər və hər addımda sizin iştirakınız.",
+      title: "Necə *işləyirik*?",
+      subtitle:
+        "Veb sayt layihələrində qərar verməzdən əvvəl istiqaməti görməyiniz üçün ilkin demo ilə işləyirik.",
+      serviceLink: "Veb sayt xidməti",
       steps: [
         {
-          title: "Kəşf",
-          text: "Biznes məqsədlərinizi, istifadəçilərinizi və bazarı araşdırırıq. Nəticədə aydın məhsul strategiyası və texniki plan yaranır.",
-          duration: "1–2 həftə",
+          title: "Tanışlıq",
+          text: "Biznesi, saytın məqsədini və əsas ehtiyacları dəqiqləşdiririk.",
         },
         {
-          title: "Dizayn",
-          text: "Prototiplər, vizual konsepsiya və dizayn sistemi hazırlayır, real istifadəçilərlə test edirik.",
-          duration: "2–4 həftə",
+          title: "İlkin demo",
+          text: "Razılaşdırılmış istiqamət üzrə saytın ilkin görünüşünü təqdim edirik.",
         },
         {
-          title: "İnkişaf",
-          text: "İki həftəlik sprintlərlə qurur, hər sprintin sonunda işləyən versiyanı göstəririk.",
-          duration: "4–12 həftə",
+          title: "Rəy və düzəlişlər",
+          text: "Demo üzrə rəyi toplayır, məzmunu və tərtibatı dəqiqləşdiririk.",
         },
         {
-          title: "Buraxılış",
-          text: "Performans, təhlükəsizlik və keyfiyyət yoxlamalarından sonra məhsulu istifadəçilərə təqdim edirik.",
-          duration: "1 həftə",
-        },
-        {
-          title: "Böyümə",
-          text: "Analitika, A/B testlər və yeni funksiyalarla məhsulunuzu davamlı inkişaf etdiririk.",
-          duration: "Davamlı",
+          title: "Yayıma hazırlıq",
+          text: "Razılaşdırılmış işi tamamlayır, yoxlayır və yayıma hazırlayırıq.",
         },
       ],
     },
-    testimonials: {
-      eyebrow: "Müştəri rəyləri",
-      title: "Tərəfdaşlarımız *nə deyir*",
+    why: {
+      eyebrow: "Niyə Envo",
+      title: "Podratçı yox, *texnoloji tərəfdaş*",
+      subtitle:
+        "Hər layihəyə biznes məqsədindən başlayır, prosesi şəffaf saxlayır və nəticəni sizinlə birlikdə formalaşdırırıq.",
+      items: [
+        {
+          title: "Biznes məqsədinə fokus",
+          text: "Hər layihəni aydın məqsədlə başlayırıq: müraciət, satış və ya vaxt qənaəti. Gözəl dizayn məqsəd deyil, ona çatmaq üçün vasitədir.",
+        },
+        {
+          title: "Şəffaf proses",
+          text: "Hər mərhələnin nəticəsini görürsünüz: ilkin demodan yayıma qədər rəyinizlə irəliləyirik.",
+        },
+        {
+          title: "Bir tərəfdaş, dörd istiqamət",
+          text: "Veb, mobil, süni intellekt və CRM/ERP həllərini vahid planla qururuq — ayrı-ayrı podratçılar arasında məlumat itkisi olmadan.",
+        },
+        {
+          title: "Müasir standartlar",
+          text: "Kod keyfiyyəti, təhlükəsizlik və əlçatanlıq üzrə müasir tövsiyələrə əsaslanırıq.",
+        },
+        {
+          title: "Dəstək və inkişaf",
+          text: "Yayımdan sonrakı dəstək və inkişaf işlərinin həcmini və şərtlərini birlikdə razılaşdırırıq.",
+        },
+      ],
+      goalsLabel: "Layihənin məqsədi",
+      goals: ["Müraciətlər", "Onlayn satış", "Vaxt qənaəti"],
+      flow: ["Demo", "Rəy", "Yayım"],
     },
     blog: {
       eyebrow: "Bloq",
       title: "Texnologiya və biznes haqqında *düşüncələr*",
-      subtitle: "Komandamızın praktik təcrübəsindən doğan məqalələr və bələdçilər.",
+      subtitle: "Veb, mobil, süni intellekt və biznes sistemləri haqqında praktik məqalələr və bələdçilər.",
     },
     faq: {
       eyebrow: "FAQ",
       title: "Tez-tez verilən *suallar*",
-      subtitle: "Cavabını tapmadığınız sual var? Bizə yazın — bir neçə saat ərzində cavab veririk.",
+      subtitle: "Cavabını tapmadığınız sual var? Müraciət formasından bizə yazın.",
+      ask: "Sual göndər",
       items: [
         {
-          q: "Layihənin qiyməti necə hesablanır?",
-          a: "Qiymət layihənin həcmindən, funksionallığından və müddətindən asılıdır. Kəşf görüşündən sonra sabit qiymətli, mərhələlərə bölünmüş yazılı təklif təqdim edirik — gizli xərclər olmadan.",
+          q: "Layihənin qiyməti necə müəyyən edilir?",
+          a: "Qiymət layihənin həcmindən, funksionallığından və müddətindən asılıdır. Tanışlıqdan sonra işin tərkibini, mərhələlərini və qiymətini yazılı təklifdə təqdim edirik.",
         },
         {
-          q: "Layihəni nə qədər müddətə tamamlayırsınız?",
-          a: "Landing səhifə 2–3 həftəyə, korporativ sayt 4–6 həftəyə, mobil tətbiq və ya CRM sistemi isə 2–4 aya hazır olur. Böyük layihələri mərhələlərə bölür və ilk nəticəni tez təqdim edirik.",
+          q: "Layihə nə qədər vaxt aparır?",
+          a: "Müddət işin həcmindən, inteqrasiyalardan və məzmunun hazır olmasından asılıdır. Tanışlıqdan sonra mərhələlər üzrə planı və müddəti birlikdə razılaşdırırıq.",
         },
         {
-          q: "Xarici müştərilərlə işləyirsiniz?",
-          a: "Bəli. 12 ölkədən müştərilərimiz var. Azərbaycan, ingilis və rus dillərində işləyir, fərqli saat qurşaqlarına uyğun ünsiyyət qururuq.",
+          q: "İlkin demo nədir?",
+          a: "İlkin demo razılaşdırılmış istiqamət üzrə saytın ilkin görünüşüdür. O, son qərardan əvvəl saytın quruluşunu, üslubunu və əsas bölmələrini görməyə kömək edir. Demonun şərtləri müraciətdən sonra ayrıca razılaşdırılır.",
         },
         {
           q: "Buraxılışdan sonra dəstək verirsiniz?",
-          a: "Bəli. Hər layihədən sonra 3 ay pulsuz texniki dəstək veririk. Daha sonra SLA əsasında aylıq dəstək və inkişaf paketləri təklif edirik.",
+          a: "Bəli, buraxılışdan sonra dəstək və inkişaf xidməti təklif edirik. Dəstəyin həcmi və şərtləri layihə təklifində ayrıca razılaşdırılır.",
         },
         {
           q: "Mövcud sistemimizi yeniləyə bilərsiniz?",
-          a: "Əlbəttə. Əvvəlcə texniki və UX auditi aparır, sonra ya mərhələli təkmilləşdirmə, ya da sıfırdan yenidən qurma üçün əsaslandırılmış tövsiyə veririk.",
+          a: "Bəli. Əvvəlcə texniki və UX auditi aparır, sonra mərhələli təkmilləşdirmə və ya yenidən qurma üçün əsaslandırılmış tövsiyə veririk.",
         },
         {
           q: "Məxfilik müqaviləsi (NDA) imzalayırsınız?",
-          a: "Bəli. İlk görüşdən əvvəl NDA imzalaya bilərik. Bütün kod və intellektual mülkiyyət hüquqları layihənin sonunda tam olaraq sizə keçir.",
+          a: "Bəli, ehtiyac olduqda layihənin detallarını müzakirə etməzdən əvvəl məxfilik müqaviləsi imzalaya bilərik. Kod və əqli mülkiyyət hüquqları ilə bağlı şərtlər müqavilədə razılaşdırılır.",
         },
       ],
     },
@@ -293,10 +262,10 @@ const az = {
   ctaBlock: {
     eyebrow: "Növbəti addım",
     title: "Növbəti *böyük layihənizi* birlikdə quraq",
-    text: "45 dəqiqəlik pulsuz konsultasiyada ideyanızı dinləyir, texniki həll, müddət və büdcə üzrə ilkin təklif veririk.",
+    text: "Layihəniz haqqında yazın — ideyanızı dinləyir, həll, mərhələlər və növbəti addımlar üzrə təklif hazırlayaq.",
     primary: "Layihəyə başla",
-    secondary: "WhatsApp-da yaz",
-    response: "Orta cavab müddəti — 2 saat",
+    secondary: "Demo saytlara bax",
+    whatsapp: "WhatsApp-da yaz",
   },
 
   servicesPage: {
@@ -304,64 +273,65 @@ const az = {
     title: "Biznesinizi böyüdən *dörd istiqamət*",
     subtitle:
       "Hər xidmət ayrıca güclüdür, birlikdə isə vahid rəqəmsal ekosistem yaradır: sayt müştəri gətirir, tətbiq onu saxlayır, AI prosesləri sürətləndirir, CRM isə hamısını idarə edir.",
-    ecosystem: "Vahid ekosistem",
-    modelsEyebrow: "Əməkdaşlıq",
-    modelsTitle: "Sizə uyğun *əməkdaşlıq* modeli",
-    models: [
-      {
-        title: "Sabit qiymətli layihə",
-        text: "Aydın tapşırıq, sabit büdcə və müddət. Yeni sayt, tətbiq və ya MVP üçün ideal seçim.",
-        tag: "Ən populyar",
-      },
-      {
-        title: "Ayrılmış komanda",
-        text: "Məhsulunuz üzərində tam zamanlı işləyən dizayner, mühəndis və menecerlərdən ibarət komanda.",
-        tag: "Miqyas üçün",
-      },
-      {
-        title: "Dəstək və inkişaf",
-        text: "SLA əsasında texniki dəstək, monitorinq və aylıq inkişaf saatları.",
-        tag: "Uzunmüddətli",
-      },
-    ],
     stackEyebrow: "Texnologiyalar",
     stackTitle: "Etibarlı və *müasir* texnologiya yığını",
+    demoEyebrow: "Demo saytlar",
+    demoTitle: "Veb sayt düşünürsünüz? *Əvvəlcə demoya* baxın",
+    demoText:
+      "Kafe, gözəllik salonu, avtoservis və stomatologiya üçün hazırladığımız nümunə saytlar saytınızın necə görünə biləcəyini göstərir.",
   },
 
   serviceDetail: {
     featuresEyebrow: "İmkanlar",
     featuresTitle: "Nə *təklif edirik*",
-    benefitsEyebrow: "Nəticələr",
-    benefitsTitle: "Orta hesabla müştərilərimizin *əldə etdiyi* nəticələr",
     processEyebrow: "Proses",
     processTitle: "Addım-addım *necə işləyirik*",
-    deliverablesTitle: "Layihənin sonunda əldə edirsiniz",
+    deliverablesTitle: "Layihənin tərkibinə daxil ola bilər",
     stackTitle: "Texnologiyalar",
-    relatedEyebrow: "Keyslər",
-    relatedTitle: "Bu istiqamətdə *layihələrimiz*",
     faqTitle: "Tez-tez verilən *suallar*",
     otherServices: "Digər xidmətlər",
-    pricingNote: "Dəqiq qiymət kəşf görüşündən sonra müəyyən edilir.",
+    asideTitle: "Layihənizi müzakirə edək",
+    pricingNote: "Qiymət və müddət layihənin həcminə görə tanışlıqdan sonra yazılı şəkildə razılaşdırılır.",
+    demoEyebrow: "İlkin demo",
+    demoTitle: "Qərar verməzdən əvvəl *saytınızı görün*",
+    demoText:
+      "Veb sayt layihələrində razılaşdırılmış istiqamət üzrə ilkin demo hazırlayırıq. Sahələr üzrə nümunə saytlarımıza baxın və ya biznesiniz üçün demo istəyin.",
   },
 
-  projectsPage: {
-    eyebrow: "Portfolio",
-    title: "Rəqəmlərlə danışan *layihələr*",
+  demosPage: {
+    eyebrow: "Demolar",
+    title: "Sahələr üzrə *demo saytlar*",
     subtitle:
-      "Bank, pərakəndə, səhiyyə, logistika və daşınmaz əmlak sahələrində şirkətlərin rəqəmsal böyüməsinə necə kömək etdiyimizə baxın.",
-    filterLabel: "Xidmətə görə süz",
+      "Envo-nun müxtəlif sahələr üçün hazırladığı nümunə saytlar. Hər demonu açıb bölmələrinə, funksiyalarına və mobil görünüşünə baxa bilərsiniz.",
+    note: "Bu səhifədəki bütün saytlar Envo-nun demo nümunələridir. Onlar müştəri işi deyil; ad, mətn və vizuallar nümunə xarakterlidir.",
+    ctaTitle: "Biznesiniz üçün demo istəyirsiniz?",
+    ctaText:
+      "Müraciətdə biznesinizi və saytdan gözləntilərinizi qısa yazın — demonun istiqamətini birlikdə dəqiqləşdirək.",
   },
 
-  projectDetail: {
-    overview: "Layihə haqqında",
-    challenge: "Çağırış",
-    solution: "Həll",
-    approach: "Yanaşma",
-    results: "Nəticələr",
-    resultsTitle: "Rəqəmlərdə *nəticə*",
-    stack: "Texnologiyalar",
-    next: "Növbəti layihə",
-    gallery: "Ekranlar",
+  demo: {
+    badge: "Demo",
+    label: "Nümunə sayt",
+    allDemos: "Bütün demolar",
+    envoHome: "Envo ana səhifəsi",
+    cta: "Biznesim üçün demo istəyirəm",
+    ctaShort: "Demo istəyirəm",
+    disclaimer:
+      "Bu, Envo-nun hazırladığı demo saytdır. Biznes adı, mətnlər və vizuallar nümunə xarakterlidir və real şirkətə aid deyil.",
+    bookingNotice:
+      "Demo rejimi: bu forma heç bir müraciət göndərmir. Biznesiniz üçün belə funksiyanı real saytda qura bilərik.",
+    placeholders: {
+      addressLabel: "Ünvan",
+      address: "Biznesinizin ünvanı",
+      phoneLabel: "Telefon",
+      phone: "Telefon nömrəniz",
+      hoursLabel: "İş saatları",
+      hours: "İş saatlarınız",
+    },
+    outroEyebrow: "Envo demo",
+    outroTitle: "Belə bir sayt *biznesiniz üçün* də hazırlana bilər",
+    outroText: "Müraciətdə biznesinizi qısa təsvir edin — ilkin demonun istiqamətini birlikdə müəyyən edək.",
+    otherDemos: "Digər demolar",
   },
 
   blogPage: {
@@ -378,78 +348,58 @@ const az = {
     share: "Paylaş",
     copyLink: "Linki kopyala",
     copied: "Kopyalandı!",
-    writtenBy: "Müəllif",
     relatedTitle: "Oxşar *yazılar*",
     back: "Bütün yazılar",
     ctaTitle: "Bu mövzuda layihəniz var?",
-    ctaText: "Mütəxəssislərimizlə pulsuz konsultasiya planlaşdırın.",
+    ctaText: "Layihəniz haqqında yazın — növbəti addımları birlikdə müəyyən edək.",
   },
 
   about: {
     hero: {
       eyebrow: "Haqqımızda",
-      title: "Rəqəmsal məhsulları *naxış kimi* toxuyuruq",
+      title: "Bizneslər üçün *rəqəmsal həllər* hazırlayırıq",
       subtitle:
-        "Biz strateqlərdən, dizaynerlərdən və mühəndislərdən ibarət Bakı studiyasıyıq. 2018-ci ildən bəri bizneslərin texnologiya ilə böyüməsinə kömək edirik.",
+        "Envo veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir.",
     },
-    word: {
-      term: "naxış",
-      phonetic: "[na·xış]",
-      type: "isim",
-      definition:
-        "Bir-birinə dəqiqliklə bağlanmış minlərlə elementdən yaranan bütöv və ahəngdar kompozisiya.",
-    },
-    story: {
-      eyebrow: "Hekayəmiz",
-      title: "Adımız Azərbaycan *xalçasından* gəlir",
+    intro: {
+      eyebrow: "Biz kimik",
+      title: "Texnologiyanı biznesin *məqsədinə* bağlayırıq",
       paragraphs: [
-        "Xalçaçı ustalar minlərlə ilməni böyük səbir və dəqiqliklə birləşdirib nəsillərə miras qalan əsərlər yaradır. Hər ilmə kiçikdir, lakin birlikdə onlar bütöv bir hekayə danışır.",
-        "Biz də rəqəmsal məhsulları eyni yanaşma ilə qururuq. Hər piksel, hər kod sətri və hər qərar ümumi naxışın bir parçasıdır. Strategiya, dizayn, mühəndislik və süni intellekt bir-birindən ayrı deyil — onlar birlikdə müştəriləriniz üçün ahəngdar təcrübə yaradır.",
-        "Üç nəfərlik komanda ilə başladığımız yol bu gün 40-dan çox mütəxəssisi və 12 ölkədə müştərini birləşdirir. Amma prinsipimiz dəyişməyib: az, lakin mükəmməl.",
+        "Envo bizneslərin rəqəmsal ehtiyaclarını bir yerdə həll edir: müştəri cəlb edən saytdan, hər gün istifadə olunan mobil tətbiqdən, prosesləri sürətləndirən süni intellektdən və işi vahid sistemdə toplayan CRM/ERP-dən.",
+        "Hər layihəyə texnologiya seçimi ilə deyil, biznesin məqsədini anlamaqla başlayırıq. Sonra həlli mərhələlərlə, sizin rəyinizlə birlikdə qururuq.",
+        "Veb sayt layihələrində qərar verməzdən əvvəl istiqaməti görməyiniz üçün ilkin demo hazırlayırıq — beləcə gözləntilər əvvəldən aydın olur.",
       ],
     },
-    values: {
-      eyebrow: "Dəyərlərimiz",
-      title: "Bizi *fərqləndirən* prinsiplər",
+    directions: {
+      eyebrow: "İstiqamətlər",
+      title: "Bizneslərə *dörd istiqamətdə* xidmət göstəririk",
+      subtitle: "Hər istiqamət ayrıca işləyir, birlikdə isə vahid rəqəmsal sistem yaradır.",
+    },
+    approach: {
+      eyebrow: "Yanaşma",
+      title: "Layihəyə *necə yanaşırıq*",
       items: [
         {
-          title: "İnsan mərkəzli dizayn",
-          text: "Hər qərarı real istifadəçilərin ehtiyacları ilə yoxlayırıq. Sadəlik — ən çətin, amma ən dəyərli işdir.",
+          title: "Məqsəddən başlayırıq",
+          text: "İlk sual “hansı texnologiya?” deyil, “biznes nəyə nail olmalıdır?” sualıdır. Həlli bu məqsədə görə seçirik.",
         },
         {
-          title: "Mühəndislik dəqiqliyi",
-          text: "Təmiz kod, avtomatik testlər və düşünülmüş arxitektura. Bu gün sürətli, sabah miqyaslana bilən.",
+          title: "Əvvəlcə göstəririk",
+          text: "Mümkün olduqda erkən mərhələdə ilkin görünüş və ya prototip təqdim edirik ki, qərarlar real nümunə üzərində verilsin.",
         },
         {
-          title: "Tam şəffaflıq",
-          text: "Açıq proseslər, dürüst qiymətləndirmə və hər mərhələdə aydın ünsiyyət.",
+          title: "Aydın ünsiyyət",
+          text: "Hər mərhələnin məqsədini, nəticəsini və növbəti addımı sadə dillə izah edirik.",
         },
         {
-          title: "Uzunmüddətli tərəfdaşlıq",
-          text: "Layihə bitəndə əlaqə bitmir. Müştərilərimizin böyük əksəriyyəti illərdir bizimlədir.",
+          title: "Davamlı həll",
+          text: "Sonradan genişləndirilə bilən, idarəsi rahat və müasir texnologiyalara əsaslanan həllər qururuq.",
         },
       ],
     },
-    timeline: {
-      eyebrow: "Yolumuz",
-      title: "Üç nəfərdən *qırx nəfərə*",
-      items: [
-        { year: "2018", title: "Başlanğıc", text: "Naxis üç nəfərlik komanda ilə Bakıda kiçik ofisdə quruldu." },
-        { year: "2020", title: "Mobil istiqamət", text: "Mobil komanda yaradıldı və ilk beynəlxalq müştəri ilə əməkdaşlığa başlandı." },
-        { year: "2022", title: "Biznes sistemləri", text: "CRM/ERP şöbəsi açıldı, 50-ci layihə uğurla təhvil verildi." },
-        { year: "2024", title: "AI laboratoriyası", text: "Azərbaycan dilli süni intellekt həlləri üzrə daxili laboratoriya quruldu." },
-        { year: "2026", title: "Bu gün", text: "40+ mütəxəssis, 120+ layihə və 12 ölkədə müştərilər." },
-      ],
-    },
-    team: {
-      eyebrow: "Komanda",
-      title: "Naxis-in *arxasındakı* insanlar",
-      subtitle: "Məhsul düşüncəsi, dizayn həssaslığı və mühəndislik təcrübəsini birləşdirən rəhbər komanda.",
-    },
-    careers: {
-      title: "Komandamıza qoşulun",
-      text: "İstedadlı dizayner və mühəndisləri həmişə axtarırıq. CV-nizi və portfolionuzu göndərin.",
-      cta: "CV göndər",
+    demo: {
+      title: "Veb sayt layihələrində ilkin demo ilə başlayırıq",
+      text: "Kafe, gözəllik salonu, avtoservis və stomatologiya üçün nümunə saytlarımıza baxın və ya biznesiniz üçün demo istəyin.",
     },
   },
 
@@ -458,19 +408,17 @@ const az = {
       eyebrow: "Əlaqə",
       title: "Gəlin *tanış olaq*",
       subtitle:
-        "Layihəniz haqqında bir neçə cümlə yazın — 24 saat ərzində sizinlə əlaqə saxlayıb pulsuz konsultasiya təyin edək.",
+        "Layihəniz haqqında bir neçə cümlə yazın — müraciətinizi nəzərdən keçirib tanışlıq üçün sizinlə əlaqə saxlayaq.",
     },
     channels: {
+      title: "Birbaşa əlaqə",
       email: "E-poçt",
       phone: "Telefon",
       whatsapp: "WhatsApp",
-      whatsappText: "Sürətli cavab üçün yazın",
+      whatsappText: "Mesaj yazın",
       office: "Ofis",
-      hours: "İş saatları",
-      hoursValue: "B.e. – Cümə, 09:00 – 19:00",
       map: "Xəritədə aç",
     },
-    address: "Nizami küçəsi 90A, Bakı AZ1010",
     form: {
       title: "Layihə müraciəti",
       subtitle: "Bütün sahələri doldurmaq vacib deyil — ən əsası, ideyanızı bizimlə bölüşün.",
@@ -482,6 +430,13 @@ const az = {
       phonePlaceholder: "+994 50 000 00 00",
       company: "Şirkət",
       companyPlaceholder: "Şirkətin adı",
+      topic: "Müraciətin növü",
+      topicOptions: [
+        { value: "project", label: "Layihə müraciəti" },
+        { value: "demo", label: "Biznesim üçün demo" },
+      ],
+      industry: "Biznesinizin sahəsi",
+      industryOther: "Digər sahə",
       service: "Sizi maraqlandıran xidmət",
       budget: "Təxmini büdcə",
       timeline: "Nə vaxt başlamaq istəyirsiniz?",
@@ -491,46 +446,48 @@ const az = {
       submit: "Müraciəti göndər",
       sending: "Göndərilir…",
       successTitle: "Təşəkkür edirik!",
-      successText: "Müraciətiniz qəbul edildi. Menecerimiz 24 saat ərzində sizinlə əlaqə saxlayacaq.",
+      successText: "Müraciətiniz qəbul edildi. Tezliklə sizinlə əlaqə saxlayacağıq.",
       again: "Yeni müraciət",
+      disabled: "Onlayn müraciət qəbulu hazırda aktiv deyil.",
       errors: {
         required: "Bu sahəni doldurun",
         email: "Düzgün e-poçt ünvanı daxil edin",
         phone: "Düzgün telefon nömrəsi daxil edin",
         consent: "Davam etmək üçün razılıq verin",
-        generic: "Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.",
+        generic: "Müraciəti göndərmək mümkün olmadı. Zəhmət olmasa bir az sonra yenidən cəhd edin.",
       },
-      privacy: "Məlumatlarınız üçüncü şəxslərlə paylaşılmır.",
+      privacy: "Məlumatlarınız yalnız müraciətinizə cavab vermək üçün istifadə olunur.",
     },
     next: {
       title: "Müraciətdən sonra nə baş verir?",
       steps: [
-        "24 saat ərzində menecerimiz sizinlə əlaqə saxlayır",
-        "45 dəqiqəlik pulsuz konsultasiya keçiririk",
-        "Bir həftə ərzində texniki və maliyyə təklifi təqdim edirik",
+        "Müraciətinizi nəzərdən keçiririk",
+        "Tanışlıq üçün sizinlə əlaqə saxlayırıq",
+        "Növbəti addımları birlikdə razılaşdırırıq",
       ],
+    },
+    demoCard: {
+      title: "Veb sayt düşünürsünüz?",
+      text: "Müraciətdən əvvəl sahənizə uyğun demo saytlara baxın.",
     },
   },
 
   footer: {
-    tagline: "Rəqəmsal məhsulları ustalıqla quran Bakı texnologiya studiyası.",
-    newsletterTitle: "Aylıq texnologiya bülleteni",
-    newsletterText: "Ayda bir dəfə — spam olmadan, yalnız faydalı yazılar.",
-    newsletterPlaceholder: "E-poçt ünvanınız",
-    newsletterCta: "Abunə ol",
-    newsletterSuccess: "Təşəkkürlər! Abunəliyiniz qeydə alındı.",
+    tagline: "Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayan rəqəmsal agentlik.",
     services: "Xidmətlər",
     company: "Şirkət",
     contact: "Əlaqə",
+    contactText: "Layihəniz və ya demo istəyiniz üçün müraciət formasından istifadə edin.",
+    briefLink: "Müraciət forması",
     follow: "Bizi izləyin",
     rights: "Bütün hüquqlar qorunur.",
-    madeIn: "Bakıda sevgi ilə hazırlanıb",
+    disciplines: "Veb · Mobil · AI · CRM/ERP",
     backToTop: "Yuxarı qayıt",
   },
 
   notFound: {
     eyebrow: "Xəta 404",
-    title: "Bu səhifə *naxışdan* kənarda qalıb",
+    title: "Bu səhifə *tapılmadı*",
     text: "Axtardığınız səhifə köçürülüb, silinib və ya heç vaxt mövcud olmayıb.",
     home: "Ana səhifəyə qayıt",
     contact: "Bizimlə əlaqə",

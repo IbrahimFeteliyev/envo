@@ -1,14 +1,22 @@
-import type { PostText } from "../types";
+import type { PostCategory, PostText } from "../types";
+
+export const postCategories: Record<PostCategory, string> = {
+  web: "Web development",
+  mobile: "Mobile",
+  ai: "Artificial intelligence",
+  crm: "CRM/ERP",
+  strategy: "Strategy",
+};
 
 export const posts: PostText[] = [
   {
     id: "website-cost-2026",
     slug: "website-cost-2026",
-    title: "What a website really costs in 2026 — and what to watch out for",
+    title: "What drives the cost of a website in 2026 — and what to watch out for",
     excerpt:
-      "You can get a quote of AZN 500 and another of AZN 15,000 for the same brief. Where does the difference come from, and how should you plan your budget?",
+      "You can receive quotes for the same brief that differ several times over. Where does the difference come from, and how should you plan your budget?",
     metaDescription:
-      "What drives website development costs in 2026? Realistic budgets and hidden costs for corporate websites, e-commerce stores and landing pages.",
+      "What drives website development costs in 2026? The factors that shape the budget for corporate websites, e-commerce stores and landing pages — and the hidden costs.",
     tags: ["Websites", "Budget", "E-commerce"],
     body: [
       {
@@ -30,10 +38,10 @@ export const posts: PostText[] = [
           "Speed, security and SEO requirements",
         ],
       },
-      { type: "h2", text: "Benchmark budgets for 2026" },
+      { type: "h2", text: "Types of websites and budget" },
       {
         type: "p",
-        text: "In the Baku market, a quality landing page typically costs AZN 1,500–3,000 and a corporate website AZN 2,500–8,000, while e-commerce platforms start at AZN 8,000. Custom web platforms and SaaS products call for larger budgets, depending on their functionality.",
+        text: "A landing page is usually the simplest format. A corporate website needs more pages and content management, while an e-commerce platform is more complex still, with payment, inventory and delivery integrations. Custom web platforms and SaaS products call for even larger budgets, depending on their functionality. An exact price can only be set once the brief is clear.",
       },
       {
         type: "callout",
@@ -43,17 +51,16 @@ export const posts: PostText[] = [
       { type: "h2", text: "Don’t forget the hidden costs" },
       {
         type: "p",
-        text: "Hosting, a domain, an SSL certificate, paid plugins and licenses, and content creation are often left out of the initial quote. But the biggest hidden cost is the customers a slow or poorly built site drives away. A one-second delay can cut conversion by up to 7%.",
+        text: "Hosting, a domain, an SSL certificate, paid plugins and licenses, and content creation are often left out of the initial quote. But the biggest hidden cost is the customers a slow or poorly built site drives away: the longer a page takes to load, the more likely visitors are to leave it.",
       },
       { type: "h2", text: "Treat your website as an investment, not an expense" },
       {
         type: "p",
-        text: "A well-built website can pay for itself within a few months. So the real question isn’t “how much?” but “how much will this site earn me?” Before the project kicks off, set measurable goals — number of inquiries, online sales, brand awareness — and ask your partner exactly how they plan to hit them.",
+        text: "A well-built website can pay for itself over time. So the real question isn’t “how much?” but “how much will this site earn me?” Before the project kicks off, set measurable goals — number of inquiries, online sales, brand awareness — and ask your partner exactly how they plan to hit them.",
       },
       {
         type: "quote",
         text: "You pay for a cheap website twice: once when it’s built, and again when it’s rebuilt.",
-        cite: "Rauf Aliyev, Naxis",
       },
     ],
   },
@@ -109,7 +116,7 @@ export const posts: PostText[] = [
       },
       {
         type: "p",
-        text: "The best strategy is to start small: a 3–4 week pilot on a single channel, covering the 20–30 most frequently asked questions. Once the results are measured, expanding the assistant’s capabilities and channels is both fast and low-risk.",
+        text: "The best strategy is to start small: a short pilot on a single channel, covering the most frequently asked questions. Once the results are measured, expanding the assistant’s capabilities and channels is both fast and low-risk.",
       },
     ],
   },
@@ -160,7 +167,7 @@ export const posts: PostText[] = [
         type: "ol",
         items: [
           "Document your current processes and prioritize the key problems",
-          "Start with the module that delivers the most value and see first results in 6–8 weeks",
+          "Start with the module that delivers the most value and see first results early",
           "Bring your team in early and make time for training",
         ],
       },
@@ -201,8 +208,8 @@ export const posts: PostText[] = [
       },
       {
         type: "callout",
-        title: "Our experience",
-        text: "At Naxis, we work with both technologies. The apps we’ve shipped over the past two years hold an average rating of 4.8, and we make the call every time based on the product’s requirements.",
+        title: "Our approach",
+        text: "At Envo, we don’t pick the technology in advance: we base the decision on the product’s requirements, your team’s experience and your plans for the future.",
       },
       { type: "h2", text: "When do you need native?" },
       {
@@ -223,7 +230,7 @@ export const posts: PostText[] = [
     body: [
       {
         type: "p",
-        text: "More than half of users leave a mobile site that takes longer than 3 seconds to load. Meanwhile, Google uses Core Web Vitals as a ranking factor in search results. In other words, a slow site loses both customers and visibility.",
+        text: "A significant share of visitors leave a slow mobile site without waiting for it to load. Meanwhile, Google considers Core Web Vitals as one of the ranking factors in search results. In other words, a slow site loses both customers and visibility.",
       },
       { type: "h2", text: "The three core metrics" },
       {
@@ -246,8 +253,8 @@ export const posts: PostText[] = [
       },
       {
         type: "callout",
-        title: "Real-world result",
-        text: "On the Kəhrəba project, conversion rose 38% after we cut mobile load time from 6 seconds to 1.2 seconds.",
+        title: "Practical tip",
+        text: "Start optimizing by measuring: compare real user data (Chrome UX Report, analytics) before and after your changes, so you see the impact in numbers rather than guesswork.",
       },
       { type: "h2", text: "CLS: a stable page, a happy user" },
       {
@@ -257,7 +264,6 @@ export const posts: PostText[] = [
       {
         type: "quote",
         text: "Performance is part of design. Even the most beautiful interface goes unseen if it takes too long to load.",
-        cite: "Tural Mammadov, Naxis",
       },
     ],
   },
@@ -308,7 +314,7 @@ export const posts: PostText[] = [
       {
         type: "callout",
         title: "Getting started",
-        text: "In a free 45-minute strategy session with the Naxis team, you can map out the first three priority steps for your business together.",
+        text: "In an initial conversation with Envo, we can map out the first priority steps for your business together. Write to us through the inquiry form.",
       },
     ],
   },

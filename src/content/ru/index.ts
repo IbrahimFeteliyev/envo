@@ -1,9 +1,8 @@
 import type { LocaleContent } from "../types";
-import { posts } from "./posts";
-import { projects } from "./projects";
+import { demos } from "./demos";
+import { postCategories, posts } from "./posts";
 import { services } from "./services";
-import { postCategories, team } from "./team";
 
-const content: LocaleContent = { services, projects, posts, team, postCategories };
+const content: LocaleContent = { services, demos, posts, postCategories };
 
 export default content;

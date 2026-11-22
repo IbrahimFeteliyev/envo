@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} — Digital Studio`,
+    name: `${siteConfig.name} — rəqəmsal agentlik`,
     short_name: siteConfig.name,
     description: "Veb saytlar, mobil tətbiqlər, süni intellekt və CRM/ERP həlləri.",
     start_url: "/",

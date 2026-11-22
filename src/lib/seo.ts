@@ -10,8 +10,10 @@ interface PageSeo {
   description: string;
   /** Localized slugs for detail pages so hreflang points to the right translation. */
   slugs?: Record<Locale, string>;
-  /** Use the title as-is (skip the "%s | Naxis" template). */
+  /** Use the title as-is (skip the "%s | Envo" template). */
   absoluteTitle?: boolean;
+  /** Keep the page out of search results (used for the fictional demo websites). */
+  noIndex?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
@@ -37,6 +39,7 @@ export function buildMetadata(seo: PageSeo): Metadata {
     title: seo.absoluteTitle ? { absolute: seo.title } : seo.title,
     description: seo.description,
     keywords: seo.keywords,
+    ...(seo.noIndex ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical, languages },
     openGraph: {
       type: seo.type ?? "website",
