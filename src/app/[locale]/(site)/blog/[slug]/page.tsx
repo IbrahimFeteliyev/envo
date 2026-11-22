@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import type { CSSProperties } from "react";
@@ -49,7 +50,19 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
-export default async function PostPage({ params }: PageProps<"/[locale]/blog/[slug]">) {
+/**
+ * The slug is URL data: reading it inside <Suspense> keeps the route's App Shell
+ * shareable for instant navigations (every slug is still fully prerendered).
+ */
+export default function PostPage({ params }: PageProps<"/[locale]/blog/[slug]">) {
+  return (
+    <Suspense fallback={<div aria-hidden="true" className="min-h-[80svh]" />}>
+      <PostContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PostContent({ params }: Pick<PageProps<"/[locale]/blog/[slug]">, "params">) {
   const { slug } = await params;
   const { locale, t } = await getI18n();
   const post = getPost(locale, slug);

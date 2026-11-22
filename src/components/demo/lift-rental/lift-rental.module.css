@@ -1,0 +1,301 @@
+/*
+ * Equipment-rental demo. Every rule is scoped under a local class, and every
+ * class, keyframe and custom property carries an `lr` prefix, so nothing can
+ * collide with Envo or another demo even if the bundler serves this file as
+ * plain CSS. Read class names through `styles.ts`, not this module directly.
+ */
+
+.lrRoot {
+  --lr-ink: #121214;
+  --lr-paper: #fbfaf7;
+  --lr-paper-2: #f3f0e9;
+  --lr-paper-3: #e8e3d8;
+  --lr-gold: #e8b53a;
+  --lr-gold-2: #f0c65e;
+  /* Gold dark enough for text on light backgrounds (≈5:1). */
+  --lr-gold-3: #8a6510;
+  --lr-smoke: #6b6862;
+  --lr-stone: #4f4d48;
+  --lr-danger: #b42318;
+  --lr-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --lr-ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  /* Envo demo bar (56px) + our sticky header. */
+  --lr-bar-h: 56px;
+  --lr-header-h: 4rem;
+
+  position: relative;
+  overflow-x: clip;
+  background: var(--lr-paper);
+  color: var(--lr-ink);
+  font-family: var(--lr-font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  interpolate-size: allow-keywords;
+}
+
+.lrRoot ::selection {
+  background: var(--lr-gold);
+  color: var(--lr-ink);
+}
+
+.lrRoot :focus-visible {
+  outline: 2px solid var(--lr-gold-3);
+  outline-offset: 3px;
+}
+
+.lrDisplay {
+  font-family: var(--lr-font-inter-tight), var(--lr-font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.lrContainer {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 48rem) {
+  .lrContainer {
+    padding-inline: 2rem;
+  }
+}
+
+/* Anchor targets sit below the Envo bar and our sticky header. */
+.lrAnchor {
+  scroll-margin-top: calc(var(--lr-bar-h) + var(--lr-header-h) + 1rem);
+}
+
+.lrHeader {
+  top: var(--lr-bar-h);
+}
+
+.lrMenuPanel {
+  height: calc(100dvh - var(--lr-bar-h) - var(--lr-header-h));
+}
+
+/* Hairline grid used as a quiet texture. */
+.lrGrid {
+  background-image:
+    linear-gradient(to right, rgb(18 18 20 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(18 18 20 / 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.lrGoldText {
+  background-image: linear-gradient(to right, #d09a1e, var(--lr-gold-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Hero entrance ---------- */
+@keyframes lrRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lrRise {
+  animation: lrRise 1100ms var(--lr-ease-out-expo) both;
+  animation-delay: var(--lr-d, 0ms);
+}
+.lrLineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+/* ---------- Hero scene ---------- */
+@keyframes lrDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.lrDraw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lrDraw 2400ms var(--lr-ease-in-out-quart) forwards;
+  animation-delay: var(--lr-d, 0ms);
+}
+@keyframes lrBoomRaise {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(-66deg);
+  }
+}
+@keyframes lrBasketLevel {
+  from {
+    transform: rotate(3deg);
+  }
+  to {
+    transform: rotate(66deg);
+  }
+}
+@keyframes lrBoomExtend {
+  from {
+    transform: translateX(-232px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes lrMarkerRise {
+  from {
+    top: var(--lr-from);
+  }
+  to {
+    top: var(--lr-to);
+  }
+}
+@property --lr-alt {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+@keyframes lrAltCount {
+  from {
+    --lr-alt: 0;
+  }
+  to {
+    --lr-alt: 65;
+  }
+}
+@keyframes lrFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lrGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.lrSceneBoom,
+.lrSceneBasket,
+.lrSceneTele,
+.lrSceneMarker {
+  transform-origin: 0 0;
+  animation-duration: 2600ms;
+  animation-timing-function: var(--lr-ease-in-out-quart);
+  animation-fill-mode: both;
+  animation-delay: 700ms;
+}
+.lrSceneBoom {
+  animation-name: lrBoomRaise;
+}
+.lrSceneBasket {
+  animation-name: lrBasketLevel;
+}
+.lrSceneTele {
+  animation-name: lrBoomExtend;
+  animation-delay: 1300ms;
+  animation-duration: 2000ms;
+}
+.lrSceneMarker {
+  animation-name: lrMarkerRise;
+  animation-duration: 3300ms;
+  transform-origin: initial;
+}
+.lrSceneAlt {
+  animation: lrAltCount 3300ms var(--lr-ease-in-out-quart) 700ms both;
+  counter-reset: lralt var(--lr-alt);
+}
+.lrSceneAlt::before {
+  content: counter(lralt);
+}
+.lrSceneLate {
+  animation: lrFadeIn 900ms ease 3600ms both;
+}
+.lrSceneGlow {
+  animation:
+    lrFadeIn 600ms ease 3400ms both,
+    lrGlow 2800ms ease-in-out 4000ms infinite;
+}
+
+/* ---------- Marquee ---------- */
+@keyframes lrMarquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.lrMarqueeMask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.lrMarquee {
+  display: flex;
+  width: max-content;
+  animation: lrMarquee 40s linear infinite;
+}
+
+/* ---------- Scroll reveal (only once JS is running, so content is never hidden without it) ---------- */
+.lrRevealReady [data-lr-reveal] {
+  transition:
+    opacity 900ms var(--lr-ease-out-expo),
+    transform 1100ms var(--lr-ease-out-expo);
+  transition-delay: var(--lr-reveal-delay, 0ms);
+}
+.lrRevealReady [data-lr-reveal]:not(.lrVisible) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+/* ---------- FAQ (native details) ---------- */
+.lrFaqItem > summary {
+  list-style: none;
+}
+.lrFaqItem > summary::-webkit-details-marker {
+  display: none;
+}
+.lrFaqIcon {
+  transition: transform 500ms var(--lr-ease-out-expo);
+}
+.lrFaqItem[open] .lrFaqIcon {
+  transform: rotate(45deg);
+}
+.lrFaqItem::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 500ms var(--lr-ease-out-expo),
+    content-visibility 500ms allow-discrete;
+}
+.lrFaqItem[open]::details-content {
+  block-size: auto;
+}
+
+/* ---------- Footer art ---------- */
+.lrSkylineMask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 35%);
+  mask-image: linear-gradient(to bottom, transparent, black 35%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lrRoot *,
+  .lrRoot *::before,
+  .lrRoot *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .lrMarquee {
+    animation: none;
+  }
+  .lrRevealReady [data-lr-reveal]:not(.lrVisible) {
+    opacity: 1;
+    transform: none;
+  }
+}

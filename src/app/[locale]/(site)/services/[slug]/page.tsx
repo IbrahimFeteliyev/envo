@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -47,7 +48,19 @@ const tone: Record<string, { chip: string }> = {
   mint: { chip: "bg-mint text-mint-ink" },
 };
 
-export default async function ServicePage({ params }: PageProps<"/[locale]/services/[slug]">) {
+/**
+ * The slug is URL data: reading it inside <Suspense> keeps the route's App Shell
+ * shareable for instant navigations (every slug is still fully prerendered).
+ */
+export default function ServicePage({ params }: PageProps<"/[locale]/services/[slug]">) {
+  return (
+    <Suspense fallback={<div aria-hidden="true" className="min-h-[80svh]" />}>
+      <ServiceContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceContent({ params }: Pick<PageProps<"/[locale]/services/[slug]">, "params">) {
   const { slug } = await params;
   const { locale, t } = await getI18n();
   const service = getService(locale, slug);
@@ -181,7 +194,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
       <Section className="pt-0!">
         <div className="container-x">
           <p className="eyebrow text-subtle">{sd.otherServices}</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {others.map((o) => (
               <Link
                 key={o.id}

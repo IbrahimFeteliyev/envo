@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, type Locale } from "./i18n/config";
-import { legacyPortfolioSegments, sectionFromAnySegment, sectionSegments, type SectionKey } from "./i18n/routing";
+import { legacyPortfolioSegments, retiredSlugs, sectionFromAnySegment, sectionSegments, type SectionKey } from "./i18n/routing";
 import { getSlugMap } from "./content";
 
 /** slug (any locale) → all localized slugs of that item, per section. */
@@ -19,6 +19,7 @@ const slugIndex: Partial<Record<SectionKey, Map<string, Record<Locale, string>>>
  *  - `/ru/uslugi/...`      → rewrite to `/ru/services/...`
  *  - `/az/...`, `/services` (in az), `/ru/services` → 308 to the canonical localized URL
  *  - `/layiheler/...`, `/en/projects/...` (former portfolio) → 307 to the demo gallery
+ *  - removed content (`retiredSlugs`, e.g. the former AI service) → 308 to the section index
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -69,6 +70,12 @@ export function proxy(request: NextRequest) {
   if (section && rest.length > 0 && section in slugIndex) {
     const entry = slugIndex[section]!.get(rest[0]);
     const url = request.nextUrl.clone();
+    if (!entry && retiredSlugs[section]?.includes(rest[0])) {
+      const prefix = locale === defaultLocale ? "" : `/${locale}`;
+      url.pathname = `${prefix}/${canonicalSegment}`;
+      url.search = "";
+      return NextResponse.redirect(url, 308);
+    }
     if (!entry || rest.length > 1) {
       url.pathname = `/${locale}/__not-found`;
       return NextResponse.rewrite(url);

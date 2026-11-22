@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
-import { DemoBooking } from "@/components/demo/demo-booking";
 import { DemoBar, DemoOutro } from "@/components/demo/demo-chrome";
-import { DemoFooter, DemoHero, DemoHighlights, DemoNav, DemoOffers, DemoRoot, DemoVisit } from "@/components/demo/demo-site";
+import { demoComponents } from "@/components/demo/registry";
 import { getDemo, getDemos, getSlugsFor } from "@/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, getI18n } from "@/i18n/get-dictionary";
@@ -20,54 +20,51 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/demos/[s
   if (!isLocale(locale)) return {};
   const demo = getDemo(locale, slug);
   if (!demo) return {};
-  const t = await getDictionary(locale);
   return buildMetadata({
     locale,
     route: "demos",
     slugs: getSlugsFor("demos", demo.id),
-    title: `${demo.industry} — ${t.demo.badge}`,
+    title: demo.name,
     description: demo.metaDescription,
-    // The sample businesses are fictional: keep them out of search results.
+    // The sample businesses are generic: keep them out of search results.
     noIndex: true,
   });
 }
 
 /**
- * A full Envo sample website for one industry. Rendered without the Envo
- * header/footer (see `(demo)/layout.tsx`) so it looks like its own site, but
- * always framed by the Envo demo bar, a "Demo" badge and a disclaimer.
+ * A full Envo demo. Rendered without the Envo header/footer (see
+ * `(demo)/layout.tsx`) so it looks like its own product, but always framed by
+ * the Envo demo bar (sticky, 56px) with a "Demo" badge and the Envo outro.
  */
-export default async function DemoPage({ params }: PageProps<"/[locale]/demos/[slug]">) {
+/**
+ * The slug is URL data: reading it inside <Suspense> keeps the route's App Shell
+ * shareable for instant navigations (every slug is still fully prerendered).
+ */
+export default function DemoPage({ params }: PageProps<"/[locale]/demos/[slug]">) {
+  return (
+    <Suspense fallback={<div aria-hidden="true" className="min-h-svh bg-paper" />}>
+      <DemoContentForSlug params={params} />
+    </Suspense>
+  );
+}
+
+async function DemoContentForSlug({ params }: Pick<PageProps<"/[locale]/demos/[slug]">, "params">) {
   const { slug } = await params;
   const { locale, t } = await getI18n();
   const demo = getDemo(locale, slug);
   if (!demo) notFound();
 
+  const DemoContent = demoComponents[demo.id];
   const others = getDemos(locale).filter((d) => d.id !== demo.id);
-  const requestHref = briefHref(locale, { service: "web", request: "demo", industry: demo.id });
-  const b = demo.site.booking;
+  const requestHref = briefHref(locale, { service: demo.service, request: "demo", industry: demo.id });
 
   return (
     <>
-      <DemoBar demo={demo} locale={locale} t={t} />
-      <DemoRoot demo={demo}>
-        <DemoNav demo={demo} badge={t.demo.badge} />
-        <DemoHero demo={demo} />
-        <DemoHighlights demo={demo} />
-        <DemoOffers demo={demo} />
-        <DemoBooking
-          title={b.title}
-          text={b.text}
-          groups={b.groups}
-          submit={b.submit}
-          notice={t.demo.bookingNotice}
-          requestLabel={t.demo.cta}
-          requestHref={requestHref}
-        />
-        <DemoVisit demo={demo} placeholders={t.demo.placeholders} />
-        <DemoFooter demo={demo} badge={t.demo.badge} disclaimer={t.demo.disclaimer} />
-      </DemoRoot>
-      <DemoOutro demo={demo} others={others} locale={locale} t={t} />
+      <DemoBar demo={demo} locale={locale} t={t} requestHref={requestHref} />
+      <div className="isolate">
+        <DemoContent locale={locale} requestHref={requestHref} labels={{ badge: t.demo.badge, request: t.demo.cta, disclaimer: t.demo.disclaimer }} />
+      </div>
+      <DemoOutro others={others} locale={locale} t={t} requestHref={requestHref} />
     </>
   );
 }

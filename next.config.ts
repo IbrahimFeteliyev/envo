@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
+        // Tailwind is only for global stylesheets. CSS Modules (the demos) must keep
+        // their `.module.css` name, otherwise `as` turns them into global CSS.
+        condition: { not: { path: /\.module\.css$/ } },
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

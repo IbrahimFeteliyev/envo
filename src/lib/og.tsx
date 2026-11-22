@@ -51,17 +51,11 @@ export async function renderOg({
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            right: -120,
-            top: -140,
-            width: 520,
-            height: 520,
-            borderRadius: 9999,
-            background: `radial-gradient(circle at 30% 30%, #ffffff 0%, ${tone} 25%, ${accent} 60%, #a82410 100%)`,
-          }}
-        />
+        {/* Large flat logo primitives (quarter circle + rounded square) in the page colours. */}
+        <div style={{ position: "absolute", right: 72, top: 64, display: "flex", gap: 20 }}>
+          <div style={{ width: 150, height: 150, background: tone, borderRadius: 32 }} />
+          <div style={{ width: 150, height: 150, background: accent, borderTopRightRadius: 150 }} />
+        </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <svg width="44" height="44" viewBox="0 0 40 40">
             <path d="M18 18H0A18 18 0 0 1 18 0Z" fill="#0b0b10" />
@@ -85,7 +79,7 @@ export async function renderOg({
           <span>{siteConfig.hasConfirmedDomain ? siteConfig.url.replace(/^https?:\/\//, "") : siteConfig.name}</span>
           <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ width: 10, height: 10, borderRadius: 9999, background: "#10b981" }} />
-            Web · Mobile · AI · CRM/ERP
+            Web · Mobile · CRM/ERP
           </span>
         </div>
       </div>

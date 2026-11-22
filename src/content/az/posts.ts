@@ -3,7 +3,6 @@ import type { PostCategory, PostText } from "../types";
 export const postCategories: Record<PostCategory, string> = {
   web: "Veb inkişaf",
   mobile: "Mobil",
-  ai: "Süni intellekt",
   crm: "CRM/ERP",
   strategy: "Strategiya",
 };
@@ -61,62 +60,6 @@ export const posts: PostText[] = [
       {
         type: "quote",
         text: "Ucuz sayt iki dəfə ödənilir: bir dəfə hazırlananda, bir dəfə də yenidən qurulanda.",
-      },
-    ],
-  },
-  {
-    id: "azerbaijani-ai-chatbot",
-    slug: "azerbaycan-dilinde-ai-chatbot",
-    title: "Azərbaycan dilində AI çatbot: biznesiniz üçün praktik bələdçi",
-    excerpt:
-      "Müasir dil modelləri artıq Azərbaycan dilində təbii danışır. Bəs çatbotu düzgün qurmaq, onu öz məlumatlarınızla işlətmək və nəticəni ölçmək üçün nə lazımdır?",
-    metaDescription:
-      "Azərbaycan dilində AI çatbot necə qurulur? RAG, bilik bazası, təhlükəsizlik və ROI hesablaması üzrə biznes üçün praktik bələdçi.",
-    tags: ["Süni intellekt", "Çatbot", "Avtomatlaşdırma"],
-    body: [
-      {
-        type: "p",
-        text: "Hələ bir neçə il əvvəl Azərbaycan dilində işləyən çatbotlar əvvəlcədən yazılmış cavab ssenarilərindən ibarət idi və müştərilər tez bir zamanda onlardan bezirdi. Bu gün böyük dil modelləri sayəsində AI asistentlər sualı anlayır, konteksti yadda saxlayır və cavabı insan kimi formalaşdırır.",
-      },
-      { type: "h2", text: "Çatbot hansı tapşırıqları həll edə bilər?" },
-      {
-        type: "ul",
-        items: [
-          "Tez-tez verilən sualların 7/24 cavablandırılması",
-          "Sifariş statusunun və hesab məlumatlarının yoxlanması",
-          "Qəbula yazılma və müraciətlərin qeydiyyatı",
-          "Satış komandası üçün müştərilərin ilkin seçilməsi",
-          "Əməkdaşlar üçün daxili bilik bazası üzrə axtarış",
-        ],
-      },
-      { type: "h2", text: "RAG: çatbotu öz məlumatlarınızla işlətmək" },
-      {
-        type: "p",
-        text: "Dil modeli ümumi biliklərə malikdir, lakin sizin qiymətlərinizi, qaydalarınızı və məhsullarınızı bilmir. RAG (Retrieval-Augmented Generation) yanaşmasında asistent hər sualdan əvvəl şirkətinizin sənədlərində müvafiq məlumatı tapır və cavabı yalnız ona əsaslanaraq hazırlayır. Bu, “uydurma” cavabların qarşısını alır və məlumatın aktual qalmasını təmin edir.",
-      },
-      {
-        type: "callout",
-        title: "Vacib",
-        text: "Çatbotun keyfiyyəti modeldən çox, bilik bazasının keyfiyyətindən asılıdır. Layihəyə başlamazdan əvvəl sənədlərinizi, FAQ-ları və qaydalarınızı yeniləyin.",
-      },
-      { type: "h2", text: "Təhlükəsizlik və məxfilik" },
-      {
-        type: "p",
-        text: "Bank, səhiyyə və dövlət sektorunda məlumatların harada saxlanıldığı kritik məsələdir. Belə hallarda həll şirkətin öz infrastrukturunda yerləşdirilir, şəxsi məlumatlar modelə göndərilməzdən əvvəl maskalanır və hər dialoq audit jurnalında qeyd olunur.",
-      },
-      { type: "h2", text: "Nəticəni necə ölçmək lazımdır?" },
-      {
-        type: "ol",
-        items: [
-          "Avtomatik həll olunan sorğuların payı",
-          "Operatora ötürülən dialoqların sayı və səbəbləri",
-          "Orta cavab və gözləmə müddəti",
-          "Müştəri məmnuniyyəti (CSAT)",
-        ],
-      },
-      {
-        type: "p",
-        text: "Ən yaxşı strategiya kiçik başlamaqdır: bir kanal və ən çox təkrarlanan suallar üzrə qısa pilot. Nəticələr ölçüldükdən sonra asistentin imkanlarını və kanallarını genişləndirmək həm sürətli, həm də risksiz olur.",
       },
     ],
   },
@@ -297,7 +240,7 @@ export const posts: PostText[] = [
         items: [
           "Onlayn qeydiyyat və ya sifariş forması",
           "Müraciətlərin vahid CRM-də toplanması",
-          "Tez-tez verilən suallar üçün AI asistent",
+          "Saytda tez-tez verilən suallar bölməsi",
           "Avtomatik hesab-faktura və xatırlatmalar",
         ],
       },

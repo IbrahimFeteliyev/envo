@@ -4,14 +4,18 @@ import { Reveal } from "@/components/motion/reveal";
 import { AccentText } from "@/components/ui/accent-text";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/section";
-import { Capsule, GlassCube, Orb, Ring } from "@/components/visuals/shapes";
+import { Icon } from "@/components/ui/icon";
 import { siteConfig } from "@/config/site";
+import { getServices } from "@/content";
 import { getI18n } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
 
 export async function CtaBlock({ title, text }: { title?: string; text?: string }) {
   const { locale, t } = await getI18n();
   const c = t.ctaBlock;
+  const services = getServices(locale);
+  // Small UI cards for the three directions, placed around the headline on wide screens.
+  const spots = ["left-[6%] top-[14%] -rotate-[5deg] animate-float", "right-[6%] top-[18%] rotate-[4deg] animate-float-slow", "bottom-[12%] right-[11%] -rotate-[3deg] animate-float"];
 
   return (
     <section className="defer-render px-3 py-6 md:px-5" aria-labelledby="cta-title">
@@ -19,12 +23,22 @@ export async function CtaBlock({ title, text }: { title?: string; text?: string 
         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-[0.12] invert [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
         <div aria-hidden="true" className="absolute left-1/2 top-full size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_75_43/0.55),transparent)]" />
 
-        {/* 3D accents */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden text-[12px] md:block">
-          <Orb className="absolute left-[7%] top-[16%] size-24 animate-float" />
-          <Ring className="absolute right-[8%] top-[12%] size-36 animate-float-slow" color="#7c5cff" thickness="26%" />
-          <GlassCube size={6} className="absolute bottom-[14%] right-[14%]" />
-          <Capsule className="absolute bottom-[18%] left-[10%] h-9 w-28 -rotate-[28deg]" />
+        {/* What Envo builds: website, mobile app, CRM/ERP */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden xl:block">
+          {services.map((s, i) => (
+            <div key={s.id} className={`absolute w-48 rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10 backdrop-blur-sm ${spots[i % spots.length]}`}>
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-8 place-items-center rounded-lg bg-white/10 text-white">
+                  <Icon name={s.icon} className="size-4" />
+                </span>
+                <span className="text-sm font-medium text-white/85">{s.shortTitle}</span>
+              </div>
+              <div className="mt-3 space-y-1.5">
+                <span className="block h-1.5 w-4/5 rounded-full bg-white/20" />
+                <span className="block h-1.5 w-1/2 rounded-full bg-white/10" />
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="relative mx-auto max-w-4xl text-center">

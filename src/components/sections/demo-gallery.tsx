@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { getI18n } from "@/i18n/get-dictionary";
 import { briefHref, href } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
 /** Grid of demo website cards (home section + demo gallery page). */
 export function DemoGrid({
@@ -20,14 +21,14 @@ export function DemoGrid({
 }) {
   const demos = getDemos(locale);
   return (
-    <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {demos.map((demo, i) => (
-        <Reveal key={demo.id} delay={(i % 2) * 0.08} className="h-full">
+        <Reveal key={demo.id} delay={(i % 3) * 0.08} className={cn("h-full", demos.length % 2 === 1 && i === demos.length - 1 && "md:col-span-2 lg:col-span-1")}>
           <DemoCard
             demo={demo}
             locale={locale}
             headingLevel={headingLevel}
-            labels={{ badge: t.demo.badge, view: t.cta.viewDemo, cursor: t.cta.view }}
+            labels={{ badge: t.demo.badge, view: t.cta.viewDemo, cursor: t.cta.view, kind: t.demo.kinds[demo.kind] }}
           />
         </Reveal>
       ))}

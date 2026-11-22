@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Envo mark — four modular primitives in a 2×2 grid, one per discipline
- * (web, mobile, AI, systems); the accent quarter points forward. On hover the
+ * (website, mobile app, CRM/ERP and the client); the accent quarter points forward. On hover the
  * tiles shift and settle back into place.
  */
 export function LogoMark({ className, accent = "var(--color-accent)" }: { className?: string; accent?: string }) {

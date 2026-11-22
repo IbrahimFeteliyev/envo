@@ -6,7 +6,7 @@
  * only the loader needs to change.
  */
 
-export type ServiceId = "web" | "mobile" | "ai" | "crm";
+export type ServiceId = "web" | "mobile" | "crm";
 
 export type IconName =
   | "layout"
@@ -93,71 +93,43 @@ export interface ServiceText {
 
 export type Service = ServiceMeta & ServiceText;
 
-/* ───────────────────────── Demo websites ───────────────────────── */
+/* ───────────────────────── Demos ───────────────────────── */
 
 /**
- * Original sample websites made by Envo for common industries. They are
- * always labelled as demos and are never presented as client work.
+ * Envo demos: sample projects adapted from Envo-built prototypes. Every brand,
+ * person and contact detail is generic, every demo is labelled "Demo" and none
+ * of them is presented as client work. Interactive flows inside a demo are
+ * simulated in the browser and never send data anywhere.
  */
-export type DemoId = "cafe" | "beauty" | "auto" | "dental";
-
-export type DemoIcon = "cafe" | "beauty" | "auto" | "dental";
+export type DemoId = "language-school" | "course-platform" | "lift-rental";
 
 export interface DemoMeta {
   id: DemoId;
   order: number;
-  icon: DemoIcon;
-  /** `dark` renders the sample site on a dark background. */
-  scheme: "light" | "dark";
-  palette: {
-    /** Primary brand colour of the sample business. */
-    brand: string;
-    /** Text colour used on top of `brand`. */
-    onBrand: string;
-    /** Page background. */
-    surface: string;
-    /** Secondary background for cards and bands. */
-    soft: string;
-    /** Main text colour. */
-    ink: string;
-  };
+  /** Envo service the demo illustrates; pre-selected in the demo request brief. */
+  service: ServiceId;
+  /** "site" = marketing website, "app" = web application (dashboard). */
+  kind: "site" | "app";
+  /** Main colour of the sample design (card icon, OG image). */
+  color: string;
+  /** Light tint used behind the colour (OG image). */
+  tint: string;
+  /** Height in CSS px of the 1280px-wide card preview screenshots in `public/demos/previews`. */
+  previewHeight: number;
 }
 
 export interface DemoText {
   id: DemoId;
   slug: string;
-  /** Industry name shown on cards, e.g. "Kafe və restoran". */
+  /** Generic demo name, e.g. "Dil kursu demosu". */
+  name: string;
+  /** Business field — option in the demo request brief and OG eyebrow, e.g. "Dil kursu". */
   industry: string;
-  /** Name of the fictional sample business. */
-  brand: string;
-  /** Short card copy: what such a site can show. */
+  /** Short card copy: what the demo shows. */
   cardText: string;
   /** Feature chips on the card. */
   features: string[];
   metaDescription: string;
-  site: {
-    nav: { offer: string; booking: string; visit: string };
-    eyebrow: string;
-    /** Hero headline; *asterisks* mark the accent words. */
-    title: string;
-    text: string;
-    primaryCta: string;
-    secondaryCta: string;
-    /** Small floating labels in the hero artwork. */
-    artChips: [string, string];
-    highlights: { title: string; text: string }[];
-    offerTitle: string;
-    offerText: string;
-    offers: { name: string; text: string; tag?: string }[];
-    booking: {
-      title: string;
-      text: string;
-      groups: { label: string; options: string[] }[];
-      submit: string;
-    };
-    visitTitle: string;
-    visitText: string;
-  };
 }
 
 export type Demo = DemoMeta & DemoText;
@@ -173,7 +145,7 @@ export type PostBlock =
   | { type: "quote"; text: string; cite?: string }
   | { type: "callout"; title: string; text: string };
 
-export type PostCategory = "web" | "mobile" | "ai" | "crm" | "strategy";
+export type PostCategory = "web" | "mobile" | "crm" | "strategy";
 
 export interface PostMeta {
   id: string;

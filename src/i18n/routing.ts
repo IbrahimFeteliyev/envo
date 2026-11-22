@@ -24,6 +24,29 @@ export const sectionKeys = Object.keys(sectionSegments) as SectionKey[];
  */
 export const legacyPortfolioSegments = ["layiheler", "projects", "proekty"] as const;
 
+/**
+ * Slugs of content that was removed on purpose (any locale). The proxy sends
+ * them to the section index with a permanent redirect instead of a 404:
+ *  - services: the former AI service (Envo works on web, mobile and CRM/ERP);
+ *  - blog: the former AI chatbot article;
+ *  - demos: the earlier generic industry demos, replaced by the current demos.
+ */
+export const retiredSlugs: Partial<Record<SectionKey, readonly string[]>> = {
+  services: ["suni-intellekt-helleri", "ai-solutions", "resheniya-iskusstvennogo-intellekta"],
+  blog: ["azerbaycan-dilinde-ai-chatbot", "ai-chatbot-in-azerbaijani", "ai-chat-bot-na-azerbaydzhanskom-yazyke"],
+  demos: [
+    "kafe-restoran",
+    "gozellik-salonu",
+    "avtoservis",
+    "stomatologiya",
+    "cafe-restaurant",
+    "beauty-salon",
+    "auto-service",
+    "dental-clinic",
+    "salon-krasoty",
+  ],
+};
+
 /** Slugs of every content item per locale, keyed by section then by stable id. */
 export type SlugMap = Partial<Record<SectionKey, Record<string, Record<Locale, string>>>>;
 

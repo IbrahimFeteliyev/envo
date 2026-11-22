@@ -10,7 +10,7 @@ export const contentType = ogContentType;
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getDictionary(isLocale(locale) ? locale : "az");
-  return renderOg({ eyebrow: `${siteConfig.name} · Web · Mobile · AI · CRM/ERP`, title: `${t.home.hero.titleLine1} ${t.home.hero.titleLine2}` });
+  return renderOg({ eyebrow: `${siteConfig.name} · Web · Mobile · CRM/ERP`, title: `${t.home.hero.titleLine1} ${t.home.hero.titleLine2}` });
 }
 
 // Pre-render one image per locale at build time.

@@ -3,7 +3,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { AccentText } from "@/components/ui/accent-text";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/section";
-import { GlassCube, Ring } from "@/components/visuals/shapes";
 import type { Step } from "@/content/types";
 import { getI18n } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
@@ -48,10 +47,6 @@ export async function Process({
                   {t.cta.discussProject}
                 </ButtonLink>
               </Reveal>
-              <div aria-hidden="true" className="relative mt-16 hidden h-48 text-[12px] lg:block">
-                <Ring className="absolute left-0 top-0 size-40" color="#ff4b2b" thickness="22%" />
-                <GlassCube size={7} className="absolute left-44 top-16" />
-              </div>
             </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">

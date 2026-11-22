@@ -7,49 +7,48 @@
  */
 const az = {
   meta: {
-    siteTitle: "Envo — Veb sayt, mobil tətbiq, AI və CRM/ERP həlləri",
+    siteTitle: "Envo — Veb sayt, mobil tətbiq və CRM/ERP həlləri",
     titleTemplate: "%s | Envo",
     siteDescription:
-      "Envo — rəqəmsal agentlik. Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayırıq.",
+      "Envo — rəqəmsal agentlik. Veb saytlar, mobil tətbiqlər və CRM/ERP sistemləri hazırlayırıq.",
     keywords: [
       "veb sayt hazırlanması",
       "sayt sifarişi",
       "demo sayt",
       "mobil tətbiq hazırlanması",
-      "süni intellekt həlləri",
-      "AI çatbot",
+      "biznes üçün mobil tətbiq",
       "CRM sistemi",
       "ERP sistemi",
       "rəqəmsal agentlik",
     ],
     home: {
-      title: "Envo — Veb sayt, mobil tətbiq, AI və CRM/ERP həlləri",
+      title: "Envo — Veb sayt, mobil tətbiq və CRM/ERP həlləri",
       description:
-        "Envo veb saytlar, iOS və Android tətbiqləri, süni intellekt həlləri və fərdi CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir. Sahənizə uyğun demo saytlara baxın.",
+        "Envo veb saytlar, iOS və Android tətbiqləri və fərdi CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir. Hazırladığımız işlək demolara baxın.",
     },
     services: {
-      title: "Xidmətlər — veb, mobil, süni intellekt və CRM/ERP",
+      title: "Xidmətlər — veb sayt, mobil tətbiq və CRM/ERP",
       description:
-        "Veb sayt hazırlanması, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri. Strategiyadan dəstəyə qədər rəqəmsal xidmətlər.",
+        "Veb sayt hazırlanması, mobil tətbiqlər və CRM/ERP sistemləri. Strategiyadan dəstəyə qədər rəqəmsal xidmətlər.",
     },
     demos: {
-      title: "Demo veb saytlar — kafe, gözəllik salonu, avtoservis, stomatologiya",
+      title: "Demolar — dil kursu saytı, kurs idarəetmə sistemi, texnika icarəsi saytı",
       description:
-        "Envo-nun müxtəlif sahələr üçün hazırladığı demo saytlar. Saytınızın necə görünə biləcəyinə baxın və biznesiniz üçün demo istəyin.",
+        "Envo-nun hazırladığı işlək demolar: dil kursu saytı, kurs idarəetmə sistemi və texnika icarəsi saytı. Baxın və biznesiniz üçün demo istəyin.",
     },
     blog: {
       title: "Bloq — texnologiya, dizayn və biznes haqqında",
       description:
-        "Veb inkişaf, mobil tətbiqlər, süni intellekt və rəqəmsal transformasiya haqqında praktik məqalələr və bələdçilər.",
+        "Veb inkişaf, mobil tətbiqlər, CRM/ERP sistemləri və rəqəmsal transformasiya haqqında praktik məqalələr və bələdçilər.",
     },
     about: {
       title: "Haqqımızda — Envo rəqəmsal agentliyi",
       description:
-        "Envo veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir. Xidmətlərimiz və iş yanaşmamız.",
+        "Envo veb saytlar, mobil tətbiqlər və CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir. Xidmətlərimiz və iş yanaşmamız.",
     },
     contact: {
       title: "Əlaqə — layihənizi müzakirə edək",
-      description: "Envo ilə əlaqə: layihə müraciəti göndərin və ya biznesiniz üçün demo sayt istəyin.",
+      description: "Envo ilə əlaqə: layihə müraciəti göndərin və ya biznesiniz üçün demo istəyin.",
     },
   },
 
@@ -84,7 +83,7 @@ const az = {
     allServices: "Bütün xidmətlər",
     view: "Bax",
     viewDemo: "Demoya bax",
-    viewDemos: "Demo saytlara bax",
+    viewDemos: "Demolara bax",
     requestDemo: "Biznesim üçün demo istəyirəm",
   },
 
@@ -95,12 +94,6 @@ const az = {
   },
 
   form: {
-    budgetOptions: [
-      { value: "b1", label: "5 000 AZN-dək" },
-      { value: "b2", label: "5 000 – 15 000 AZN" },
-      { value: "b3", label: "15 000 – 50 000 AZN" },
-      { value: "b4", label: "50 000 AZN+" },
-    ],
     timelineOptions: [
       { value: "t1", label: "Dərhal" },
       { value: "t2", label: "1 ay ərzində" },
@@ -116,15 +109,13 @@ const az = {
       titleLine1: "Rəqəmsal gələcəyinizi",
       titleLine2: "*ustalıqla* qururuq.",
       subtitle:
-        "Envo — rəqəmsal agentlikdir. Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri ilə biznesinizi növbəti səviyyəyə daşıyırıq.",
-      demosLink: "Sahənizə uyğun demo saytlara baxın",
+        "Envo — rəqəmsal agentlikdir. Veb saytlar, mobil tətbiqlər və CRM/ERP sistemləri ilə biznesinizi növbəti səviyyəyə daşıyırıq.",
+      demosLink: "Hazır demolara baxın",
     },
     starter: {
       aria: "Layihə planlayıcısı",
       service: "Xidmət",
       servicePlaceholder: "Nə qurmaq istəyirsiniz?",
-      budget: "Büdcə",
-      budgetPlaceholder: "Təxmini büdcə",
       timeline: "Müddət",
       timelinePlaceholder: "Nə vaxt başlayaq?",
       submit: "Təklif al",
@@ -134,11 +125,10 @@ const az = {
       shopBrand: "Brendiniz",
       shopTitle: "Payız kolleksiyası",
       shopCta: "Səbətə at",
-      chatTitle: "AI asistent",
-      chatOnline: "Onlayn",
-      chatUser: "Sifarişim nə vaxt çatdırılacaq?",
-      chatBot: "Sifarişiniz yoldadır. İzləmə linkini sizə göndərim?",
-      chatInput: "Mesaj yazın…",
+      leadsTitle: "Müraciətlər",
+      leadsPeriod: "Bu həftə",
+      leadsSources: ["Saytdan", "Mobil tətbiqdən", "Saytdan"],
+      leadsStatuses: ["Yeni", "Əlaqə saxlanıldı", "Təklif hazırlanır"],
       crmTitle: "Satış hunisi",
       crmRevenue: "Aylıq gəlir",
       appGreeting: "Sabahınız xeyir",
@@ -148,7 +138,7 @@ const az = {
       chipLead: "Yeni müraciət",
       chipLeadValue: "Saytdan · indicə",
       chipDemo: "İlkin demo hazırdır",
-      chipAi: "AI asistent aktivdir",
+      chipCrm: "CRM-ə əlavə olundu",
     },
     services: {
       eyebrow: "Xidmətlər",
@@ -157,10 +147,10 @@ const az = {
         "Strategiyadan dizayna, proqramlaşdırmadan dəstəyə qədər — bütün məhsul dövrəsi bir tərəfdaşla.",
     },
     demos: {
-      eyebrow: "Demo veb saytlar",
-      title: "Saytınız *necə görünə bilər*?",
+      eyebrow: "Demolar",
+      title: "Layihəniz *necə görünə və işləyə* bilər?",
       subtitle:
-        "Müxtəlif sahələr üçün Envo-nun hazırladığı nümunə saytlar. Bunlar müştəri işi deyil — istiqaməti seçməyə kömək edən demolardır.",
+        "Envo-nun hazırladığı işlək demolar: iki veb sayt və bir idarəetmə sistemi. Bunlar müştəri işi deyil — istiqaməti seçməyə kömək edən nümunələrdir.",
       moreTitle: "Sahənizi burada görmürsünüz?",
       moreText: "Biznesiniz haqqında yazın — sizin sahəniz üçün ilkin demonun istiqamətini birlikdə müəyyən edək.",
     },
@@ -204,8 +194,8 @@ const az = {
           text: "Hər mərhələnin nəticəsini görürsünüz: ilkin demodan yayıma qədər rəyinizlə irəliləyirik.",
         },
         {
-          title: "Bir tərəfdaş, dörd istiqamət",
-          text: "Veb, mobil, süni intellekt və CRM/ERP həllərini vahid planla qururuq — ayrı-ayrı podratçılar arasında məlumat itkisi olmadan.",
+          title: "Bir tərəfdaş, üç istiqamət",
+          text: "Veb sayt, mobil tətbiq və CRM/ERP həllərini vahid planla qururuq — ayrı-ayrı podratçılar arasında məlumat itkisi olmadan.",
         },
         {
           title: "Müasir standartlar",
@@ -216,6 +206,12 @@ const az = {
           text: "Yayımdan sonrakı dəstək və inkişaf işlərinin həcmini və şərtlərini birlikdə razılaşdırırıq.",
         },
       ],
+      board: {
+        title: "Satış paneli",
+        period: "Bu həftə",
+        columns: ["Müraciət", "Təklif", "Satış"],
+        sources: ["Saytdan", "Tətbiqdən"],
+      },
       goalsLabel: "Layihənin məqsədi",
       goals: ["Müraciətlər", "Onlayn satış", "Vaxt qənaəti"],
       flow: ["Demo", "Rəy", "Yayım"],
@@ -223,7 +219,7 @@ const az = {
     blog: {
       eyebrow: "Bloq",
       title: "Texnologiya və biznes haqqında *düşüncələr*",
-      subtitle: "Veb, mobil, süni intellekt və biznes sistemləri haqqında praktik məqalələr və bələdçilər.",
+      subtitle: "Veb, mobil və biznes sistemləri haqqında praktik məqalələr və bələdçilər.",
     },
     faq: {
       eyebrow: "FAQ",
@@ -248,12 +244,12 @@ const az = {
           a: "Bəli, buraxılışdan sonra dəstək və inkişaf xidməti təklif edirik. Dəstəyin həcmi və şərtləri layihə təklifində ayrıca razılaşdırılır.",
         },
         {
-          q: "Mövcud sistemimizi yeniləyə bilərsiniz?",
-          a: "Bəli. Əvvəlcə texniki və UX auditi aparır, sonra mərhələli təkmilləşdirmə və ya yenidən qurma üçün əsaslandırılmış tövsiyə veririk.",
+          q: "Biznesim üçün demo necə istəyə bilərəm?",
+          a: "Saytdakı «Biznesim üçün demo istəyirəm» düyməsinə klikləyin — müraciət forması demo sorğusu seçilmiş halda açılır. Sahənizi seçin, biznesiniz və gözləntiləriniz haqqında qısa yazın. Müraciətə baxdıqdan sonra sizinlə əlaqə saxlayır, demonun istiqamətini və şərtlərini birlikdə dəqiqləşdiririk. Bu arada «Demolar» bölməsində hazır nümunələrə baxa bilərsiniz.",
         },
         {
-          q: "Məxfilik müqaviləsi (NDA) imzalayırsınız?",
-          a: "Bəli, ehtiyac olduqda layihənin detallarını müzakirə etməzdən əvvəl məxfilik müqaviləsi imzalaya bilərik. Kod və əqli mülkiyyət hüquqları ilə bağlı şərtlər müqavilədə razılaşdırılır.",
+          q: "Layihəyə başlamaq üçün hansı məlumatlar lazımdır?",
+          a: "Başlamaq üçün qısa təsvir kifayətdir: biznesiniz nə ilə məşğuldur, hansı xidmətə ehtiyacınız var (veb sayt, mobil tətbiq və ya CRM/ERP sistemi), layihədən hansı nəticəni gözləyirsiniz və nə vaxt başlamaq istəyirsiniz. Bəyəndiyiniz saytlar, mövcud loqo, mətn və şəkillər varsa, onları da qeyd edin. Qalan detalları tanışlıq mərhələsində birlikdə dəqiqləşdiririk.",
         },
       ],
     },
@@ -264,21 +260,21 @@ const az = {
     title: "Növbəti *böyük layihənizi* birlikdə quraq",
     text: "Layihəniz haqqında yazın — ideyanızı dinləyir, həll, mərhələlər və növbəti addımlar üzrə təklif hazırlayaq.",
     primary: "Layihəyə başla",
-    secondary: "Demo saytlara bax",
+    secondary: "Demolara bax",
     whatsapp: "WhatsApp-da yaz",
   },
 
   servicesPage: {
     eyebrow: "Xidmətlər",
-    title: "Biznesinizi böyüdən *dörd istiqamət*",
+    title: "Biznesinizi böyüdən *üç istiqamət*",
     subtitle:
-      "Hər xidmət ayrıca güclüdür, birlikdə isə vahid rəqəmsal ekosistem yaradır: sayt müştəri gətirir, tətbiq onu saxlayır, AI prosesləri sürətləndirir, CRM isə hamısını idarə edir.",
+      "Hər xidmət ayrıca güclüdür, birlikdə isə vahid rəqəmsal ekosistem yaradır: sayt müştəri gətirir, mobil tətbiq onu saxlayır, CRM/ERP isə satışı və daxili prosesləri bir yerdə idarə edir.",
     stackEyebrow: "Texnologiyalar",
     stackTitle: "Etibarlı və *müasir* texnologiya yığını",
-    demoEyebrow: "Demo saytlar",
-    demoTitle: "Veb sayt düşünürsünüz? *Əvvəlcə demoya* baxın",
+    demoEyebrow: "Demolar",
+    demoTitle: "Layihə düşünürsünüz? *Əvvəlcə demoya* baxın",
     demoText:
-      "Kafe, gözəllik salonu, avtoservis və stomatologiya üçün hazırladığımız nümunə saytlar saytınızın necə görünə biləcəyini göstərir.",
+      "Dil kursu saytı, kurs idarəetmə sistemi və texnika icarəsi saytı demoları layihənizin necə görünə və işləyə biləcəyini göstərir.",
   },
 
   serviceDetail: {
@@ -295,41 +291,31 @@ const az = {
     demoEyebrow: "İlkin demo",
     demoTitle: "Qərar verməzdən əvvəl *saytınızı görün*",
     demoText:
-      "Veb sayt layihələrində razılaşdırılmış istiqamət üzrə ilkin demo hazırlayırıq. Sahələr üzrə nümunə saytlarımıza baxın və ya biznesiniz üçün demo istəyin.",
+      "Veb sayt layihələrində razılaşdırılmış istiqamət üzrə ilkin demo hazırlayırıq. Hazır demolarımıza baxın və ya biznesiniz üçün demo istəyin.",
   },
 
   demosPage: {
     eyebrow: "Demolar",
-    title: "Sahələr üzrə *demo saytlar*",
+    title: "Envo-nun *işlək demoları*",
     subtitle:
-      "Envo-nun müxtəlif sahələr üçün hazırladığı nümunə saytlar. Hər demonu açıb bölmələrinə, funksiyalarına və mobil görünüşünə baxa bilərsiniz.",
-    note: "Bu səhifədəki bütün saytlar Envo-nun demo nümunələridir. Onlar müştəri işi deyil; ad, mətn və vizuallar nümunə xarakterlidir.",
+      "İki veb sayt və bir idarəetmə sistemi. Hər demonu açıb bölmələrinə, funksiyalarına və mobil görünüşünə baxa bilərsiniz.",
+    note: "Bu səhifədəki bütün layihələr Envo-nun demo nümunələridir. Onlar müştəri işi deyil: adlar, mətnlər və vizuallar nümunə xarakterlidir, demolardakı formalar heç bir məlumat göndərmir.",
     ctaTitle: "Biznesiniz üçün demo istəyirsiniz?",
     ctaText:
-      "Müraciətdə biznesinizi və saytdan gözləntilərinizi qısa yazın — demonun istiqamətini birlikdə dəqiqləşdirək.",
+      "Müraciətdə biznesinizi və gözləntilərinizi qısa yazın — demonun istiqamətini birlikdə dəqiqləşdirək.",
   },
 
   demo: {
     badge: "Demo",
-    label: "Nümunə sayt",
+    kinds: { site: "Veb sayt", app: "Veb tətbiq · CRM" },
     allDemos: "Bütün demolar",
     envoHome: "Envo ana səhifəsi",
     cta: "Biznesim üçün demo istəyirəm",
     ctaShort: "Demo istəyirəm",
     disclaimer:
-      "Bu, Envo-nun hazırladığı demo saytdır. Biznes adı, mətnlər və vizuallar nümunə xarakterlidir və real şirkətə aid deyil.",
-    bookingNotice:
-      "Demo rejimi: bu forma heç bir müraciət göndərmir. Biznesiniz üçün belə funksiyanı real saytda qura bilərik.",
-    placeholders: {
-      addressLabel: "Ünvan",
-      address: "Biznesinizin ünvanı",
-      phoneLabel: "Telefon",
-      phone: "Telefon nömrəniz",
-      hoursLabel: "İş saatları",
-      hours: "İş saatlarınız",
-    },
+      "Bu, Envo-nun hazırladığı demodur. Adlar, mətnlər, şəxslər və vizuallar nümunə xarakterlidir və real şirkətə aid deyil. Demodakı formalar heç bir məlumat göndərmir.",
     outroEyebrow: "Envo demo",
-    outroTitle: "Belə bir sayt *biznesiniz üçün* də hazırlana bilər",
+    outroTitle: "Belə bir həll *biznesiniz üçün* də hazırlana bilər",
     outroText: "Müraciətdə biznesinizi qısa təsvir edin — ilkin demonun istiqamətini birlikdə müəyyən edək.",
     otherDemos: "Digər demolar",
   },
@@ -337,7 +323,7 @@ const az = {
   blogPage: {
     eyebrow: "Bloq",
     title: "Bilik, təcrübə və *ilham*",
-    subtitle: "Veb, mobil, süni intellekt və rəqəmsal strategiya haqqında praktik yazılar.",
+    subtitle: "Veb, mobil, CRM/ERP və rəqəmsal strategiya haqqında praktik yazılar.",
     featured: "Seçilmiş yazı",
     latest: "Son yazılar",
     filterLabel: "Kateqoriyaya görə süz",
@@ -359,20 +345,20 @@ const az = {
       eyebrow: "Haqqımızda",
       title: "Bizneslər üçün *rəqəmsal həllər* hazırlayırıq",
       subtitle:
-        "Envo veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir.",
+        "Envo veb saytlar, mobil tətbiqlər və CRM/ERP sistemləri hazırlayan rəqəmsal agentlikdir.",
     },
     intro: {
       eyebrow: "Biz kimik",
       title: "Texnologiyanı biznesin *məqsədinə* bağlayırıq",
       paragraphs: [
-        "Envo bizneslərin rəqəmsal ehtiyaclarını bir yerdə həll edir: müştəri cəlb edən saytdan, hər gün istifadə olunan mobil tətbiqdən, prosesləri sürətləndirən süni intellektdən və işi vahid sistemdə toplayan CRM/ERP-dən.",
+        "Envo bizneslərin rəqəmsal ehtiyaclarını bir yerdə həll edir: müştəri cəlb edən saytdan, hər gün istifadə olunan mobil tətbiqdən və satışı, sifarişləri, daxili prosesləri vahid sistemdə toplayan CRM/ERP-dən.",
         "Hər layihəyə texnologiya seçimi ilə deyil, biznesin məqsədini anlamaqla başlayırıq. Sonra həlli mərhələlərlə, sizin rəyinizlə birlikdə qururuq.",
         "Veb sayt layihələrində qərar verməzdən əvvəl istiqaməti görməyiniz üçün ilkin demo hazırlayırıq — beləcə gözləntilər əvvəldən aydın olur.",
       ],
     },
     directions: {
       eyebrow: "İstiqamətlər",
-      title: "Bizneslərə *dörd istiqamətdə* xidmət göstəririk",
+      title: "Bizneslərə *üç istiqamətdə* xidmət göstəririk",
       subtitle: "Hər istiqamət ayrıca işləyir, birlikdə isə vahid rəqəmsal sistem yaradır.",
     },
     approach: {
@@ -399,7 +385,7 @@ const az = {
     },
     demo: {
       title: "Veb sayt layihələrində ilkin demo ilə başlayırıq",
-      text: "Kafe, gözəllik salonu, avtoservis və stomatologiya üçün nümunə saytlarımıza baxın və ya biznesiniz üçün demo istəyin.",
+      text: "Dil kursu saytı, kurs idarəetmə sistemi və texnika icarəsi saytı demolarına baxın və ya biznesiniz üçün demo istəyin.",
     },
   },
 
@@ -438,7 +424,6 @@ const az = {
       industry: "Biznesinizin sahəsi",
       industryOther: "Digər sahə",
       service: "Sizi maraqlandıran xidmət",
-      budget: "Təxmini büdcə",
       timeline: "Nə vaxt başlamaq istəyirsiniz?",
       message: "Layihə haqqında",
       messagePlaceholder: "Məqsədləriniz, auditoriyanız və gözləntiləriniz haqqında qısa yazın…",
@@ -467,13 +452,13 @@ const az = {
       ],
     },
     demoCard: {
-      title: "Veb sayt düşünürsünüz?",
-      text: "Müraciətdən əvvəl sahənizə uyğun demo saytlara baxın.",
+      title: "Əvvəlcə demolara baxın",
+      text: "Müraciətdən əvvəl hazır demolarımızla tanış olun.",
     },
   },
 
   footer: {
-    tagline: "Veb saytlar, mobil tətbiqlər, süni intellekt həlləri və CRM/ERP sistemləri hazırlayan rəqəmsal agentlik.",
+    tagline: "Veb saytlar, mobil tətbiqlər və CRM/ERP sistemləri hazırlayan rəqəmsal agentlik.",
     services: "Xidmətlər",
     company: "Şirkət",
     contact: "Əlaqə",
@@ -481,7 +466,7 @@ const az = {
     briefLink: "Müraciət forması",
     follow: "Bizi izləyin",
     rights: "Bütün hüquqlar qorunur.",
-    disciplines: "Veb · Mobil · AI · CRM/ERP",
+    disciplines: "Veb · Mobil · CRM/ERP",
     backToTop: "Yuxarı qayıt",
   },
 

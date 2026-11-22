@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${siteConfig.name} — rəqəmsal agentlik`,
     short_name: siteConfig.name,
-    description: "Veb saytlar, mobil tətbiqlər, süni intellekt və CRM/ERP həlləri.",
+    description: "Veb saytlar, mobil tətbiqlər və CRM/ERP həlləri.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

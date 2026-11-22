@@ -79,13 +79,13 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      {/* Four directions */}
+      {/* Three directions */}
       <Section className="bg-mist">
         <div className="container-x">
           <SectionHeader eyebrow={a.directions.eyebrow} title={a.directions.title} subtitle={a.directions.subtitle} />
-          <Stagger className="mt-14 grid gap-6 md:grid-cols-2">
+          <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
-              <StaggerItem key={s.id} className="h-full">
+              <StaggerItem key={s.id} className={cn("h-full", services.length % 2 === 1 && i === services.length - 1 && "md:col-span-2 lg:col-span-1")}>
                 <Link
                   href={href(locale, "services", s.slug)}
                   className="group flex h-full flex-col rounded-[2rem] bg-white p-7 ring-1 ring-black/[0.05] transition-shadow duration-500 hover:shadow-lift md:p-9"

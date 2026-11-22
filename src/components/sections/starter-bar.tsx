@@ -13,19 +13,16 @@ interface Option {
   icon?: ReactNode;
 }
 
-type Field = "service" | "budget" | "timeline";
+type Field = "service" | "timeline";
 
 interface StarterBarProps {
   contactHref: string;
   services: Option[];
-  budgets: Option[];
   timelines: Option[];
   labels: {
     aria: string;
     service: string;
     servicePlaceholder: string;
-    budget: string;
-    budgetPlaceholder: string;
     timeline: string;
     timelinePlaceholder: string;
     submit: string;
@@ -36,14 +33,13 @@ interface StarterBarProps {
  * Airbnb-style "search" bar, re-imagined as a project planner. Picks are
  * forwarded to the contact form as query params so the lead arrives pre-qualified.
  */
-export function StarterBar({ contactHref, services, budgets, timelines, labels }: StarterBarProps) {
-  const [values, setValues] = useState<Record<Field, string>>({ service: "", budget: "", timeline: "" });
+export function StarterBar({ contactHref, services, timelines, labels }: StarterBarProps) {
+  const [values, setValues] = useState<Record<Field, string>>({ service: "", timeline: "" });
   const [open, setOpen] = useState<Field | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   const fields: { key: Field; label: string; placeholder: string; options: Option[] }[] = [
     { key: "service", label: labels.service, placeholder: labels.servicePlaceholder, options: services },
-    { key: "budget", label: labels.budget, placeholder: labels.budgetPlaceholder, options: budgets },
     { key: "timeline", label: labels.timeline, placeholder: labels.timelinePlaceholder, options: timelines },
   ];
 
@@ -75,7 +71,7 @@ export function StarterBar({ contactHref, services, budgets, timelines, labels }
   const labelOf = (field: Field) => fields.find((f) => f.key === field)!.options.find((o) => o.value === values[field])?.label;
 
   return (
-    <div ref={ref} className="relative mx-auto w-full max-w-[52rem]" role="group" aria-label={labels.aria}>
+    <div ref={ref} className="relative mx-auto w-full max-w-[46rem]" role="group" aria-label={labels.aria}>
       {/* Desktop bar */}
       <div
         className={cn(
@@ -134,8 +130,7 @@ export function StarterBar({ contactHref, services, budgets, timelines, labels }
             className={cn(
               "absolute top-[calc(100%+12px)] z-30 hidden w-[22rem] rounded-[1.75rem] bg-white p-2.5 text-left shadow-lift ring-1 ring-black/[0.06] md:block",
               open === "service" && "left-0",
-              open === "budget" && "left-1/2 -translate-x-1/2",
-              open === "timeline" && "right-24",
+              open === "timeline" && "left-[44%]",
             )}
           >
             {fields

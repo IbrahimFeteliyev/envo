@@ -127,7 +127,6 @@ export default async function ContactPage() {
                   topics={c.form.topicOptions}
                   industries={[...demos.map((d) => ({ value: d.id, label: d.industry })), { value: "other", label: c.form.industryOther }]}
                   services={[...services.map((s) => ({ value: s.id, label: s.shortTitle })), { value: "other", label: t.form.otherService }]}
-                  budgets={t.form.budgetOptions}
                   timelines={t.form.timelineOptions}
                 />
               </div>

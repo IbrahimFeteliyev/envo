@@ -1,4 +1,4 @@
-import { ArrowUp, Bell, CalendarDays, Heart, Home, Lock, Search, ShoppingBag, Sparkles, User } from "lucide-react";
+import { Bell, CalendarDays, Heart, Home, Inbox, Lock, Search, ShoppingBag, Sparkles, User } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -276,54 +276,66 @@ export function KanbanScreen({ palette }: { palette: Palette }) {
   );
 }
 
-export function ChatScreen({
+/**
+ * Inquiry list of a CRM: where each request came from and its status. Names are
+ * placeholder bars — it illustrates the flow, not real customers.
+ */
+export function LeadsScreen({
   palette,
-  title = "AI assistant",
-  status = "Online",
-  user = "When will my order arrive?",
-  bot = "Your order is on its way. Shall I send you the tracking link?",
-  input = "Type a message…",
+  title = "Inquiries",
+  period = "This week",
+  sources = ["Website", "Mobile app", "Website"],
+  statuses = ["New", "Contacted", "Preparing offer"],
 }: {
   palette: Palette;
   title?: string;
-  status?: string;
-  user?: string;
-  bot?: string;
-  input?: string;
+  period?: string;
+  sources?: string[];
+  statuses?: string[];
 }) {
   const { brand, ink } = palette;
+  const tones = [
+    { dot: brand, pill: `color-mix(in oklab, ${brand} 14%, #fff)`, text: `color-mix(in oklab, ${brand} 75%, #000)` },
+    { dot: "#d9930d", pill: "#fdf3dc", text: "#7a4f00" },
+    { dot: "#0f8a58", pill: "#e3f5ec", text: "#0a5c3b" },
+  ];
   return (
     <div className="flex h-full flex-col gap-[0.9em] p-[1.2em]">
-      <div className="flex items-center gap-[0.7em] border-b border-black/[0.06] pb-[0.9em]">
-        <span className="grid size-[2.3em] place-items-center rounded-full text-white" style={{ background: `linear-gradient(135deg, ${brand}, ${ink})` }}>
-          <Sparkles className="size-[1.1em]" />
-        </span>
-        <div>
-          <p className="text-[0.95em] font-semibold leading-tight" style={{ color: ink }}>
+      <div className="flex items-center justify-between border-b border-black/[0.06] pb-[0.9em]">
+        <span className="flex items-center gap-[0.6em]">
+          <span className="grid size-[2.1em] place-items-center rounded-[0.6em] text-white" style={{ background: ink }}>
+            <Inbox className="size-[1em]" />
+          </span>
+          <span className="text-[0.95em] font-semibold tracking-[-0.02em]" style={{ color: ink }}>
             {title}
-          </p>
-          <p className="flex items-center gap-[0.35em] text-[0.7em] text-muted">
-            <span className="size-[0.5em] rounded-full bg-emerald-500" />
-            {status}
-          </p>
-        </div>
-      </div>
-      <div className="ml-auto max-w-[80%] rounded-[1em] rounded-br-[0.3em] px-[0.9em] py-[0.6em] text-[0.8em] leading-snug text-white" style={{ background: ink }}>
-        {user}
-      </div>
-      <div className="max-w-[86%] rounded-[1em] rounded-bl-[0.3em] bg-black/[0.045] px-[0.9em] py-[0.6em] text-[0.8em] leading-snug text-ink">
-        {bot}
-      </div>
-      <div className="flex w-fit gap-[0.3em] rounded-full bg-black/[0.045] px-[0.8em] py-[0.6em]">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="size-[0.45em] rounded-full bg-ink/60 animate-[typing_1.2s_ease-in-out_infinite]" style={{ animationDelay: `${i * 0.15}s` }} />
-        ))}
-      </div>
-      <div className="mt-auto flex items-center gap-[0.5em] rounded-full bg-black/[0.045] py-[0.35em] pl-[1em] pr-[0.35em]">
-        <span className="flex-1 text-[0.75em] text-muted">{input}</span>
-        <span className="grid size-[1.9em] place-items-center rounded-full text-white" style={{ background: brand }}>
-          <ArrowUp className="size-[1em]" strokeWidth={2.5} />
+          </span>
         </span>
+        <span className="rounded-full bg-black/[0.05] px-[0.7em] py-[0.25em] text-[0.65em] text-muted">{period}</span>
+      </div>
+      {statuses.slice(0, 3).map((status, i) => {
+        const tone = tones[i % tones.length];
+        return (
+          <div key={status} className="flex items-center gap-[0.75em] rounded-[0.8em] bg-black/[0.025] p-[0.6em]">
+            <span className="grid size-[2em] shrink-0 place-items-center rounded-full bg-white ring-1 ring-black/[0.06]">
+              <User className="size-[0.95em] text-ink/50" />
+            </span>
+            <span className="min-w-0 flex-1 space-y-[0.35em]">
+              <Bar w={[`68%`, `54%`, `62%`][i % 3]} className="bg-black/[0.12]" />
+              <span className="flex items-center gap-[0.35em] text-[0.62em] text-muted">
+                <span className="size-[0.55em] rounded-full" style={{ background: tone.dot }} />
+                {sources[i] ?? ""}
+              </span>
+            </span>
+            <span className="shrink-0 rounded-full px-[0.7em] py-[0.3em] text-[0.62em] font-semibold" style={{ background: tone.pill, color: tone.text }}>
+              {status}
+            </span>
+          </div>
+        );
+      })}
+      <div className="mt-auto flex gap-[0.3em]">
+        {tones.map((tone, i) => (
+          <span key={i} className="h-[0.4em] rounded-full" style={{ background: tone.dot, flex: 3 - i, opacity: 0.85 }} />
+        ))}
       </div>
     </div>
   );
@@ -420,7 +432,7 @@ export function FitnessScreen({ palette }: { palette: Palette }) {
         </div>
       </div>
       <div className="rounded-[1em] p-[0.9em]" style={{ background: brand, color: "#0f1404" }}>
-        <p className="text-[0.62em] font-semibold uppercase tracking-[0.1em] opacity-70">AI plan · Day 12</p>
+        <p className="text-[0.62em] font-semibold uppercase tracking-[0.1em] opacity-70">Plan · Day 12</p>
         <p className="mt-[0.2em] text-[0.95em] font-semibold leading-tight">Upper body · 42 min</p>
       </div>
       <div className="grid grid-cols-3 gap-[0.5em]">

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, BadgeCheck, BellRing } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BadgeCheck, BellRing, DatabaseZap } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AccentText } from "@/components/ui/accent-text";
@@ -6,15 +6,14 @@ import { Icon } from "@/components/ui/icon";
 import { HeroStage, type StageLayer } from "@/components/visuals/hero-stage";
 import {
   BrowserFrame,
-  ChatScreen,
   DashboardScreen,
   HealthScreen,
+  LeadsScreen,
   Panel,
   PhoneFrame,
   ShopScreen,
   type Palette,
 } from "@/components/visuals/mockups";
-import { Capsule, GlassCube, Orb, Ring } from "@/components/visuals/shapes";
 import { getServices } from "@/content";
 import { getI18n } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
@@ -23,11 +22,11 @@ import { StarterBar } from "./starter-bar";
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /** Neutral mockup palettes — generic "your brand" screens, not client work. */
-const palettes: Record<"shop" | "booking" | "crm" | "chat", Palette> = {
+const palettes: Record<"shop" | "booking" | "crm" | "leads", Palette> = {
   shop: { brand: "#e8890c", surface: "#fbf1e1", ink: "#3a2306" },
   booking: { brand: "#0b7f86", surface: "#dff0f0", ink: "#06292c" },
   crm: { brand: "#0e8f7e", surface: "#e3f4f0", ink: "#06302a" },
-  chat: { brand: "#5b4bff", surface: "#ecebff", ink: "#17124d" },
+  leads: { brand: "#3355e0", surface: "#ebf0ff", ink: "#0f1b4d" },
 };
 
 export async function Hero() {
@@ -37,14 +36,6 @@ export async function Hero() {
   const services = getServices(locale);
 
   const layers: StageLayer[] = [
-    {
-      id: "ring",
-      depth: -0.6,
-      order: 6,
-      className: "hidden md:block right-[17%] top-[-13%] size-[12em]",
-      node: <Ring className="size-full" color="#7c5cff" thickness="30%" />,
-      float: { duration: 14, distance: -10 },
-    },
     {
       id: "browser",
       depth: 0,
@@ -79,19 +70,18 @@ export async function Hero() {
       ),
     },
     {
-      id: "chat",
+      id: "leads",
       depth: 1,
       order: 3,
-      className: "right-[3%] top-[32%] h-[24em] w-[27em] md:right-[7%] md:top-[50%] md:h-[22em] md:w-[24em]",
+      className: "right-[3%] top-[32%] h-[22em] w-[27em] md:right-[7%] md:top-[50%] md:h-[20em] md:w-[24em]",
       node: (
         <Panel className="h-full">
-          <ChatScreen
-            palette={palettes.chat}
-            title={s.chatTitle}
-            status={s.chatOnline}
-            user={s.chatUser}
-            bot={s.chatBot}
-            input={s.chatInput}
+          <LeadsScreen
+            palette={palettes.leads}
+            title={s.leadsTitle}
+            period={s.leadsPeriod}
+            sources={s.leadsSources}
+            statuses={s.leadsStatuses}
           />
         </Panel>
       ),
@@ -130,41 +120,19 @@ export async function Hero() {
       float: { duration: 9, distance: -8, rotate: 1.5 },
     },
     {
-      id: "chip-ai",
+      id: "chip-crm",
       depth: 1.6,
       order: 6,
-      className: "left-[33%] bottom-[2%] md:left-auto md:right-[1.5%] md:bottom-auto md:top-[46.5%]",
+      className: "left-[33%] bottom-[2%] md:left-auto md:right-[1.5%] md:bottom-auto md:top-[44%]",
       node: (
-        <Panel className="flex items-center gap-[0.6em] rounded-full py-[0.6em] pl-[0.7em] pr-[1.1em]">
-          <span className="size-[0.7em] animate-pulse-ring rounded-full bg-emerald-500" />
-          <span className="text-[0.85em] font-medium">{s.chipAi}</span>
+        <Panel className="flex items-center gap-[0.6em] rounded-full py-[0.5em] pl-[0.5em] pr-[1.1em]">
+          <span className="grid size-[1.9em] place-items-center rounded-full bg-sky text-sky-ink">
+            <DatabaseZap className="size-[1em]" />
+          </span>
+          <span className="text-[0.85em] font-medium">{s.chipCrm}</span>
         </Panel>
       ),
       float: { duration: 7, distance: -7 },
-    },
-    {
-      id: "orb",
-      depth: 1.2,
-      order: 7,
-      className: "right-[12%] top-[19%] size-[6em] md:left-[4.5%] md:right-auto md:top-[-3%] md:size-[7em]",
-      node: <Orb className="size-full" />,
-      float: { duration: 9, distance: -16 },
-    },
-    {
-      id: "cube",
-      depth: 1.4,
-      order: 8,
-      className: "hidden md:block left-[1%] bottom-[2%]",
-      node: <GlassCube size={6.5} />,
-      float: { duration: 12, distance: -10 },
-    },
-    {
-      id: "capsule",
-      depth: 0.9,
-      order: 9,
-      className: "hidden md:block right-[1%] bottom-[4%] h-[3.4em] w-[10em]",
-      node: <Capsule className="size-full -rotate-[24deg]" />,
-      float: { duration: 13, distance: -12 },
     },
   ];
 
@@ -213,7 +181,6 @@ export async function Hero() {
             services={[
               ...services.map((sv) => ({ value: sv.id, label: sv.shortTitle, icon: <Icon name={sv.icon} className="size-5" /> })),
             ]}
-            budgets={t.form.budgetOptions}
             timelines={t.form.timelineOptions}
             labels={{ ...t.home.starter }}
           />

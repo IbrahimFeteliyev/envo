@@ -1,8 +1,7 @@
-import { ArrowRight, Check, Handshake, Layers3, ShieldCheck, Target, Activity } from "lucide-react";
+import { Activity, ArrowRight, Check, Handshake, Layers3, ShieldCheck, Target } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { Orb } from "@/components/visuals/shapes";
 import { getServices } from "@/content";
 import { getI18n } from "@/i18n/get-dictionary";
 import { cn } from "@/lib/utils";
@@ -30,14 +29,14 @@ export async function WhyUs() {
 
         <div className="mt-14 grid gap-6 md:mt-16 lg:grid-cols-12">
           <Reveal className={cn(tile, "bg-ink text-white lg:col-span-5 lg:row-span-2")}>
-            <Orb className="absolute -right-16 -top-16 size-64 opacity-90" />
             <div className="relative flex h-full flex-col">
               <span className="grid size-12 place-items-center rounded-2xl bg-white/10">
                 <Target className="size-6" aria-hidden="true" />
               </span>
               <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{focus.title}</h3>
               <p className="mt-3 max-w-sm text-white/60">{focus.text}</p>
-              <div className="mt-12 lg:mt-auto">
+              <SalesBoard board={w.board} />
+              <div className="mt-10 lg:mt-auto lg:pt-10">
                 <p className="eyebrow text-white/50">{w.goalsLabel}</p>
                 <ul className="mt-4 space-y-2.5">
                   {w.goals.map((goal) => (
@@ -117,5 +116,56 @@ export async function WhyUs() {
         </div>
       </div>
     </Section>
+  );
+}
+
+/**
+ * Compact sales-board preview for the "focus on business goals" tile: inquiries
+ * from the website and app move to an offer and a sale. Placeholder bars only —
+ * an illustration of the flow, not real data.
+ */
+function SalesBoard({ board }: { board: { title: string; period: string; columns: string[]; sources: string[] } }) {
+  const cards = [3, 2, 1];
+  return (
+    <div aria-hidden="true" className="mt-8 rounded-[1.4rem] bg-white/[0.05] p-4 ring-1 ring-white/10">
+      <div className="flex items-center justify-between gap-3 px-1">
+        <span className="flex items-center gap-2 text-sm font-semibold">
+          <span className="size-2 rotate-45 rounded-[2px] bg-accent" />
+          {board.title}
+        </span>
+        <span className="rounded-full bg-white/[0.08] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/55">{board.period}</span>
+      </div>
+      <div className="mt-3.5 grid grid-cols-3 gap-2">
+        {board.columns.map((column, c) => (
+          <div key={column} className="min-w-0 rounded-xl bg-white/[0.04] p-2">
+            <p className="flex items-center justify-between gap-1 px-0.5 text-[11px] font-medium text-white/60">
+              <span className="truncate">{column}</span>
+              <span className="font-mono text-white/35">{cards[c]}</span>
+            </p>
+            <div className="mt-2 space-y-1.5">
+              {Array.from({ length: cards[c] }).map((_, i) => {
+                const won = c === board.columns.length - 1;
+                return (
+                  <div
+                    key={i}
+                    className={cn("space-y-1.5 rounded-lg p-2", won ? "bg-accent-strong/90 ring-1 ring-white/15" : "bg-white/[0.07]")}
+                  >
+                    <span className={cn("block h-1.5 rounded-full", won ? "w-4/5 bg-white/70" : "w-[78%] bg-white/30")} />
+                    <span className="flex items-center justify-between gap-1">
+                      <span className={cn("block h-1.5 w-1/2 rounded-full", won ? "bg-white/40" : "bg-white/15")} />
+                      {won ? (
+                        <Check className="size-3 shrink-0" strokeWidth={3} />
+                      ) : (
+                        <span className="truncate text-[9px] leading-none text-white/45">{board.sources[(c + i) % board.sources.length]}</span>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -55,9 +55,9 @@ export default async function ServicesPage() {
       {/* Bento of services */}
       <section className="pb-20 md:pb-28" aria-label={t.nav.services}>
         <div className="container-x">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-3">
             {services.map((s, i) => (
-              <Reveal key={s.id} delay={(i % 2) * 0.06}>
+              <Reveal key={s.id} delay={(i % 3) * 0.06}>
                 <Link
                   href={href(locale, "services", s.slug)}
                   className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white ring-1 ring-black/[0.06] transition-shadow duration-500 hover:shadow-lift"
@@ -70,7 +70,7 @@ export default async function ServicesPage() {
                       </span>
                       <span className="font-mono text-sm text-subtle">{pad(i + 1)}</span>
                     </div>
-                    <h2 className="mt-6 text-[1.9rem] font-semibold leading-tight tracking-[-0.04em] text-ink md:text-[2.25rem]">
+                    <h2 className="mt-6 text-[1.9rem] font-semibold leading-tight tracking-[-0.04em] text-ink md:text-[2.25rem] lg:text-[2rem]">
                       {s.title}
                     </h2>
                     <p className="mt-3 text-muted">{s.excerpt}</p>

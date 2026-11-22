@@ -9,49 +9,48 @@ import type { Dictionary } from "./az";
  */
 const en: Dictionary = {
   meta: {
-    siteTitle: "Envo — Websites, Mobile Apps, AI & CRM/ERP Solutions",
+    siteTitle: "Envo — Websites, Mobile Apps & CRM/ERP Solutions",
     titleTemplate: "%s | Envo",
     siteDescription:
-      "Envo is a digital agency. We build websites, mobile apps, AI solutions and CRM/ERP systems.",
+      "Envo is a digital agency. We build websites, mobile apps and CRM/ERP systems.",
     keywords: [
       "website development",
       "custom website",
       "demo website",
       "mobile app development",
-      "AI solutions for business",
-      "AI chatbot",
+      "mobile apps for business",
       "CRM system",
       "ERP system",
       "digital agency",
     ],
     home: {
-      title: "Envo — Websites, Mobile Apps, AI & CRM/ERP Solutions",
+      title: "Envo — Websites, Mobile Apps & CRM/ERP Solutions",
       description:
-        "Envo is a digital agency that builds websites, iOS and Android apps, AI solutions and custom CRM/ERP systems. Browse demo websites for your industry.",
+        "Envo is a digital agency that builds websites, iOS and Android apps and custom CRM/ERP systems. Explore our working demos.",
     },
     services: {
-      title: "Services — Web, Mobile, AI & CRM/ERP Development",
+      title: "Services — Web, Mobile & CRM/ERP Development",
       description:
-        "Website development, mobile apps, AI solutions and CRM/ERP systems. Digital services from strategy through to support.",
+        "Website development, mobile apps and CRM/ERP systems. Digital services from strategy through to support.",
     },
     demos: {
-      title: "Demo Websites — Café, Beauty Salon, Auto Service & Dental Clinic",
+      title: "Demos — Language School Website, Course Management System, Equipment Rental Website",
       description:
-        "Demo websites Envo has created for different industries. See what your website could look like and request a demo for your business.",
+        "Working demos built by Envo: a language school website, a course management system and an equipment rental website. Explore them and request a demo for your business.",
     },
     blog: {
       title: "Blog — Technology, Design & Business",
       description:
-        "Practical articles and guides on web development, mobile apps, artificial intelligence and digital transformation.",
+        "Practical articles and guides on web development, mobile apps, CRM/ERP systems and digital transformation.",
     },
     about: {
       title: "About Us — Envo Digital Agency",
       description:
-        "Envo is a digital agency that builds websites, mobile apps, AI solutions and CRM/ERP systems. Our services and how we work.",
+        "Envo is a digital agency that builds websites, mobile apps and CRM/ERP systems. Our services and how we work.",
     },
     contact: {
       title: "Contact — Let’s Discuss Your Project",
-      description: "Contact Envo: send a project inquiry or request a demo website for your business.",
+      description: "Contact Envo: send a project inquiry or request a demo for your business.",
     },
   },
 
@@ -86,7 +85,7 @@ const en: Dictionary = {
     allServices: "All services",
     view: "View",
     viewDemo: "View demo",
-    viewDemos: "View demo websites",
+    viewDemos: "View demos",
     requestDemo: "Request a demo for my business",
   },
 
@@ -97,12 +96,6 @@ const en: Dictionary = {
   },
 
   form: {
-    budgetOptions: [
-      { value: "b1", label: "Up to AZN 5,000" },
-      { value: "b2", label: "AZN 5,000–15,000" },
-      { value: "b3", label: "AZN 15,000–50,000" },
-      { value: "b4", label: "AZN 50,000+" },
-    ],
     timelineOptions: [
       { value: "t1", label: "Right away" },
       { value: "t2", label: "Within a month" },
@@ -118,15 +111,13 @@ const en: Dictionary = {
       titleLine1: "Your digital future,",
       titleLine2: "*masterfully* built.",
       subtitle:
-        "Envo is a digital agency. We take businesses to the next level with websites, mobile apps, AI solutions and CRM/ERP systems.",
-      demosLink: "See demo websites for your industry",
+        "Envo is a digital agency. We take businesses to the next level with websites, mobile apps and CRM/ERP systems.",
+      demosLink: "Explore our demos",
     },
     starter: {
       aria: "Project planner",
       service: "Service",
       servicePlaceholder: "What do you want to build?",
-      budget: "Budget",
-      budgetPlaceholder: "Estimated budget",
       timeline: "Timeline",
       timelinePlaceholder: "When should we start?",
       submit: "Get a quote",
@@ -136,11 +127,10 @@ const en: Dictionary = {
       shopBrand: "Your Brand",
       shopTitle: "Autumn collection",
       shopCta: "Add to cart",
-      chatTitle: "AI assistant",
-      chatOnline: "Online",
-      chatUser: "When will my order arrive?",
-      chatBot: "Your order is on its way. Shall I send you the tracking link?",
-      chatInput: "Type a message…",
+      leadsTitle: "Inquiries",
+      leadsPeriod: "This week",
+      leadsSources: ["Website", "Mobile app", "Website"],
+      leadsStatuses: ["New", "Contacted", "Preparing offer"],
       crmTitle: "Sales pipeline",
       crmRevenue: "Monthly revenue",
       appGreeting: "Good morning",
@@ -150,7 +140,7 @@ const en: Dictionary = {
       chipLead: "New inquiry",
       chipLeadValue: "From the website · just now",
       chipDemo: "Initial demo ready",
-      chipAi: "AI assistant active",
+      chipCrm: "Added to CRM",
     },
     services: {
       eyebrow: "Services",
@@ -159,10 +149,10 @@ const en: Dictionary = {
         "From strategy to design, engineering to support — the entire product cycle with one partner.",
     },
     demos: {
-      eyebrow: "Demo websites",
-      title: "What could your website *look like*?",
+      eyebrow: "Demos",
+      title: "How could your project *look and work*?",
       subtitle:
-        "Sample websites Envo has created for different industries. They aren’t client work — they’re demos to help you choose a direction.",
+        "Working demos built by Envo: two websites and a management system. They aren’t client work — they’re examples to help you choose a direction.",
       moreTitle: "Don’t see your industry here?",
       moreText: "Tell us about your business — and together we’ll shape the direction of an initial demo for your industry.",
     },
@@ -206,8 +196,8 @@ const en: Dictionary = {
           text: "You see the outcome of every stage: from the initial demo to launch, we move forward with your feedback.",
         },
         {
-          title: "One partner, four disciplines",
-          text: "We build web, mobile, AI and CRM/ERP solutions under a single plan — with no context lost between separate contractors.",
+          title: "One partner, three disciplines",
+          text: "We build websites, mobile apps and CRM/ERP solutions under a single plan — with no context lost between separate contractors.",
         },
         {
           title: "Modern standards",
@@ -218,6 +208,12 @@ const en: Dictionary = {
           text: "We agree together on the scope and terms of post-launch support and development.",
         },
       ],
+      board: {
+        title: "Sales board",
+        period: "This week",
+        columns: ["Inquiry", "Offer", "Sale"],
+        sources: ["Website", "App"],
+      },
       goalsLabel: "Project goal",
       goals: ["Inquiries", "Online sales", "Time saved"],
       flow: ["Demo", "Feedback", "Launch"],
@@ -225,7 +221,7 @@ const en: Dictionary = {
     blog: {
       eyebrow: "Blog",
       title: "*Thoughts* on technology and business",
-      subtitle: "Practical articles and guides on web, mobile, AI and business systems.",
+      subtitle: "Practical articles and guides on web, mobile and business systems.",
     },
     faq: {
       eyebrow: "FAQ",
@@ -250,12 +246,12 @@ const en: Dictionary = {
           a: "Yes. We offer support and development services after launch. The scope and terms of support are agreed separately in the project proposal.",
         },
         {
-          q: "Can you upgrade our existing system?",
-          a: "Yes. We start with a technical and UX audit, then give you a well-reasoned recommendation for either phased improvements or a rebuild.",
+          q: "How can I request a demo for my business?",
+          a: "Click “Request a demo for my business” anywhere on the site — the inquiry form opens with the demo request already selected. Choose your field and briefly describe your business and what you expect. Once we’ve reviewed your request, we’ll get in touch and agree on the direction and terms of the demo together. In the meantime, you can explore the ready-made examples in the Demos section.",
         },
         {
-          q: "Do you sign non-disclosure agreements (NDAs)?",
-          a: "Yes. When needed, we can sign an NDA before discussing the details of your project. Terms covering code and intellectual property rights are set out in the contract.",
+          q: "What information do you need to start a project?",
+          a: "A short description is enough to begin: what your business does, which service you need (a website, a mobile app or a CRM/ERP system), the outcome you expect and when you’d like to start. If you have websites you like, an existing logo, copy or images, mention them too. We’ll clarify the remaining details together during the discovery stage.",
         },
       ],
     },
@@ -266,21 +262,21 @@ const en: Dictionary = {
     title: "Let’s build your next *big project* together",
     text: "Tell us about your project — we’ll listen to your idea and put together a proposal covering the solution, phases and next steps.",
     primary: "Start a project",
-    secondary: "View demo websites",
+    secondary: "View demos",
     whatsapp: "Message us on WhatsApp",
   },
 
   servicesPage: {
     eyebrow: "Services",
-    title: "*Four disciplines* that grow your business",
+    title: "*Three disciplines* that grow your business",
     subtitle:
-      "Each service is strong on its own; together they form a single digital ecosystem. Your website brings customers in, your app keeps them, AI speeds up your processes — and CRM runs it all.",
+      "Each service is strong on its own; together they form a single digital ecosystem. Your website brings customers in, your mobile app keeps them, and CRM/ERP runs sales and internal processes in one place.",
     stackEyebrow: "Technologies",
     stackTitle: "A reliable, *modern* tech stack",
-    demoEyebrow: "Demo websites",
-    demoTitle: "Thinking about a website? *Start with a demo*",
+    demoEyebrow: "Demos",
+    demoTitle: "Planning a project? *Start with a demo*",
     demoText:
-      "Our sample websites for a café, a beauty salon, an auto service and a dental clinic show what your website could look like.",
+      "Our language school website, course management system and equipment rental website demos show how your project could look and work.",
   },
 
   serviceDetail: {
@@ -297,41 +293,31 @@ const en: Dictionary = {
     demoEyebrow: "Initial demo",
     demoTitle: "*See your website* before you decide",
     demoText:
-      "On website projects, we prepare an initial demo based on the agreed direction. Browse our sample websites by industry, or request a demo for your business.",
+      "On website projects, we prepare an initial demo based on the agreed direction. Explore our ready-made demos, or request a demo for your business.",
   },
 
   demosPage: {
     eyebrow: "Demos",
-    title: "*Demo websites* by industry",
+    title: "Envo’s *working demos*",
     subtitle:
-      "Sample websites Envo has created for different industries. Open any demo to explore its sections, features and mobile layout.",
-    note: "All websites on this page are Envo demo samples. They aren’t client work; names, copy and visuals are for illustration only.",
+      "Two websites and a management system. Open any demo to explore its sections, features and mobile layout.",
+    note: "Every project on this page is an Envo demo. None of them is client work: names, copy and visuals are for illustration only, and forms in the demos don’t send any data.",
     ctaTitle: "Want a demo for your business?",
     ctaText:
-      "In your inquiry, briefly describe your business and what you expect from your website — and we’ll shape the direction of the demo together.",
+      "In your inquiry, briefly describe your business and what you expect — and we’ll shape the direction of the demo together.",
   },
 
   demo: {
     badge: "Demo",
-    label: "Sample website",
+    kinds: { site: "Website", app: "Web app · CRM" },
     allDemos: "All demos",
     envoHome: "Envo home page",
     cta: "Request a demo for my business",
     ctaShort: "Request a demo",
     disclaimer:
-      "This is a demo website created by Envo. The business name, copy and visuals are for illustration only and don’t belong to a real company.",
-    bookingNotice:
-      "Demo mode: this form doesn’t send any requests. We can build a feature like this into a real website for your business.",
-    placeholders: {
-      addressLabel: "Address",
-      address: "Your business address",
-      phoneLabel: "Phone",
-      phone: "Your phone number",
-      hoursLabel: "Opening hours",
-      hours: "Your opening hours",
-    },
+      "This is a demo created by Envo. Names, copy, people and visuals are for illustration only and don’t belong to a real company. Forms in the demo don’t send any data.",
     outroEyebrow: "Envo demo",
-    outroTitle: "A website like this can be built *for your business* too",
+    outroTitle: "A solution like this can be built *for your business* too",
     outroText: "Briefly describe your business in your inquiry — and we’ll define the direction of an initial demo together.",
     otherDemos: "Other demos",
   },
@@ -339,7 +325,7 @@ const en: Dictionary = {
   blogPage: {
     eyebrow: "Blog",
     title: "Knowledge, experience and *inspiration*",
-    subtitle: "Practical writing on web, mobile, AI and digital strategy.",
+    subtitle: "Practical writing on web, mobile, CRM/ERP and digital strategy.",
     featured: "Featured article",
     latest: "Latest articles",
     filterLabel: "Filter by category",
@@ -361,20 +347,20 @@ const en: Dictionary = {
       eyebrow: "About us",
       title: "We build *digital solutions* for businesses",
       subtitle:
-        "Envo is a digital agency that builds websites, mobile apps, AI solutions and CRM/ERP systems.",
+        "Envo is a digital agency that builds websites, mobile apps and CRM/ERP systems.",
     },
     intro: {
       eyebrow: "Who we are",
       title: "We connect technology to *business goals*",
       paragraphs: [
-        "Envo covers a business’s digital needs in one place: from a website that attracts customers and a mobile app people use every day, to AI that speeds up processes and a CRM/ERP that brings all your work into a single system.",
+        "Envo covers a business’s digital needs in one place: from a website that attracts customers and a mobile app people use every day, to a CRM/ERP that brings sales, orders and internal processes into a single system.",
         "We don’t start a project by choosing technology — we start by understanding the business goal. Then we build the solution in phases, together with your feedback.",
         "On website projects, we prepare an initial demo so you can see the direction before you make a decision — that way, expectations are clear from the start.",
       ],
     },
     directions: {
       eyebrow: "Disciplines",
-      title: "We serve businesses across *four disciplines*",
+      title: "We serve businesses across *three disciplines*",
       subtitle: "Each discipline works on its own; together, they form a single digital system.",
     },
     approach: {
@@ -401,7 +387,7 @@ const en: Dictionary = {
     },
     demo: {
       title: "On website projects, we start with an initial demo",
-      text: "Browse our sample websites for a café, a beauty salon, an auto service and a dental clinic, or request a demo for your business.",
+      text: "Explore our language school website, course management system and equipment rental website demos, or request a demo for your business.",
     },
   },
 
@@ -440,7 +426,6 @@ const en: Dictionary = {
       industry: "Your industry",
       industryOther: "Other industry",
       service: "Service you’re interested in",
-      budget: "Estimated budget",
       timeline: "When would you like to start?",
       message: "About the project",
       messagePlaceholder: "Tell us briefly about your goals, audience and expectations…",
@@ -469,13 +454,13 @@ const en: Dictionary = {
       ],
     },
     demoCard: {
-      title: "Thinking about a website?",
-      text: "Before you get in touch, browse demo websites for your industry.",
+      title: "Start with our demos",
+      text: "Before you get in touch, explore our ready-made demos.",
     },
   },
 
   footer: {
-    tagline: "A digital agency building websites, mobile apps, AI solutions and CRM/ERP systems.",
+    tagline: "A digital agency building websites, mobile apps and CRM/ERP systems.",
     services: "Services",
     company: "Company",
     contact: "Contact",
@@ -483,7 +468,7 @@ const en: Dictionary = {
     briefLink: "Inquiry form",
     follow: "Follow us",
     rights: "All rights reserved.",
-    disciplines: "Web · Mobile · AI · CRM/ERP",
+    disciplines: "Web · Mobile · CRM/ERP",
     backToTop: "Back to top",
   },
 

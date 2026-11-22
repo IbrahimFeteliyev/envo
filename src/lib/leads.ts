@@ -19,7 +19,6 @@ export interface LeadPayload {
   /** Demo industry id when `topic` is "demo". */
   industry?: string;
   service?: string;
-  budget?: string;
   timeline?: string;
   message?: string;
   consent: boolean;
@@ -46,7 +45,6 @@ export async function submitLead(input: LeadPayload): Promise<LeadResult> {
     topic: clip(input.topic, 20),
     industry: clip(input.industry, 40),
     service: clip(input.service, 40),
-    budget: clip(input.budget, 20),
     timeline: clip(input.timeline, 20),
     message: clip(input.message, 4000),
     locale: clip(input.locale, 5),

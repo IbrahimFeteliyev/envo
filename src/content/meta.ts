@@ -18,50 +18,42 @@ export const serviceMeta: ServiceMeta[] = [
     stack: ["React Native", "Flutter", "Swift", "Kotlin", "Expo", "Firebase", "GraphQL", "Node.js"],
   },
   {
-    id: "ai",
-    order: 3,
-    icon: "brain",
-    tone: "lilac",
-    stack: ["OpenAI", "Anthropic Claude", "LangChain", "Python", "FastAPI", "pgvector", "Hugging Face", "AWS"],
-  },
-  {
     id: "crm",
-    order: 4,
+    order: 3,
     icon: "workflow",
     tone: "mint",
     stack: ["NestJS", "React", "PostgreSQL", "Redis", "Docker", "Kubernetes", "Power BI", "REST / GraphQL"],
   },
 ];
 
-/** Sample websites (demos). Palettes belong to the fictional sample businesses. */
+/** Envo demos (see `src/components/demo/<id>`). Colours belong to the sample designs. */
 export const demoMeta: DemoMeta[] = [
   {
-    id: "cafe",
+    id: "language-school",
     order: 1,
-    icon: "cafe",
-    scheme: "light",
-    palette: { brand: "#b4532a", onBrand: "#ffffff", surface: "#fbf5ee", soft: "#f3e6d8", ink: "#2a160c" },
+    service: "web",
+    kind: "site",
+    color: "#0b1f3a",
+    tint: "#fde9ea",
+    previewHeight: 2400,
   },
   {
-    id: "beauty",
+    id: "course-platform",
     order: 2,
-    icon: "beauty",
-    scheme: "light",
-    palette: { brand: "#a63d6c", onBrand: "#ffffff", surface: "#fdf6f8", soft: "#f6e3ea", ink: "#33101f" },
+    service: "crm",
+    kind: "app",
+    color: "#246c55",
+    tint: "#e4efe9",
+    previewHeight: 800,
   },
   {
-    id: "auto",
+    id: "lift-rental",
     order: 3,
-    icon: "auto",
-    scheme: "dark",
-    palette: { brand: "#f2b705", onBrand: "#14130f", surface: "#111318", soft: "#1b1e25", ink: "#f4f4f1" },
-  },
-  {
-    id: "dental",
-    order: 4,
-    icon: "dental",
-    scheme: "light",
-    palette: { brand: "#0b7f86", onBrand: "#ffffff", surface: "#f4fafa", soft: "#dff0f0", ink: "#06292c" },
+    service: "web",
+    kind: "site",
+    color: "#121214",
+    tint: "#f6e9c6",
+    previewHeight: 2400,
   },
 ];
 
@@ -72,12 +64,6 @@ export const postMeta: PostMeta[] = [
     date: "2026-11-04",
     featured: true,
     cover: { variant: "grid", from: "#FF4B2B", to: "#FFB199" },
-  },
-  {
-    id: "azerbaijani-ai-chatbot",
-    category: "ai",
-    date: "2026-10-21",
-    cover: { variant: "orbit", from: "#6D4AFF", to: "#C3B6FF" },
   },
   {
     id: "crm-vs-erp",

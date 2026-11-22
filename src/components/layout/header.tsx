@@ -202,7 +202,7 @@ export function Header(props: HeaderProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.18 } }}
                   transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                  className="absolute inset-x-0 top-[calc(100%+10px)] hidden origin-top grid-cols-[1fr_1fr_18rem] gap-2 rounded-[1.75rem] bg-white p-2.5 shadow-lift ring-1 ring-black/[0.06] lg:grid"
+                  className="absolute inset-x-0 top-[calc(100%+10px)] hidden origin-top grid-cols-[1fr_1fr_1fr_17rem] gap-2 rounded-[1.75rem] bg-white p-2.5 shadow-lift ring-1 ring-black/[0.06] lg:grid"
                 >
                   {services.map((service, i) => (
                     <m.div
@@ -213,7 +213,7 @@ export function Header(props: HeaderProps) {
                     >
                       <Link
                         href={service.href}
-                        className="group flex h-full items-start gap-4 rounded-2xl p-4 transition-colors hover:bg-mist"
+                        className="group flex h-full flex-col items-start gap-4 rounded-2xl p-5 transition-colors hover:bg-mist"
                       >
                         <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", toneBg[service.tone])}>
                           {service.icon}
@@ -233,7 +233,7 @@ export function Header(props: HeaderProps) {
                   ))}
                   <Link
                     href={contactHref}
-                    className="group relative col-start-3 row-span-2 row-start-1 flex flex-col justify-between overflow-hidden rounded-2xl bg-ink p-6 text-white"
+                    className="group relative col-start-4 row-span-2 row-start-1 flex flex-col justify-between overflow-hidden rounded-2xl bg-ink p-6 text-white"
                   >
                     <span
                       aria-hidden="true"
@@ -252,7 +252,7 @@ export function Header(props: HeaderProps) {
                   </Link>
                   <Link
                     href={servicesHref}
-                    className="col-span-2 flex items-center justify-between rounded-2xl bg-mist px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-cloud"
+                    className="col-span-3 flex items-center justify-between rounded-2xl bg-mist px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-cloud"
                   >
                     {labels.allServices}
                     <ArrowUpRight className="size-4" aria-hidden="true" />

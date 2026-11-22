@@ -1,0 +1,2898 @@
+/* Language school demo, ported (and trimmed) from the source one-pager: navy #0b1f3a + coral #ef4b55,
+   royal-blue hero, Manrope. Every class, keyframe and custom property carries an `ls` prefix and every
+   rule is scoped to such a class, because the project currently serves *.module.css as plain CSS.
+   Read class names through styles.ts. */
+
+.lsRoot {
+  --ls-navy: #0b1f3a;
+  --ls-coral: #ef4b55;
+  --ls-coral-hover: #d63846;
+  --ls-paper: #fcfcfa;
+  --ls-muted: #667085;
+  --ls-border: #e2e7eb;
+  --ls-surface: #f3f6f8;
+  --ls-royal: #001478;
+  --ls-deep: #001452;
+  --ls-amber: #ffc977;
+  /* Envo demo bar (56px) + this demo's sticky header (76px + 1px border). */
+  --ls-stack: calc(56px + 77px);
+  position: relative;
+  background: var(--ls-paper);
+  color: var(--ls-navy);
+  font-family: var(--font-ls-manrope), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+.lsRoot ::selection {
+  color: #fff;
+  background: var(--ls-coral);
+}
+
+.lsRoot :focus-visible {
+  outline: 3px solid var(--ls-coral);
+  outline-offset: 4px;
+}
+
+/* Anchor targets land right under the Envo bar + this header. The html element already carries
+   Envo's scroll-padding (var(--header-h) + 1.5rem), so subtract it here. */
+.lsAnchor {
+  scroll-margin-top: calc(var(--ls-stack) - var(--header-h, 0px) - 1.5rem);
+}
+
+.lsContainer {
+  width: min(1240px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+/* ───────── Buttons & links ───────── */
+
+.lsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 8px;
+  min-height: 52px;
+  padding: 14px 23px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.lsButton:hover {
+  transform: translateY(-2px);
+}
+
+.lsCoral {
+  background: var(--ls-coral);
+  color: #fff;
+}
+
+.lsCoral:hover {
+  background: var(--ls-coral-hover);
+}
+
+.lsNavyBtn {
+  background: var(--ls-navy);
+  color: #fff;
+}
+
+.lsNavyBtn:hover {
+  background: #254364;
+}
+
+.lsButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.lsTextLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.lsTextLink svg {
+  transition: transform 0.2s;
+}
+
+.lsTextLink:hover svg {
+  transform: translateX(4px);
+}
+
+.lsTextLink:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lsIconButton {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--ls-border);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.lsIconButton:hover:not(:disabled) {
+  background: var(--ls-navy);
+  color: #fff;
+}
+
+.lsIconButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.lsBadge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  padding: 3px 8px;
+  background: rgba(239, 75, 85, 0.1);
+  color: #c22d38;
+  border: 1px solid rgba(239, 75, 85, 0.28);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lsEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  line-height: 1.5;
+}
+
+.lsEyebrowLine {
+  width: 18px;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--ls-coral);
+}
+
+.lsH2 {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -1.9px;
+  line-height: 1.18;
+}
+
+.lsSection {
+  padding: 110px 0;
+}
+
+.lsSectionDescription {
+  color: var(--ls-muted);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* ───────── Wordmark ───────── */
+
+.lsLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.lsLogoMark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--ls-navy);
+  color: #fff;
+}
+
+.lsLogoMark::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ls-coral);
+  border: 2px solid var(--ls-paper);
+}
+
+.lsLogoText {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ───────── Topbar + header ───────── */
+
+.lsTopbar {
+  background: var(--ls-deep);
+  color: #c7c8da;
+  font-size: 13px;
+}
+
+.lsTopbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.lsTopbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.lsTopbarItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.lsTopbarItem b {
+  font-weight: 600;
+  color: #fff;
+}
+
+.lsTopbarHours {
+  opacity: 0.7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lsTopbarNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lsTopbarNote .lsBadge {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.lsHeader {
+  position: sticky;
+  top: 56px;
+  z-index: 40;
+  background: rgba(252, 252, 250, 0.96);
+  border-bottom: 1px solid var(--ls-border);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.25s;
+}
+
+.lsHeaderInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+/* Scrolled state: a shadow only. The height stays fixed so anchor targets don't shift mid-scroll. */
+.lsHeaderCompact {
+  box-shadow: 0 12px 28px -20px rgba(11, 31, 58, 0.4);
+}
+
+.lsDesktopNav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.lsNavLink {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.lsNavLink:hover {
+  color: var(--ls-coral);
+}
+
+.lsHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lsHeaderCta {
+  min-height: 44px;
+  padding: 10px 16px;
+  gap: 8px;
+}
+
+.lsMenuToggle {
+  display: none;
+}
+
+.lsMobileNav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  padding: 12px 32px 26px;
+  background: var(--ls-paper);
+  border-bottom: 1px solid var(--ls-border);
+  box-shadow: 0 14px 25px rgba(11, 31, 58, 0.08);
+}
+
+.lsMobileNavLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ls-border);
+  font-weight: 600;
+}
+
+.lsMobileNavCta {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* ───────── Hero ───────── */
+
+.lsHero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ls-royal);
+  color: #fff;
+  padding: 64px 0 56px;
+}
+
+.lsHeroBlob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.lsHeroBlob1 {
+  top: -80px;
+  left: 6%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 68%);
+  animation: lsBlobA 14s ease-in-out infinite alternate;
+}
+
+.lsHeroBlob2 {
+  bottom: -100px;
+  right: 5%;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(239, 75, 85, 0.24), transparent 68%);
+  animation: lsBlobB 18s ease-in-out infinite alternate;
+}
+
+.lsHeroPattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 40% 45%, transparent 20%, #000 80%);
+  -webkit-mask-image: radial-gradient(circle at 40% 45%, transparent 20%, #000 80%);
+}
+
+.lsHeroContainer {
+  position: relative;
+  z-index: 5;
+}
+
+.lsHeroGrid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.lsHeroCopy {
+  min-width: 0;
+}
+
+.lsHeroTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.lsHeroTag svg {
+  color: var(--ls-amber);
+  flex-shrink: 0;
+}
+
+.lsHeroTitle {
+  margin-top: 22px;
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.lsHeroAccent {
+  display: inline-block;
+  color: var(--ls-amber);
+  text-shadow: 0 0 35px rgba(255, 201, 119, 0.4);
+}
+
+.lsHeroSub {
+  max-width: 540px;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lsHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 32px;
+}
+
+.lsHeroBtn {
+  box-shadow: 0 8px 25px rgba(239, 75, 85, 0.45);
+}
+
+.lsHeroLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+.lsHeroLinkBtn:hover {
+  transform: translateX(4px);
+  color: var(--ls-amber);
+}
+
+.lsHeroFacts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lsHeroFact {
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.lsHeroFact:first-child {
+  border-left-color: var(--ls-coral);
+}
+
+.lsFactValue {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+
+.lsFactLabel {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lsHeroVisual {
+  position: relative;
+  padding: 22px 18px 40px 30px;
+}
+
+.lsHeroPhoto {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 90px 18px 18px 18px;
+  background: #0d2a8a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+.lsHeroPhotoImg {
+  object-fit: cover;
+  object-position: 62% 30%;
+}
+
+.lsHeroShade {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(0, 10, 60, 0.5));
+}
+
+.lsHeroBubble {
+  position: absolute;
+  z-index: 3;
+  top: 52px;
+  left: 0;
+  max-width: 230px;
+  padding: 12px 18px;
+  border-radius: 18px 18px 18px 4px;
+  background: #fff;
+  color: var(--ls-navy);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: lsBubble 3s ease-in-out infinite alternate;
+}
+
+.lsBubbleTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.lsBubbleTitle svg {
+  color: var(--ls-coral);
+}
+
+.lsBubbleText {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ls-muted);
+}
+
+.lsLevelCard {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: min(300px, 82%);
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ls-navy);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.lsLevelCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 46px -12px rgba(0, 0, 0, 0.55);
+}
+
+.lsLevelEyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--ls-coral);
+}
+
+.lsLevelTitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.lsLevelBars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.lsLevelBar {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ls-muted);
+}
+
+.lsLevelBar::before {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-bottom: 5px;
+  border-radius: 99px;
+  background: #e6e9f2;
+}
+
+.lsLevelBarOn {
+  color: var(--ls-navy);
+}
+
+.lsLevelBarOn::before {
+  background: var(--ls-coral);
+}
+
+.lsLevelCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ls-border);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ls-royal);
+}
+
+.lsLevelCta svg {
+  transition: transform 0.2s;
+}
+
+.lsLevelCard:hover .lsLevelCta svg {
+  transform: translateX(4px);
+}
+
+.lsChip {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  animation: lsFloat 6.5s ease-in-out infinite;
+}
+
+.lsChip1 {
+  top: 0;
+  right: 30px;
+  rotate: 6deg;
+}
+
+.lsChip2 {
+  top: 44%;
+  left: -8px;
+  rotate: -6deg;
+  animation-delay: 0.8s;
+}
+
+.lsChip3 {
+  top: 36%;
+  right: -10px;
+  rotate: 5deg;
+  animation-delay: 0.4s;
+}
+
+.lsChip4 {
+  bottom: 14px;
+  right: 26px;
+  rotate: -4deg;
+  animation-delay: 1.2s;
+}
+
+.lsHeroPills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 46px;
+}
+
+.lsPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #17171f;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+
+.lsPill:hover {
+  color: var(--ls-coral);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* ───────── Marquee ───────── */
+
+.lsMarquee {
+  overflow: hidden;
+  padding: 44px 0 30px;
+}
+
+.lsMarqueeBand {
+  width: 108%;
+  margin-left: -4%;
+  padding: 16px 0;
+  overflow: hidden;
+  background: var(--ls-deep);
+  transform: rotate(-1.2deg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.lsMarqueeTrack {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  width: max-content;
+  white-space: nowrap;
+  animation: lsMarquee 34s linear infinite;
+}
+
+.lsMarqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 42px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.lsMarqueeStar {
+  font-size: 18px;
+}
+
+/* ───────── Courses ───────── */
+
+.lsCoursesSection {
+  overflow: hidden;
+  background: var(--ls-surface);
+}
+
+.lsSectionTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.lsCoursesHeading {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  font-size: clamp(32px, 3.8vw, 44px);
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.lsCoursesSub {
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--ls-muted);
+}
+
+.lsControlsGroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lsHelpLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  background: var(--ls-navy);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.lsHelpLink:hover {
+  background: var(--ls-coral);
+  transform: translateY(-2px);
+}
+
+.lsCarouselControls {
+  display: flex;
+  gap: 10px;
+}
+
+.lsTrack {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Bleeds to the viewport's right edge; cards start at the container edge. */
+  padding: 14px 4px 34px;
+  margin: -14px calc(50% - 50vw) -34px -4px;
+  overscroll-behavior-x: contain;
+}
+
+.lsTrack:focus-visible {
+  outline-offset: -8px;
+}
+
+.lsTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.lsCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 72px) / 3.25);
+  min-width: 300px;
+  scroll-snap-align: start;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--ls-card-border);
+  background: var(--ls-card-bg);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lsCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 40px -10px var(--ls-card-glow);
+}
+
+.lsCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.lsCardCat {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ls-card-accent);
+}
+
+.lsCardTag {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--ls-card-accent-soft);
+  color: var(--ls-card-accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lsCardImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.lsCardImg {
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.lsCard:hover .lsCardImg {
+  transform: scale(1.04);
+}
+
+.lsCardImageArrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ls-paper);
+  color: var(--ls-navy);
+}
+
+.lsCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.lsCardTitle {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #17171f;
+}
+
+.lsCardText {
+  min-height: 70px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #55555f;
+}
+
+.lsCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.lsPrice {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  min-width: 0;
+}
+
+.lsPriceVal {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  color: #14141c;
+}
+
+.lsPriceUnit {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #63636e;
+  white-space: nowrap;
+}
+
+.lsCardBtn {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ls-card-accent);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.lsCard:hover .lsCardBtn {
+  transform: translateX(4px);
+}
+
+.lsCarouselFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.lsCarouselFooterText {
+  font-size: 12px;
+  color: var(--ls-muted);
+}
+
+.lsProgress {
+  width: 160px;
+  height: 2px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #d9e0e6;
+}
+
+.lsProgressBar {
+  display: block;
+  width: 50%;
+  height: 100%;
+  background: var(--ls-navy);
+  transition: transform 0.15s;
+}
+
+/* ───────── Benefits ───────── */
+
+.lsSectionIntro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.lsSectionIntro .lsH2 {
+  margin-top: 18px;
+}
+
+.lsIntroText {
+  max-width: 420px;
+  padding-bottom: 3px;
+}
+
+.lsBenefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.lsBenefit {
+  padding: 32px 28px;
+  border-radius: 18px;
+  border: 1px solid var(--ls-border);
+  background: #fff;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+
+.lsBenefit:hover {
+  transform: translateY(-6px);
+  border-color: var(--ls-b-color);
+  box-shadow: 0 18px 35px -10px var(--ls-b-glow);
+}
+
+.lsBenefitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--ls-b-border);
+  background: var(--ls-b-bg);
+  color: var(--ls-b-color);
+  transition: transform 0.3s;
+}
+
+.lsBenefit:hover .lsBenefitIcon {
+  transform: scale(1.1) rotate(4deg);
+}
+
+.lsBenefitTitle {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.lsBenefitText {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ls-muted);
+}
+
+/* ───────── Study abroad ───────── */
+
+.lsAbroadSection {
+  background: var(--ls-navy);
+  color: #fff;
+}
+
+.lsAbroadGrid {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.lsAbroadCopy {
+  min-width: 0;
+}
+
+.lsLightEyebrow {
+  color: #b7c5d7;
+}
+
+.lsAbroadTitle {
+  margin-top: 26px;
+  font-size: 43px;
+  line-height: 1.23;
+  letter-spacing: -1.7px;
+}
+
+.lsAbroadTitleAccent {
+  color: #b4c6dc;
+}
+
+.lsAbroadText {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #b9c6d6;
+}
+
+.lsAbroadBtn {
+  margin-top: 28px;
+}
+
+.lsAbroadServices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.lsAbroadService {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #b9c6d6;
+}
+
+.lsAbroadService svg {
+  flex-shrink: 0;
+  color: #ec8c90;
+}
+
+.lsSlider {
+  min-width: 0;
+}
+
+.lsDestImage {
+  position: relative;
+  height: 445px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #13294a;
+}
+
+.lsDestImg {
+  object-fit: cover;
+  animation: lsPhotoIn 0.45s ease;
+}
+
+.lsDestShade {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(6, 26, 48, 0.85));
+}
+
+.lsDestCity {
+  position: absolute;
+  top: 24px;
+  left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+.lsDestCaption {
+  position: absolute;
+  left: 28px;
+  right: 112px;
+  bottom: 28px;
+}
+
+.lsDestText {
+  font-size: 14px;
+  color: #e1e6eb;
+}
+
+.lsDestName {
+  margin-top: 8px;
+  font-size: 33px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.lsDestControls {
+  position: absolute;
+  right: 24px;
+  bottom: 32px;
+  display: flex;
+  gap: 8px;
+}
+
+.lsDestControlBtn {
+  width: 38px;
+  height: 38px;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.lsDestControlBtn:hover:not(:disabled) {
+  background: #fff;
+  color: var(--ls-navy);
+}
+
+.lsDestTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 22px;
+}
+
+.lsDestTab {
+  padding: 16px 6px 0 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #a5b4c7;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.lsDestTab:hover {
+  color: #fff;
+}
+
+.lsDestTabActive {
+  color: #fff;
+  border-top: 2px solid var(--ls-coral);
+  padding-top: 15px;
+}
+
+.lsDestNumber {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ───────── Speaking club ───────── */
+
+.lsSpeakingGrid {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.lsSpeakingPhoto {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 10px 70px 10px 10px;
+}
+
+.lsSpeakingImg {
+  object-fit: cover;
+  object-position: 49% center;
+}
+
+.lsSpeakingCaption {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 6px;
+  background: var(--ls-paper);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lsSpeakingCaption svg {
+  flex-shrink: 0;
+  color: var(--ls-coral);
+}
+
+.lsSpeakingCopy {
+  min-width: 0;
+}
+
+.lsSpeakingCopy .lsH2 {
+  margin-top: 22px;
+}
+
+.lsSpeakingLead {
+  margin-top: 22px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+}
+
+.lsSpeakingText {
+  margin-top: 22px;
+}
+
+.lsSpeakingLink {
+  margin-top: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ls-navy);
+}
+
+/* ───────── FAQ ───────── */
+
+.lsFaqSection {
+  background: var(--ls-surface);
+}
+
+.lsFaqContainer {
+  max-width: 900px;
+}
+
+.lsFaqHeader {
+  text-align: center;
+}
+
+.lsFaqHeader .lsEyebrow {
+  justify-content: center;
+}
+
+.lsFaqHeader .lsH2 {
+  margin-top: 18px;
+}
+
+.lsFaqHeader .lsSectionDescription {
+  margin-top: 16px;
+}
+
+.lsFaqList {
+  margin-top: 46px;
+  border-top: 1px solid #d8e0e7;
+}
+
+.lsFaqItem {
+  border-bottom: 1px solid #d8e0e7;
+}
+
+.lsFaqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.lsFaqQuestion:hover {
+  color: var(--ls-coral);
+}
+
+.lsFaqIcon {
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.lsFaqItemOpen .lsFaqIcon {
+  transform: rotate(45deg);
+  color: var(--ls-coral);
+}
+
+.lsFaqAnswer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s,
+    visibility 0.3s;
+}
+
+.lsFaqItemOpen .lsFaqAnswer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.lsFaqAnswerInner {
+  overflow: hidden;
+}
+
+.lsFaqAnswerText {
+  padding: 0 45px 24px 0;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ls-muted);
+}
+
+.lsFaqContact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8px;
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--ls-muted);
+}
+
+.lsFaqContact .lsTextLink {
+  color: var(--ls-navy);
+}
+
+/* ───────── Contact / sign-up ───────── */
+
+.lsContactSection {
+  background: var(--ls-navy);
+  color: #fff;
+}
+
+.lsContactGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 110px;
+  align-items: center;
+}
+
+.lsContactCopy {
+  min-width: 0;
+}
+
+.lsContactTitle {
+  margin-top: 26px;
+  font-size: 48px;
+  line-height: 1.23;
+}
+
+.lsContactAccent {
+  color: #efa1a8;
+}
+
+.lsContactText {
+  max-width: 360px;
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #b5c4d6;
+}
+
+.lsContactPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 32px;
+  font-size: 14px;
+  color: #bcc9d9;
+}
+
+.lsContactPoint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.lsContactPoint svg {
+  flex-shrink: 0;
+  color: #ef9ea5;
+}
+
+/* The form has a dark (section) and a light (dialog) theme. */
+.lsForm {
+  --ls-f-text: #fff;
+  --ls-f-label: #d5dce6;
+  --ls-f-muted: #b5c4d6;
+  --ls-f-border: #49607a;
+  --ls-f-bg: rgba(255, 255, 255, 0.03);
+  --ls-f-placeholder: #8fa1b7;
+  --ls-f-error: #ffb5bb;
+  --ls-f-note: #92a5be;
+  min-width: 0;
+  color: var(--ls-f-text);
+}
+
+.lsFormLight {
+  --ls-f-text: var(--ls-navy);
+  --ls-f-label: #3d4c60;
+  --ls-f-muted: var(--ls-muted);
+  --ls-f-border: #cfd7df;
+  --ls-f-bg: #fff;
+  --ls-f-placeholder: #98a2b3;
+  --ls-f-error: #c42b37;
+  --ls-f-note: var(--ls-muted);
+}
+
+.lsFormTitle {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  line-height: 1.3;
+}
+
+.lsFormIntro {
+  margin: 10px 0 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ls-f-muted);
+}
+
+.lsField {
+  margin-bottom: 18px;
+}
+
+.lsLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--ls-f-label);
+}
+
+.lsInput {
+  width: 100%;
+  height: 52px;
+  padding: 0 15px;
+  border: 1px solid var(--ls-f-border);
+  border-radius: 6px;
+  background: var(--ls-f-bg);
+  color: var(--ls-f-text);
+  font-size: 15px;
+  outline-offset: 3px;
+  transition: border-color 0.2s;
+}
+
+.lsInput::placeholder {
+  color: var(--ls-f-placeholder);
+}
+
+.lsInput:focus {
+  border-color: var(--ls-coral);
+}
+
+.lsInput[aria-invalid="true"] {
+  border-color: var(--ls-f-error);
+}
+
+.lsSelect {
+  appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 21px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.lsForm:not(.lsFormLight) .lsSelect {
+  color-scheme: dark;
+}
+
+.lsOption {
+  background: var(--ls-navy);
+  color: #fff;
+}
+
+.lsFormLight .lsOption {
+  background: #fff;
+  color: var(--ls-navy);
+}
+
+.lsFieldError {
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--ls-f-error);
+}
+
+.lsFormSubmit {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.lsFormNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ls-f-note);
+}
+
+.lsFormNote svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.lsSuccess {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 400px;
+  justify-content: center;
+  outline: none;
+}
+
+.lsFormLight .lsSuccess {
+  min-height: 0;
+}
+
+.lsSuccessIcon {
+  color: #efa1a8;
+}
+
+.lsFormLight .lsSuccessIcon {
+  color: var(--ls-coral);
+}
+
+.lsSuccessTitle {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.lsSuccessText {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ls-f-muted);
+}
+
+.lsSummary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px dashed var(--ls-f-border);
+  font-size: 14px;
+}
+
+.lsSummary dt {
+  color: var(--ls-f-muted);
+}
+
+.lsSummary dd {
+  margin: 0;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.lsSuccessActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.lsRequestLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ls-f-text);
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+}
+
+.lsRequestLink:hover {
+  color: var(--ls-coral);
+}
+
+/* ───────── Footer ───────── */
+
+.lsFooter {
+  padding: 74px 0 0;
+}
+
+.lsFooterGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.8fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 52px;
+}
+
+.lsFooterTagline {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ls-muted);
+}
+
+.lsFooterTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lsFooterNav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.lsFooterLink {
+  font-size: 14px;
+  color: var(--ls-muted);
+  transition: color 0.2s;
+}
+
+.lsFooterLink:hover {
+  color: var(--ls-coral);
+}
+
+.lsFooterContactRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #506076;
+}
+
+.lsFooterContactRow svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.lsPlaceholder {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: #8993a1;
+  font-style: italic;
+}
+
+.lsFooterInvitation {
+  padding-left: 30px;
+  border-left: 1px solid var(--ls-border);
+}
+
+.lsFooterInviteText {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+}
+
+.lsFooterInviteLink {
+  margin-top: 16px;
+  color: var(--ls-coral);
+}
+
+.lsFooterBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 30px;
+  padding: 22px 0;
+  border-top: 1px solid var(--ls-border);
+  font-size: 13px;
+  color: var(--ls-muted);
+}
+
+.lsFooterBottomLinks {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.lsFooterTextBtn {
+  padding: 6px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.lsFooterTextBtn:hover {
+  color: var(--ls-navy);
+}
+
+.lsToTop {
+  display: inline-flex;
+  padding: 6px;
+  color: var(--ls-navy);
+}
+
+.lsDisclaimer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--ls-surface);
+  border: 1px solid var(--ls-border);
+}
+
+.lsDisclaimerText {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #46546a;
+}
+
+.lsDisclaimerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--ls-navy);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.lsDisclaimerLink:hover {
+  background: var(--ls-coral);
+}
+
+/* ───────── Floating trial button ───────── */
+
+.lsFloatingDock {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  height: 0;
+}
+
+.lsFloatingBtn {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 14px 16px;
+  border-radius: 99px;
+  background: var(--ls-coral);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(239, 75, 85, 0.45);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s,
+    background 0.2s;
+}
+
+.lsFloatingBtn:hover {
+  background: var(--ls-coral-hover);
+  transform: translateY(-3px);
+}
+
+.lsFloatingHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.lsFloatingPulse {
+  position: absolute;
+  inset: -5px;
+  border-radius: 99px;
+  border: 2px solid var(--ls-coral);
+  pointer-events: none;
+  animation: lsPulse 2.4s ease-out infinite;
+}
+
+/* ───────── Dialog ───────── */
+
+.lsDialog {
+  width: calc(100% - 40px);
+  max-width: 590px;
+  max-height: calc(100dvh - 64px);
+  margin: auto;
+  padding: 44px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ls-border);
+  border-radius: 16px;
+  background: var(--ls-paper);
+  color: var(--ls-navy);
+  box-shadow: 0 20px 100px rgba(3, 20, 42, 0.2);
+}
+
+.lsDialog::backdrop {
+  background: rgba(7, 28, 54, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.lsDialogClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+}
+
+.lsDialogEyebrow {
+  margin-top: 4px;
+  padding-right: 40px;
+  font-size: 11px;
+}
+
+.lsDialogTitle {
+  margin: 18px 0 22px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  outline: none;
+}
+
+.lsDialogText {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ls-muted);
+}
+
+.lsDialogList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.lsDialogListItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.lsDialogListItem svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--ls-coral);
+}
+
+.lsDialogNote {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ls-muted);
+}
+
+.lsDialogCta {
+  margin-top: 24px;
+}
+
+.lsCourseLevel {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lsPriceBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 18px 0 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.lsPriceBoxLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: #55555f;
+}
+
+.lsPriceBoxVal {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.lsSteps {
+  margin: 22px 0;
+}
+
+.lsStep {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--ls-border);
+}
+
+.lsStepNum {
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ls-coral);
+}
+
+.lsStepTitle {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lsStepText {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ls-muted);
+}
+
+/* ───────── Level check ───────── */
+
+.lsTestProgress {
+  height: 3px;
+  margin: 24px 0 16px;
+  background: var(--ls-border);
+}
+
+.lsTestProgressBar {
+  display: block;
+  height: 100%;
+  background: var(--ls-coral);
+  transition: width 0.25s;
+}
+
+.lsTestStep {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ls-muted);
+}
+
+.lsFieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.lsLegend {
+  margin-bottom: 18px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lsOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.lsAnswer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--ls-border);
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.lsAnswer:hover {
+  border-color: #b5c0ce;
+}
+
+.lsAnswerSelected {
+  border-color: var(--ls-navy);
+  background: var(--ls-surface);
+}
+
+.lsAnswer input {
+  accent-color: var(--ls-navy);
+  flex-shrink: 0;
+}
+
+.lsAnswer svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.lsTestNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.lsResultScore {
+  margin-bottom: 18px;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ls-coral);
+}
+
+.lsResultScoreLabel {
+  margin-left: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ls-muted);
+}
+
+.lsResultTitle {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lsResultActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+
+/* ───────── Motion ───────── */
+
+@keyframes lsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes lsFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes lsBubble {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+@keyframes lsBlobA {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, 30px) scale(1.15);
+  }
+}
+
+@keyframes lsBlobB {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-30px, -40px) scale(1.2);
+  }
+}
+
+@keyframes lsPhotoIn {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lsPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* ───────── Responsive ───────── */
+
+@media (max-width: 1200px) {
+  .lsHeroFacts {
+    gap: 14px;
+  }
+
+  .lsFactValue {
+    font-size: 19px;
+  }
+
+  .lsCard {
+    flex-basis: calc((100% - 48px) / 2.6);
+  }
+
+  .lsAbroadGrid {
+    gap: 44px;
+  }
+
+  .lsAbroadTitle {
+    font-size: 38px;
+  }
+
+  .lsSpeakingGrid {
+    gap: 48px;
+  }
+
+  .lsContactGrid {
+    gap: 64px;
+  }
+
+  .lsContactTitle {
+    font-size: 43px;
+  }
+
+  .lsFooterGrid {
+    gap: 30px;
+  }
+
+  .lsFooterInvitation {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .lsDesktopNav,
+  .lsHeaderCta {
+    display: none;
+  }
+
+  .lsMenuToggle {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 991px) and (max-width: 1100px) {
+  .lsHeroFacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .lsContainer {
+    width: calc(100% - 64px);
+  }
+
+  .lsSection {
+    padding: 86px 0;
+  }
+
+  .lsBenefitsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lsIntroText {
+    max-width: 340px;
+  }
+
+  .lsFooterGrid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .lsFooterInvitation {
+    display: none;
+  }
+}
+
+@media (max-width: 990px) {
+  .lsHeroGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .lsHeroCopy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .lsHeroSub {
+    margin-inline: auto;
+  }
+
+  .lsHeroActions {
+    justify-content: center;
+  }
+
+  .lsHeroFacts {
+    width: 100%;
+    text-align: left;
+  }
+
+  .lsHeroVisual {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .lsHeroPhoto {
+    height: 440px;
+  }
+
+  .lsChip {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lsAbroadGrid,
+  .lsSpeakingGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .lsAbroadCopy,
+  .lsSpeakingCopy {
+    max-width: 600px;
+  }
+
+  .lsAbroadTitle {
+    font-size: 40px;
+  }
+
+  .lsSpeakingPhoto {
+    height: 420px;
+  }
+
+  .lsContactGrid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .lsContactTitle {
+    font-size: 40px;
+  }
+
+  .lsContactText {
+    max-width: 440px;
+  }
+
+  .lsFormWrap {
+    padding-top: 34px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .lsSuccess {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .lsContainer {
+    width: calc(100% - 40px);
+  }
+
+  .lsSection {
+    padding: 72px 0;
+  }
+
+  .lsH2 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+
+  .lsEyebrow {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+
+  .lsTopbar {
+    display: none;
+  }
+
+  .lsRoot {
+    --ls-stack: calc(56px + 67px);
+  }
+
+  .lsHeaderInner {
+    min-height: 66px;
+    gap: 12px;
+  }
+
+  .lsLogoText {
+    font-size: 19px;
+  }
+
+  .lsMobileNav {
+    padding: 8px 20px 24px;
+  }
+
+  .lsSectionTop {
+    align-items: flex-start;
+  }
+
+  .lsControlsGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lsCarouselControls .lsIconButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lsTrack {
+    gap: 16px;
+  }
+
+  .lsCard {
+    flex-basis: calc((100% - 20px) / 1.12);
+    min-width: 280px;
+    max-width: 400px;
+    padding: 20px;
+  }
+
+  .lsCarouselFooter {
+    gap: 16px;
+  }
+
+  .lsProgress {
+    width: 90px;
+  }
+
+  .lsSectionIntro {
+    display: block;
+  }
+
+  .lsIntroText {
+    max-width: 520px;
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  .lsBenefitsGrid {
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .lsBenefit {
+    padding: 26px 22px;
+  }
+
+  .lsBenefitTitle {
+    font-size: 17px;
+  }
+
+  .lsBenefitText {
+    font-size: 14px;
+  }
+
+  .lsAbroadTitle {
+    font-size: 34px;
+  }
+
+  .lsAbroadText {
+    font-size: 15px;
+  }
+
+  .lsAbroadServices {
+    gap: 12px 16px;
+  }
+
+  .lsAbroadService {
+    font-size: 13px;
+  }
+
+  .lsDestImage {
+    height: 380px;
+  }
+
+  .lsDestCity {
+    top: 20px;
+    left: 20px;
+  }
+
+  .lsDestCaption {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+  }
+
+  .lsDestName {
+    font-size: 28px;
+  }
+
+  .lsDestControls {
+    right: 18px;
+    bottom: auto;
+    top: 14px;
+    gap: 6px;
+  }
+
+  .lsDestControlBtn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .lsDestTabs {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+
+  .lsDestTab {
+    padding-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .lsSpeakingPhoto {
+    height: 330px;
+    border-top-right-radius: 52px;
+  }
+
+  .lsSpeakingCaption {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    padding: 13px 14px;
+    font-size: 12px;
+  }
+
+  .lsSpeakingLead {
+    font-size: 24px;
+  }
+
+  .lsSpeakingText {
+    font-size: 15px;
+  }
+
+  .lsFaqHeader {
+    text-align: left;
+  }
+
+  .lsFaqHeader .lsEyebrow {
+    justify-content: flex-start;
+  }
+
+  .lsFaqList {
+    margin-top: 30px;
+  }
+
+  .lsFaqQuestion {
+    gap: 14px;
+    padding: 20px 0;
+    font-size: 15.5px;
+  }
+
+  .lsFaqAnswerText {
+    padding-right: 10px;
+    font-size: 15px;
+  }
+
+  .lsFaqContact {
+    justify-content: flex-start;
+  }
+
+  .lsContactTitle {
+    font-size: 36px;
+  }
+
+  .lsContactText {
+    font-size: 15px;
+  }
+
+  .lsInput {
+    height: 54px;
+    font-size: 16px;
+  }
+
+  .lsFooter {
+    padding-top: 50px;
+  }
+
+  .lsFooterGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 24px;
+    padding-bottom: 36px;
+  }
+
+  .lsFooterBrand {
+    grid-column: 1 / -1;
+  }
+
+  .lsFooterBottomLinks {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .lsToTop {
+    margin-left: auto;
+  }
+
+  .lsDialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 32px);
+    padding: 32px 22px 26px;
+  }
+
+  .lsDialogTitle {
+    font-size: 27px;
+  }
+
+  .lsOptions {
+    gap: 10px;
+  }
+
+  .lsAnswer {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .lsLegend {
+    font-size: 18px;
+  }
+
+  .lsFloatingBtn {
+    right: 16px;
+    bottom: 16px;
+    padding: 12px 16px 12px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lsHero {
+    padding: 40px 0 44px;
+  }
+
+  .lsHeroTag {
+    font-size: 10.5px;
+    letter-spacing: 0.8px;
+    padding: 6px 12px;
+  }
+
+  .lsHeroTitle {
+    font-size: clamp(32px, 9.4vw, 44px);
+    letter-spacing: -1.2px;
+  }
+
+  .lsHeroSub {
+    font-size: 16px;
+  }
+
+  .lsHeroActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .lsHeroFacts {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+    margin-top: 30px;
+    padding-top: 22px;
+  }
+
+  .lsFactValue {
+    font-size: 19px;
+  }
+
+  .lsHeroVisual {
+    padding: 14px 0 34px 0;
+  }
+
+  .lsHeroPhoto {
+    height: 340px;
+    border-radius: 64px 14px 14px 14px;
+  }
+
+  .lsHeroBubble {
+    top: 28px;
+    left: auto;
+    right: 10px;
+    padding: 10px 14px;
+  }
+
+  .lsLevelCard {
+    left: 10px;
+    width: min(270px, calc(100% - 20px));
+  }
+
+  .lsHeroPills {
+    gap: 8px;
+    margin-top: 34px;
+  }
+
+  .lsPill {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .lsMarquee {
+    padding: 28px 0 18px;
+  }
+
+  .lsMarqueeBand {
+    width: 114%;
+    margin-left: -7%;
+    padding: 11px 0;
+    transform: rotate(-1deg);
+  }
+
+  .lsMarqueeItem {
+    gap: 26px;
+    font-size: 13px;
+  }
+
+  .lsMarqueeTrack {
+    gap: 26px;
+  }
+
+  .lsBenefitsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lsBenefit {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    column-gap: 16px;
+    padding: 20px 18px;
+  }
+
+  .lsBenefitIcon {
+    grid-row: span 2;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0;
+    border-radius: 12px;
+  }
+
+  .lsBenefitText {
+    margin-top: 6px;
+    line-height: 1.7;
+  }
+
+  .lsPriceVal {
+    font-size: 22px;
+  }
+
+  .lsCardBtn {
+    font-size: 13px;
+  }
+
+  .lsOptions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 370px) {
+  .lsContainer {
+    width: calc(100% - 32px);
+  }
+
+  .lsLogoText {
+    font-size: 17px;
+  }
+
+  .lsLogoMark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lsCard {
+    min-width: 268px;
+  }
+
+  .lsFooterGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsRoot *,
+  .lsRoot *::before,
+  .lsRoot *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

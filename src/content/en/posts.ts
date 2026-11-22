@@ -3,7 +3,6 @@ import type { PostCategory, PostText } from "../types";
 export const postCategories: Record<PostCategory, string> = {
   web: "Web development",
   mobile: "Mobile",
-  ai: "Artificial intelligence",
   crm: "CRM/ERP",
   strategy: "Strategy",
 };
@@ -61,62 +60,6 @@ export const posts: PostText[] = [
       {
         type: "quote",
         text: "You pay for a cheap website twice: once when it’s built, and again when it’s rebuilt.",
-      },
-    ],
-  },
-  {
-    id: "azerbaijani-ai-chatbot",
-    slug: "ai-chatbot-in-azerbaijani",
-    title: "AI chatbots in Azerbaijani: a practical guide for business",
-    excerpt:
-      "Modern language models now speak Azerbaijani naturally. So what does it take to set up a chatbot properly, run it on your own data and measure the results?",
-    metaDescription:
-      "How to build an AI chatbot that speaks Azerbaijani: a practical business guide to RAG, knowledge bases, security and calculating ROI.",
-    tags: ["AI", "Chatbots", "Automation"],
-    body: [
-      {
-        type: "p",
-        text: "Just a few years ago, Azerbaijani-language chatbots were little more than pre-written scripts, and customers quickly grew tired of them. Today, thanks to large language models, AI assistants understand the question, remember the context and phrase their answers the way a person would.",
-      },
-      { type: "h2", text: "What can a chatbot actually do?" },
-      {
-        type: "ul",
-        items: [
-          "Answer frequently asked questions 24/7",
-          "Check order status and account details",
-          "Book appointments and log requests",
-          "Pre-qualify leads for the sales team",
-          "Search the internal knowledge base for employees",
-        ],
-      },
-      { type: "h2", text: "RAG: running a chatbot on your own data" },
-      {
-        type: "p",
-        text: "A language model has broad general knowledge, but it doesn’t know your prices, policies or products. With RAG (Retrieval-Augmented Generation), the assistant first finds the relevant information in your company’s documents and then builds its answer on that alone. This prevents “made-up” answers and keeps information current.",
-      },
-      {
-        type: "callout",
-        title: "Important",
-        text: "A chatbot’s quality depends more on its knowledge base than on the model. Update your documents, FAQs and policies before the project starts.",
-      },
-      { type: "h2", text: "Security and privacy" },
-      {
-        type: "p",
-        text: "In banking, healthcare and the public sector, where data is stored is a critical question. In these cases, the solution is deployed on the company’s own infrastructure, personal data is masked before it reaches the model, and every conversation is recorded in an audit log.",
-      },
-      { type: "h2", text: "How should you measure the results?" },
-      {
-        type: "ol",
-        items: [
-          "The share of requests resolved automatically",
-          "How many conversations are handed off to an agent, and why",
-          "Average response and wait times",
-          "Customer satisfaction (CSAT)",
-        ],
-      },
-      {
-        type: "p",
-        text: "The best strategy is to start small: a short pilot on a single channel, covering the most frequently asked questions. Once the results are measured, expanding the assistant’s capabilities and channels is both fast and low-risk.",
       },
     ],
   },
@@ -297,7 +240,7 @@ export const posts: PostText[] = [
         items: [
           "An online booking or order form",
           "All inquiries collected in a single CRM",
-          "An AI assistant for frequently asked questions",
+          "An FAQ section on your website",
           "Automated invoices and reminders",
         ],
       },

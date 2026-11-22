@@ -24,7 +24,6 @@ export interface ContactFormLabels {
   topic: string;
   industry: string;
   service: string;
-  budget: string;
   timeline: string;
   message: string;
   messagePlaceholder: string;
@@ -47,7 +46,6 @@ type Values = {
   topic: string;
   industry: string;
   service: string;
-  budget: string;
   timeline: string;
   message: string;
   consent: boolean;
@@ -61,7 +59,6 @@ const empty: Values = {
   topic: "",
   industry: "",
   service: "",
-  budget: "",
   timeline: "",
   message: "",
   consent: false,
@@ -82,7 +79,7 @@ function validate(v: Values, e: ContactFormLabels["errors"]) {
  * `submitLead` Server Action (`src/lib/leads.ts`). When lead delivery is not
  * configured (`enabled` is false) the form stays visible but cannot be sent.
  *
- * Query params pre-select answers, e.g. `?service=web&request=demo&industry=cafe`
+ * Query params pre-select answers, e.g. `?service=web&request=demo&industry=language-school`
  * (hero planner, service pages and the "demo for my business" buttons).
  */
 export function ContactForm({
@@ -90,7 +87,6 @@ export function ContactForm({
   topics,
   industries,
   services,
-  budgets,
   timelines,
   locale,
   enabled,
@@ -99,7 +95,6 @@ export function ContactForm({
   topics: Option[];
   industries: Option[];
   services: Option[];
-  budgets: Option[];
   timelines: Option[];
   locale: string;
   enabled: boolean;
@@ -119,11 +114,10 @@ export function ContactForm({
       topic: pick("request", topics),
       industry: pick("industry", industries),
       service: pick("service", services),
-      budget: pick("budget", budgets),
       timeline: pick("timeline", timelines),
     };
     if (Object.values(prefill).some(Boolean)) setValues((v) => ({ ...v, ...prefill }));
-  }, [topics, industries, services, budgets, timelines]);
+  }, [topics, industries, services, timelines]);
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -226,7 +220,6 @@ export function ContactForm({
             </div>
 
             <ChipGroup label={labels.service} name="service" options={services} value={values.service} onChange={(v) => set("service", v)} />
-            <ChipGroup label={labels.budget} name="budget" options={budgets} value={values.budget} onChange={(v) => set("budget", v)} />
             <ChipGroup label={labels.timeline} name="timeline" options={timelines} value={values.timeline} onChange={(v) => set("timeline", v)} />
 
             <Field label={labels.message}>

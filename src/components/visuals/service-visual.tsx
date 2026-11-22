@@ -1,9 +1,8 @@
-import { Smartphone } from "lucide-react";
+import { BellRing, Smartphone } from "lucide-react";
 import type { ServiceMeta } from "@/content/types";
 import { cn } from "@/lib/utils";
 import {
   BrowserFrame,
-  ChatScreen,
   DashboardScreen,
   FitnessScreen,
   HealthScreen,
@@ -13,7 +12,6 @@ import {
   ShopScreen,
   type Palette,
 } from "./mockups";
-import { Orb, Ring } from "./shapes";
 
 /**
  * Service artwork composed from coded mockups in the service tone. Designed on
@@ -50,7 +48,16 @@ export function ServiceVisual({ id, tone, className, wide }: { id: string; tone:
                 </span>
                 <span className="text-[0.95em] font-semibold">Mobile-first</span>
               </Panel>
-              <Orb className="absolute bottom-[6em] left-[3em] size-[7em]" color={p.brand} highlight="#cfd9ff" />
+              {/* A request sent from the site form — what the website is for. */}
+              <Panel className="absolute bottom-[5em] left-[3em] flex w-[17em] items-center gap-[0.8em] p-[0.8em] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-[0.8em]">
+                <span className="grid size-[2.6em] shrink-0 place-items-center rounded-full text-white" style={{ background: p.brand }}>
+                  <BellRing className="size-[1.2em]" />
+                </span>
+                <span className="flex-1 space-y-[0.45em]">
+                  <span className="block h-[0.55em] w-[80%] rounded-full bg-black/[0.14]" />
+                  <span className="block h-[0.55em] w-[55%] rounded-full bg-black/[0.07]" />
+                </span>
+              </Panel>
             </>
           )}
           {id === "mobile" && (
@@ -65,17 +72,6 @@ export function ServiceVisual({ id, tone, className, wide }: { id: string; tone:
                   <FitnessScreen palette={{ ...p, brand: "#ffb38f" }} />
                 </PhoneFrame>
               </div>
-            </>
-          )}
-          {id === "ai" && (
-            <>
-              <Ring className="absolute left-[6em] top-[5em] size-[22em]" color={p.brand} thickness="16%" />
-              <Panel className="absolute left-[20em] top-[8em] h-[33em] w-[42em] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-[1em]">
-                <div className="h-full text-[1.4em]">
-                  <ChatScreen palette={p} title="AI Agent" user="Summarise this contract" bot="Done ✅ 3 key risks found: payment terms, liability cap and auto-renewal." />
-                </div>
-              </Panel>
-              <Orb className="absolute bottom-[7em] right-[5em] size-[7em]" color={p.brand} highlight="#e2dbff" />
             </>
           )}
           {id === "crm" && (
