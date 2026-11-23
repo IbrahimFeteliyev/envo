@@ -1,12 +1,32 @@
+import Image from "next/image";
 import type { PostMeta } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 /**
- * Generative editorial covers for blog posts — deterministic SVG art,
- * zero image weight. Replace with real images by adding a `cover.src` later.
+ * Blog post cover: the photo from `cover.image` when set, otherwise
+ * generative editorial SVG art (deterministic, zero image weight).
  */
-export function PostCover({ cover, className, label }: { cover: PostMeta["cover"]; className?: string; label?: string }) {
-  const { variant, from, to } = cover;
+export function PostCover({
+  cover,
+  className,
+  label,
+  sizes = "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw",
+  preload,
+}: {
+  cover: PostMeta["cover"];
+  className?: string;
+  label?: string;
+  sizes?: string;
+  preload?: boolean;
+}) {
+  const { variant, from, to, image } = cover;
+  if (image) {
+    return (
+      <div aria-hidden="true" className={cn("relative isolate overflow-hidden bg-mist", className)}>
+        <Image src={image} alt="" fill sizes={sizes} preload={preload} className="object-cover" />
+      </div>
+    );
+  }
   const id = `${variant}-${from.slice(1)}`;
   return (
     <div aria-hidden="true" className={cn("relative isolate overflow-hidden bg-mist", className)}>

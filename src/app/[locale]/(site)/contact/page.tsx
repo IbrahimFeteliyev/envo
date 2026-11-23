@@ -6,7 +6,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { Faq } from "@/components/sections/faq";
 import { PageHero } from "@/components/sections/page-hero";
 import { siteConfig } from "@/config/site";
-import { getDemos, getServices } from "@/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, getI18n } from "@/i18n/get-dictionary";
 import { href } from "@/i18n/routing";
@@ -25,8 +24,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contact"
 export default async function ContactPage() {
   const { locale, t } = await getI18n();
   const c = t.contact;
-  const services = getServices(locale);
-  const demos = getDemos(locale);
   const { email, phone, phoneHref, whatsapp, address } = siteConfig;
 
   // Direct channels appear only once Envo has confirmed them in siteConfig.
@@ -125,9 +122,6 @@ export default async function ContactPage() {
                   enabled={isLeadCaptureEnabled()}
                   labels={c.form}
                   topics={c.form.topicOptions}
-                  industries={[...demos.map((d) => ({ value: d.id, label: d.industry })), { value: "other", label: c.form.industryOther }]}
-                  services={[...services.map((s) => ({ value: s.id, label: s.shortTitle })), { value: "other", label: t.form.otherService }]}
-                  timelines={t.form.timelineOptions}
                 />
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { Manrope } from "next/font/google";
+import { Onest, Playfair_Display } from "next/font/google";
 import type { DemoProps } from "../types";
 import { content } from "./content";
 import { DemoProvider } from "./demo-context";
@@ -8,9 +8,18 @@ import { Header } from "./header";
 import { s } from "./styles";
 import { Abroad, Benefits, Contact, Courses, Faq, Footer, Hero, Marquee, Speaking, Topbar } from "./sections";
 
-const manrope = Manrope({
+// Both verified to include Azerbaijani (ə Ə ı İ ğ) and Cyrillic glyphs.
+const serif = Playfair_Display({
   subsets: ["latin", "latin-ext", "cyrillic"],
-  variable: "--font-ls-manrope",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-ls-serif",
+  display: "swap",
+});
+
+const sans = Onest({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-ls-sans",
   display: "swap",
 });
 
@@ -23,7 +32,7 @@ const manrope = Manrope({
 export default function LanguageSchoolDemo({ locale, requestHref, labels }: DemoProps) {
   const copy = content[locale];
   return (
-    <div id="ls-top" className={`${manrope.variable} ${s.root}`}>
+    <div id="ls-top" className={`${serif.variable} ${sans.variable} ${s.root}`}>
       <DemoProvider copy={copy} labels={labels} requestHref={requestHref}>
         <Topbar copy={copy} badge={labels.badge} />
         <Header />

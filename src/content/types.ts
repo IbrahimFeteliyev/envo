@@ -153,7 +153,8 @@ export interface PostMeta {
   date: string;
   updated?: string;
   featured?: boolean;
-  cover: { variant: "orbit" | "grid" | "waves" | "blocks" | "rings" | "bars"; from: string; to: string };
+  /** Cover: a photo (`image`, path under /public) with the generative SVG as fallback. */
+  cover: { variant: "orbit" | "grid" | "waves" | "blocks" | "rings" | "bars"; from: string; to: string; image?: string };
 }
 
 export interface PostText {

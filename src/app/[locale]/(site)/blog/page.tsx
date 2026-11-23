@@ -53,6 +53,8 @@ export default async function BlogPage() {
               <div className="overflow-hidden rounded-[2rem] ring-1 ring-black/[0.05]">
                 <PostCover
                   cover={featured.cover}
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  preload
                   className="aspect-[16/10] w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
                 />
               </div>

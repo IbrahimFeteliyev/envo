@@ -14,7 +14,6 @@ import {
   Monitor,
   NotebookPen,
   Phone,
-  Sparkles,
   UsersRound,
 } from "lucide-react";
 import Image from "next/image";
@@ -24,10 +23,11 @@ import type { DemoProps } from "../types";
 import type { Copy } from "./content";
 import { fill } from "./content";
 import { CourseCarousel } from "./course-carousel";
-import { IMG, benefitColors, courseThemes, heroChips, marqueeStars } from "./data";
+import { clubImage, courseThemes, studentImages } from "./data";
 import { OpenModalButton } from "./demo-context";
 import { DestinationSlider } from "./destination-slider";
 import { FaqList } from "./faq-list";
+import { HeroGlobe } from "./hero-globe";
 import { s } from "./styles";
 import { SignupForm } from "./signup-form";
 import { Wordmark } from "./wordmark";
@@ -40,6 +40,8 @@ function Eyebrow({ children, className }: { children: string; className?: string
     </p>
   );
 }
+
+const delay = (i: number) => ({ "--ls-i": i }) as CSSProperties;
 
 /* ───────── Topbar (scrolls away; the header below it is sticky) ───────── */
 
@@ -71,93 +73,97 @@ export function Topbar({ copy, badge }: { copy: Copy; badge: string }) {
   );
 }
 
-/* ───────── Hero ───────── */
+/* ───────── Hero: copy + 3D globe ───────── */
 
 export function Hero({ copy }: { copy: Copy }) {
   const t = copy.hero;
-  const chipClass = [s.chip1, s.chip2, s.chip3, s.chip4];
   return (
     <section id="ls-hero" className={s.hero} aria-labelledby="ls-hero-title">
-      <div className={`${s.heroBlob} ${s.heroBlob1}`} aria-hidden="true" />
-      <div className={`${s.heroBlob} ${s.heroBlob2}`} aria-hidden="true" />
-      <div className={s.heroPattern} aria-hidden="true" />
+      <div className={s.heroBackdrop} aria-hidden="true">
+        <span className={s.heroAura1} />
+        <span className={s.heroAura2} />
+        <span className={s.heroLines} />
+      </div>
 
-      <div className={`${s.container} ${s.heroContainer}`}>
-        <div className={s.heroGrid}>
-          <div className={s.heroCopy}>
-            <p className={s.heroTag}>
-              <Sparkles size={16} aria-hidden="true" />
-              {t.tag}
-            </p>
-            <h1 id="ls-hero-title" className={s.heroTitle}>
-              {t.titleTop}
-              <br />
-              <span className={s.heroAccent}>{t.titleAccent}</span>
-            </h1>
-            <p className={s.heroSub}>{t.sub}</p>
-            <div className={s.heroActions}>
-              <a href="#contact" className={`${s.button} ${s.coral} ${s.heroBtn}`}>
-                {t.primary} <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <OpenModalButton modal={{ type: "level" }} className={s.heroLinkBtn}>
-                {t.secondary} <ArrowRight size={17} aria-hidden="true" />
-              </OpenModalButton>
-            </div>
-            <dl className={s.heroFacts}>
-              {t.facts.map((fact) => (
-                <div key={fact.label} className={s.heroFact}>
-                  <dt className={s.factValue}>{fact.value}</dt>
-                  <dd className={s.factLabel}>{fact.label}</dd>
-                </div>
-              ))}
-            </dl>
+      <div className={`${s.container} ${s.heroLayout}`}>
+        <div className={s.heroCopy}>
+          <p className={`${s.heroTag} ${s.enter}`} style={delay(0)}>
+            <span className={s.heroTagDot} aria-hidden="true" />
+            {t.tag}
+          </p>
+          <h1 id="ls-hero-title" className={s.heroTitle}>
+            <span className={s.heroLine}>
+              <span className={s.heroLineInner} style={delay(1)}>
+                {t.titleTop}
+              </span>
+            </span>
+            <span className={s.heroLine}>
+              <span className={`${s.heroLineInner} ${s.heroAccent}`} style={delay(2)}>
+                {t.titleAccent}
+              </span>
+            </span>
+          </h1>
+          <p className={`${s.heroSub} ${s.enter}`} style={delay(3)}>
+            {t.sub}
+          </p>
+          <div className={`${s.heroActions} ${s.enter}`} style={delay(4)}>
+            <a href="#contact" className={`${s.button} ${s.coral} ${s.heroBtn}`}>
+              {t.primary}
+              <span className={s.buttonIcon}>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </span>
+            </a>
+            <OpenModalButton modal={{ type: "level" }} className={s.heroLinkBtn}>
+              {t.secondary} <ArrowRight size={17} aria-hidden="true" />
+            </OpenModalButton>
           </div>
+          <dl className={`${s.heroFacts} ${s.enter}`} style={delay(5)}>
+            {t.facts.map((fact) => (
+              <div key={fact.label} className={s.heroFact}>
+                <dt className={s.factValue}>{fact.value}</dt>
+                <dd className={s.factLabel}>{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-          <div className={s.heroVisual}>
-            <div className={s.heroPhoto}>
-              <Image
-                src={`${IMG}/hero.jpg`}
-                alt={t.photoAlt}
-                fill
-                preload
-                sizes="(max-width: 990px) 92vw, 480px"
-                className={s.heroPhotoImg}
-              />
-              <div className={s.heroShade} />
-            </div>
-            <p className={s.heroBubble}>
+        <HeroGlobe>
+          <div className={s.heroBubble}>
+            <span className={s.bubbleAvatars} aria-hidden="true">
+              {studentImages.map((src) => (
+                <Image key={src} src={src} alt="" width={44} height={44} sizes="44px" className={s.bubbleAvatar} />
+              ))}
+            </span>
+            <span>
               <span className={s.bubbleTitle} lang="en">
-                <MessageCircle size={17} aria-hidden="true" />
                 {t.bubbleTitle}
               </span>
               <span className={s.bubbleText}>{t.bubbleText}</span>
-            </p>
-            <OpenModalButton modal={{ type: "level" }} className={s.levelCard}>
-              <span className={s.levelEyebrow}>{t.levelEyebrow}</span>
-              <span className={s.levelTitle}>{t.levelTitle}</span>
-              <span className={s.levelBars} aria-hidden="true">
-                {["A1", "A2", "B1", "B2", "C1"].map((level, i) => (
-                  <span key={level} className={clsx(s.levelBar, i < 3 && s.levelBarOn)}>
-                    {level}
-                  </span>
-                ))}
-              </span>
-              <span className={s.levelCta}>
-                {t.levelCta} <ArrowRight size={16} aria-hidden="true" />
-              </span>
-            </OpenModalButton>
-            {heroChips.map((chip, i) => (
-              <span key={chip} className={`${s.chip} ${chipClass[i]}`} aria-hidden="true">
-                {chip}
-              </span>
-            ))}
+            </span>
           </div>
-        </div>
+          <OpenModalButton modal={{ type: "level" }} className={s.levelCard}>
+            <span className={s.levelEyebrow}>{t.levelEyebrow}</span>
+            <span className={s.levelTitle}>{t.levelTitle}</span>
+            <span className={s.levelBars} aria-hidden="true">
+              {["A1", "A2", "B1", "B2", "C1"].map((level, i) => (
+                <span key={level} className={clsx(s.levelBar, i < 3 && s.levelBarOn)} style={delay(i)}>
+                  {level}
+                </span>
+              ))}
+            </span>
+            <span className={s.levelCta}>
+              {t.levelCta} <ArrowRight size={16} aria-hidden="true" />
+            </span>
+          </OpenModalButton>
+        </HeroGlobe>
+      </div>
 
-        <nav className={s.heroPills} aria-label={t.pillsLabel}>
+      <div className={s.container}>
+        <nav className={`${s.heroPills} ${s.enter}`} style={delay(6)} aria-label={t.pillsLabel}>
           {t.pills.map((pill) => (
             <a key={pill.label} href={pill.href} className={s.pill}>
               {pill.label}
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           ))}
         </nav>
@@ -172,23 +178,19 @@ export function Marquee({ copy }: { copy: Copy }) {
   const items = [...copy.marquee, ...copy.marquee];
   return (
     <div className={s.marquee} aria-hidden="true">
-      <div className={s.marqueeBand}>
-        <div className={s.marqueeTrack}>
-          {items.map((text, i) => (
-            <span key={i} className={s.marqueeItem}>
-              {text}
-              <span className={s.marqueeStar} style={{ color: marqueeStars[i % marqueeStars.length] }}>
-                ✦
-              </span>
-            </span>
-          ))}
-        </div>
+      <div className={s.marqueeTrack}>
+        {items.map((text, i) => (
+          <span key={i} className={clsx(s.marqueeItem, i % 2 === 1 && s.marqueeItemAlt)}>
+            {text}
+            <span className={s.marqueeStar}>✦</span>
+          </span>
+        ))}
       </div>
     </div>
   );
 }
 
-/* ───────── Courses ───────── */
+/* ───────── Courses (3D coverflow) ───────── */
 
 export function Courses({ copy }: { copy: Copy }) {
   const t = copy.courses;
@@ -196,12 +198,12 @@ export function Courses({ copy }: { copy: Copy }) {
     <section id="courses" className={`${s.section} ${s.coursesSection} ${s.anchor}`} aria-labelledby="ls-courses-title">
       <div className={s.container}>
         <CourseCarousel
+          titles={t.items.map((course) => course.title)}
           heading={
             <div>
               <Eyebrow>{t.eyebrow}</Eyebrow>
               <h2 id="ls-courses-title" className={`${s.h2} ${s.coursesHeading}`}>
-                {t.title}
-                <span className={s.coursesSub}>{t.subtitle}</span>
+                {t.title} <em className={s.coursesSub}>{t.subtitle}</em>
               </h2>
             </div>
           }
@@ -217,16 +219,14 @@ export function Courses({ copy }: { copy: Copy }) {
             } as CSSProperties;
             return (
               <article key={course.id} className={s.card} style={style}>
-                <div className={s.cardTop}>
-                  <span className={s.cardCat}>{course.category}</span>
-                  <span className={s.cardTag}>{course.tag}</span>
+                <div className={s.cardImage}>
+                  <Image src={theme.image} alt={course.alt} fill sizes="(max-width: 760px) 80vw, 400px" className={s.cardImg} />
+                  <span className={s.cardShade} aria-hidden="true" />
+                  <div className={s.cardTop}>
+                    <span className={s.cardCat}>{course.category}</span>
+                    <span className={s.cardTag}>{course.tag}</span>
+                  </div>
                 </div>
-                <OpenModalButton modal={{ type: "course", id: course.id }} className={s.cardImage} tabIndex={-1} aria-hidden="true">
-                  <Image src={theme.image} alt={course.alt} fill sizes="(max-width: 760px) 86vw, 380px" className={s.cardImg} />
-                  <span className={s.cardImageArrow}>
-                    <ArrowUpRight size={19} aria-hidden="true" />
-                  </span>
-                </OpenModalButton>
                 <div className={s.cardBody}>
                   <h3 className={s.cardTitle} lang="en">
                     {course.title}
@@ -240,7 +240,7 @@ export function Courses({ copy }: { copy: Copy }) {
                     </p>
                     <OpenModalButton modal={{ type: "course", id: course.id }} className={s.cardBtn} aria-label={fill(t.moreAria, { title: course.title })}>
                       {t.more}
-                      <ArrowRight size={17} aria-hidden="true" />
+                      <ArrowUpRight size={17} aria-hidden="true" />
                     </OpenModalButton>
                   </div>
                 </div>
@@ -260,27 +260,28 @@ const benefitIcons = [MessageCircle, UsersRound, BookOpen, Monitor, NotebookPen,
 export function Benefits({ copy }: { copy: Copy }) {
   const t = copy.benefits;
   return (
-    <section id="benefits" className={`${s.section} ${s.anchor}`} aria-labelledby="ls-benefits-title">
-      <div className={s.container}>
+    <section id="benefits" className={`${s.section} ${s.benefitsSection} ${s.anchor}`} aria-labelledby="ls-benefits-title">
+      <div className={`${s.container} ${s.benefitsLayout}`}>
         <div className={s.sectionIntro}>
-          <div>
-            <Eyebrow>{t.eyebrow}</Eyebrow>
-            <h2 id="ls-benefits-title" className={s.h2}>
-              {t.title}
-            </h2>
-          </div>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
+          <h2 id="ls-benefits-title" className={s.h2}>
+            {t.title}
+          </h2>
           <p className={`${s.sectionDescription} ${s.introText}`}>{t.text}</p>
         </div>
         <div className={s.benefitsGrid}>
           {t.items.map((item, i) => {
             const Icon = benefitIcons[i % benefitIcons.length];
-            const c = benefitColors[i % benefitColors.length];
-            const style = { "--ls-b-color": c.color, "--ls-b-bg": c.bg, "--ls-b-border": c.border, "--ls-b-glow": c.glow } as CSSProperties;
             return (
-              <article key={item.title} className={s.benefit} style={style}>
-                <span className={s.benefitIcon}>
-                  <Icon size={26} strokeWidth={2} aria-hidden="true" />
-                </span>
+              <article key={item.title} className={`${s.benefit} ${s.reveal}`} style={delay(i)}>
+                <div className={s.benefitHead}>
+                  <span className={s.benefitIcon}>
+                    <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <span className={s.benefitNum} aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                </div>
                 <h3 className={s.benefitTitle}>{item.title}</h3>
                 <p className={s.benefitText}>{item.text}</p>
               </article>
@@ -298,18 +299,14 @@ export function Abroad({ copy }: { copy: Copy }) {
   const t = copy.abroad;
   return (
     <section id="abroad" className={`${s.section} ${s.abroadSection} ${s.anchor}`} aria-labelledby="ls-abroad-title">
+      <span className={s.abroadAura} aria-hidden="true" />
       <div className={`${s.container} ${s.abroadGrid}`}>
         <div className={s.abroadCopy}>
           <Eyebrow className={s.lightEyebrow}>{t.eyebrow}</Eyebrow>
           <h2 id="ls-abroad-title" className={`${s.h2} ${s.abroadTitle}`}>
-            {t.titleTop}
-            <br />
-            <span className={s.abroadTitleAccent}>{t.titleAccent}</span>
+            {t.titleTop} <em className={s.abroadTitleAccent}>{t.titleAccent}</em>
           </h2>
           <p className={s.abroadText}>{t.text}</p>
-          <OpenModalButton modal={{ type: "abroad" }} className={`${s.button} ${s.coral} ${s.abroadBtn}`}>
-            {t.cta} <ArrowUpRight size={18} aria-hidden="true" />
-          </OpenModalButton>
           <ul className={s.abroadServices}>
             {t.services.map((service) => (
               <li key={service} className={s.abroadService}>
@@ -318,6 +315,12 @@ export function Abroad({ copy }: { copy: Copy }) {
               </li>
             ))}
           </ul>
+          <OpenModalButton modal={{ type: "abroad" }} className={`${s.button} ${s.coral} ${s.abroadBtn}`}>
+            {t.cta}
+            <span className={s.buttonIcon}>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </span>
+          </OpenModalButton>
         </div>
         <DestinationSlider />
       </div>
@@ -329,15 +332,26 @@ export function Abroad({ copy }: { copy: Copy }) {
 
 export function Speaking({ copy }: { copy: Copy }) {
   const t = copy.speaking;
+  const ring = `${t.title} · ${t.title} · `;
   return (
     <section id="speaking" className={`${s.section} ${s.anchor}`} aria-labelledby="ls-speaking-title">
       <div className={`${s.container} ${s.speakingGrid}`}>
         <div className={s.speakingPhoto}>
-          <Image src={`${IMG}/speaking.jpg`} alt={t.photoAlt} fill sizes="(max-width: 900px) 92vw, 660px" className={s.speakingImg} />
+          <Image src={clubImage} alt={t.photoAlt} fill sizes="(max-width: 900px) 92vw, 640px" className={s.speakingImg} />
           <p className={s.speakingCaption} lang="en">
-            <MessageCircle size={19} aria-hidden="true" />
+            <MessageCircle size={18} aria-hidden="true" />
             {t.caption}
           </p>
+          <svg className={s.speakingBadge} viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="ls-badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" />
+            </defs>
+            <circle cx="60" cy="60" r="58" className={s.speakingBadgeBg} />
+            <text className={s.speakingBadgeText}>
+              <textPath href="#ls-badge-circle">{ring.toUpperCase()}</textPath>
+            </text>
+            <path d="M48 52h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H60l-7 6v-6h-5a4 4 0 0 1-4-4V56a4 4 0 0 1 4-4z" className={s.speakingBadgeIcon} />
+          </svg>
         </div>
         <div className={s.speakingCopy}>
           <Eyebrow>{t.eyebrow}</Eyebrow>
@@ -345,13 +359,11 @@ export function Speaking({ copy }: { copy: Copy }) {
             {t.title}
           </h2>
           <p className={s.speakingLead}>
-            {t.leadTop}
-            <br />
-            {t.leadBottom}
+            {t.leadTop} <em>{t.leadBottom}</em>
           </p>
           <p className={`${s.sectionDescription} ${s.speakingText}`}>{t.text}</p>
           <OpenModalButton modal={{ type: "speaking" }} className={`${s.textLink} ${s.speakingLink}`}>
-            {t.more} <ArrowUpRight size={19} aria-hidden="true" />
+            {t.more} <ArrowUpRight size={18} aria-hidden="true" />
           </OpenModalButton>
         </div>
       </div>
@@ -372,14 +384,14 @@ export function Faq({ copy }: { copy: Copy }) {
             {t.title}
           </h2>
           <p className={s.sectionDescription}>{t.text}</p>
+          <p className={s.faqContact}>
+            {t.more}
+            <a href="#contact" className={s.textLink}>
+              {t.moreLink} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </p>
         </div>
         <FaqList />
-        <p className={s.faqContact}>
-          {t.more}
-          <a href="#contact" className={s.textLink}>
-            {t.moreLink} <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </p>
       </div>
     </section>
   );
@@ -391,30 +403,29 @@ export function Contact({ copy }: { copy: Copy }) {
   const t = copy.contact;
   return (
     <section id="contact" className={`${s.section} ${s.contactSection} ${s.anchor}`} aria-labelledby="ls-contact-title">
-      <div className={`${s.container} ${s.contactGrid}`}>
-        <div className={s.contactCopy}>
-          <Eyebrow className={s.lightEyebrow}>{t.eyebrow}</Eyebrow>
-          <h2 id="ls-contact-title" className={`${s.h2} ${s.contactTitle}`}>
-            {t.titleLines.map((line) => (
-              <span key={line}>
-                {line}
-                <br />
-              </span>
-            ))}
-            <span className={s.contactAccent}>{t.titleAccent}</span>
-          </h2>
-          <p className={s.contactText}>{t.text}</p>
-          <ul className={s.contactPoints}>
-            {t.points.map((point) => (
-              <li key={point} className={s.contactPoint}>
-                <Check size={16} aria-hidden="true" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={s.formWrap}>
-          <SignupForm />
+      <div className={s.container}>
+        <div className={s.contactPanel}>
+          <span className={s.contactAura} aria-hidden="true" />
+          <div className={s.contactGrid}>
+            <div className={s.contactCopy}>
+              <Eyebrow className={s.lightEyebrow}>{t.eyebrow}</Eyebrow>
+              <h2 id="ls-contact-title" className={`${s.h2} ${s.contactTitle}`}>
+                {t.titleLines.join(" ")} <em className={s.contactAccent}>{t.titleAccent}</em>
+              </h2>
+              <p className={s.contactText}>{t.text}</p>
+              <ul className={s.contactPoints}>
+                {t.points.map((point) => (
+                  <li key={point} className={s.contactPoint}>
+                    <Check size={16} aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={s.formWrap}>
+              <SignupForm />
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -436,9 +447,7 @@ export function Footer({ copy, labels, requestHref }: { copy: Copy; labels: Demo
               <Wordmark name={copy.brand.name} badge={labels.badge} />
             </a>
             <p className={s.footerTagline}>
-              {t.tagline[0]}
-              <br />
-              {t.tagline[1]}
+              {t.tagline[0]} <em>{t.tagline[1]}</em>
             </p>
           </div>
           <nav className={s.footerNav} aria-label={t.navTitle}>
@@ -468,9 +477,7 @@ export function Footer({ copy, labels, requestHref }: { copy: Copy; labels: Demo
           </div>
           <div className={s.footerInvitation}>
             <p className={s.footerInviteText}>
-              {t.invitation[0]}
-              <br />
-              {t.invitation[1]}
+              {t.invitation[0]} <em>{t.invitation[1]}</em>
             </p>
             <a href="#contact" className={`${s.textLink} ${s.footerInviteLink}`}>
               {t.invitationLink} <ArrowUpRight size={17} aria-hidden="true" />
@@ -505,6 +512,9 @@ export function Footer({ copy, labels, requestHref }: { copy: Copy; labels: Demo
           </a>
         </div>
       </div>
+      <p className={s.footerWord} aria-hidden="true">
+        {copy.brand.name}
+      </p>
     </footer>
   );
 }

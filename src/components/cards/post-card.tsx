@@ -26,6 +26,7 @@ export function PostCard({
         <div className="overflow-hidden rounded-[1.5rem] ring-1 ring-black/[0.05]">
           <PostCover
             cover={post.cover}
+            sizes={size === "lg" ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"}
             className={cn(
               "w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]",
               size === "lg" ? "aspect-[16/10] lg:aspect-[16/9]" : "aspect-[16/10]",

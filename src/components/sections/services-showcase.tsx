@@ -67,7 +67,7 @@ export async function ServicesShowcase() {
   ));
 
   return (
-    <Section id="services" className="defer-render pb-0!">
+    <Section id="services" className="pb-0!">
       <div className="container-x">
         <SectionHeader
           eyebrow={t.home.services.eyebrow}

@@ -123,7 +123,7 @@ async function PostContent({ params }: Pick<PageProps<"/[locale]/blog/[slug]">, 
         </header>
 
         <div className="fade-up px-3 md:px-5" style={i(4)}>
-          <PostCover cover={post.cover} className="mx-auto aspect-[16/9] max-w-[86rem] rounded-[2.5rem] md:aspect-[21/9]" />
+          <PostCover cover={post.cover} sizes="(max-width: 1440px) 100vw, 1376px" preload className="mx-auto aspect-[16/9] max-w-[86rem] rounded-[2.5rem] md:aspect-[21/9]" />
         </div>
 
         <div className="container-x mt-16 grid gap-12 md:mt-20 lg:grid-cols-12">

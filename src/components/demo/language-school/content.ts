@@ -83,7 +83,7 @@ const az = {
         title: "General English",
         tag: "Populyar",
         description: "İngilis dilini gündəlik həyatının bir hissəsinə çevir. Danışıq və qrammatika balansı.",
-        alt: "Kafedə birlikdə dərs hazırlayan iki gənc",
+        alt: "Masa ətrafında birlikdə dərs hazırlayan tələbələr",
         level: "Başlanğıcdan irəli səviyyəyə",
         details:
           "Danışıq, dinləmə, oxu və yazı bacarıqlarını birlikdə inkişaf etdir. Səviyyənə uyğun praktiki tapşırıqlarla öyrəndiklərini real həyatda istifadə et.",
@@ -115,7 +115,7 @@ const az = {
         title: "IELTS Preparation",
         tag: "İmtahan",
         description: "Hədəfinə doğru sistemli hazırlaş. Dörd bacarıq üzrə strategiya və praktika.",
-        alt: "Masa arxasında qeydlər apararaq imtahana hazırlaşan tələbə",
+        alt: "Qırmızı kitabdan oxuyaraq imtahana hazırlaşan tələbə",
         level: "İlkin səviyyə qiymətləndirilməsi ilə",
         details:
           "IELTS imtahanının formatını tanı və dörd bacarıq üzrə hazırlığını planlaşdır. Yazı və danışıq tapşırıqlarına geribildirimlə yanaş.",
@@ -131,7 +131,7 @@ const az = {
         title: "Business English",
         tag: "Karyera",
         description: "İş mühitində daha aydın və inamlı ünsiyyət qur. Peşəkar yazışmalar və təqdimatlar.",
-        alt: "İş görüşündə ideyaları müzakirə edən komanda",
+        alt: "Noutbuk önündə ideyaları müzakirə edən iki həmkar",
         level: "Peşəkar məqsədlərinə uyğun",
         details:
           "Görüşlər, təqdimatlar və yazışmalar üçün lazım olan dil bacarıqlarını inkişaf etdir. İş həyatından götürülmüş situasiyalarla öyrən.",
@@ -147,7 +147,7 @@ const az = {
         title: "Kids English",
         tag: "Uşaqlar üçün",
         description: "İngilis dilini oyun, hekayə və əyləncə ilə təbii şəkildə kəşf et.",
-        alt: "Müəllimlə birlikdə kitab oxuyan uşaqlar",
+        alt: "Masa arxasında tapşırıq yazan qız",
         level: "Yaşa və səviyyəyə uyğun qruplar",
         details:
           "Uşaqların marağına uyğun oyunlar, hekayələr və interaktiv fəaliyyətlər ingilis dili ilə təbii tanışlıq yaradır.",
@@ -163,7 +163,7 @@ const az = {
         title: "Individual Lessons",
         tag: "Fərdi",
         description: "Öz tempində, sənə özəl hazırlanmış proqramla istənilən vaxt irəlilə.",
-        alt: "Dəftərə qeydlər yazan tələbə",
+        alt: "Qulaqlıqla noutbukda online dərs keçən tələbə",
         level: "Fərdi proqram",
         details:
           "Dərs məzmununu məqsədlərinə və inkişaf etdirmək istədiyin bacarıqlara uyğun qur. Sənə uyğun dərs formatını birlikdə müəyyən edək.",
@@ -205,10 +205,10 @@ const az = {
     next: "Növbəti ölkə",
     tabsLabel: "Ölkə seçimi",
     destinations: [
-      { name: "Böyük Britaniya", city: "LONDON", alt: "Londonda Big Ben qülləsi və tarixi memarlıq", text: "Tarixi universitetlər, yeni perspektivlər." },
+      { name: "Böyük Britaniya", city: "LONDON", alt: "Londonda Tower Bridge və buludlu səma", text: "Tarixi universitetlər, yeni perspektivlər." },
       { name: "ABŞ", city: "NYU-YORK", alt: "Gün batımında Nyu-York göydələnləri", text: "Maraqlarına uyğun geniş təhsil seçimləri." },
-      { name: "Kanada", city: "TORONTO", alt: "Toronto sahili və şəhər silueti", text: "Çoxmədəniyyətli mühitdə yeni bir başlanğıc." },
-      { name: "Avropa", city: "VYANA", alt: "Vyanada tağın arxasından görünən tarixi bina", text: "Fərqli ölkələr, ortaq bir öyrənmə həvəsi." },
+      { name: "Kanada", city: "TORONTO", alt: "Torontoda Kanada bayraqlarını qaldıran iki tələbə", text: "Çoxmədəniyyətli mühitdə yeni bir başlanğıc." },
+      { name: "Avropa", city: "PARİS", alt: "Günəşli gündə Paris və Eyfel qülləsinin panoraması", text: "Fərqli ölkələr, ortaq bir öyrənmə həvəsi." },
     ],
   },
   abroadDialog: {
@@ -230,7 +230,7 @@ const az = {
     leadBottom: "həyat ver.",
     text: "İngilis dilini sadəcə öyrənmə — istifadə et. Speaking Club görüşlərində real mövzular ətrafında danış, yeni insanlarla tanış ol və danışıq rahatlığını inkişaf etdir.",
     more: "Speaking Club haqqında",
-    photoAlt: "Kafedə bir araya gəlib səmimi söhbət edən gənclər",
+    photoAlt: "Pəncərə önündə ingiliscə söhbət edən iki qadın",
     caption: "Less hesitation. More conversation.",
   },
   speakingDialog: {
@@ -434,7 +434,7 @@ const en: Copy = {
         title: "General English",
         tag: "Popular",
         description: "Make English part of your everyday life. A balance of speaking and grammar.",
-        alt: "Two young people studying together in a café",
+        alt: "Students working on a lesson together around a table",
         level: "From beginner to advanced",
         details:
           "Develop speaking, listening, reading and writing together. Practical tasks matched to your level help you use what you learn in real life.",
@@ -458,7 +458,7 @@ const en: Copy = {
         title: "IELTS Preparation",
         tag: "Exam",
         description: "Prepare systematically for your target score. Strategy and practice across all four skills.",
-        alt: "Student taking notes at a desk while preparing for an exam",
+        alt: "Student preparing for an exam with a red book",
         level: "Starts with an initial level assessment",
         details:
           "Get to know the IELTS format and plan your preparation across the four skills. Work on writing and speaking tasks with feedback.",
@@ -470,7 +470,7 @@ const en: Copy = {
         title: "Business English",
         tag: "Career",
         description: "Communicate more clearly and confidently at work. Professional correspondence and presentations.",
-        alt: "A team discussing ideas at a business meeting",
+        alt: "Two colleagues discussing ideas over a laptop",
         level: "Tailored to your professional goals",
         details:
           "Build the language skills you need for meetings, presentations and correspondence. Learn through situations taken from working life.",
@@ -482,7 +482,7 @@ const en: Copy = {
         title: "Kids English",
         tag: "For kids",
         description: "Discover English naturally through games, stories and fun.",
-        alt: "Children reading a book together with a teacher",
+        alt: "Girl doing her homework at a table",
         level: "Groups by age and level",
         details: "Games, stories and interactive activities matched to children’s interests create a natural first encounter with English.",
         outcomes: ["New words through games and stories", "First steps in listening and speaking", "Age-appropriate materials and activities"],
@@ -493,7 +493,7 @@ const en: Copy = {
         title: "Individual Lessons",
         tag: "One-to-one",
         description: "Move forward at your own pace with a programme designed just for you.",
-        alt: "Student writing notes in a notebook",
+        alt: "Student in an online lesson with headphones and a laptop",
         level: "Personal programme",
         details:
           "Shape the lesson content around your goals and the skills you want to develop. We’ll find the lesson format that suits you together.",
@@ -531,10 +531,10 @@ const en: Copy = {
     next: "Next country",
     tabsLabel: "Choose a country",
     destinations: [
-      { name: "United Kingdom", city: "LONDON", alt: "Big Ben and historic architecture in London", text: "Historic universities, new perspectives." },
+      { name: "United Kingdom", city: "LONDON", alt: "Tower Bridge in London under a cloudy sky", text: "Historic universities, new perspectives." },
       { name: "USA", city: "NEW YORK", alt: "New York skyscrapers at sunset", text: "A wide range of study options to match your interests." },
-      { name: "Canada", city: "TORONTO", alt: "Toronto waterfront and skyline", text: "A fresh start in a multicultural environment." },
-      { name: "Europe", city: "VIENNA", alt: "A historic building in Vienna seen through an archway", text: "Different countries, one shared love of learning." },
+      { name: "Canada", city: "TORONTO", alt: "Two students raising Canadian flags in Toronto", text: "A fresh start in a multicultural environment." },
+      { name: "Europe", city: "PARIS", alt: "Sunny panorama of Paris and the Eiffel Tower", text: "Different countries, one shared love of learning." },
     ],
   },
   abroadDialog: {
@@ -556,7 +556,7 @@ const en: Copy = {
     leadBottom: "you learn to life.",
     text: "Don’t just learn English: use it. At Speaking Club meetings you talk about real topics, meet new people and grow more comfortable speaking.",
     more: "About Speaking Club",
-    photoAlt: "Young people chatting together at a café",
+    photoAlt: "Two women having a conversation in English by a window",
     caption: "Less hesitation. More conversation.",
   },
   speakingDialog: {
@@ -758,7 +758,7 @@ const ru: Copy = {
         title: "General English",
         tag: "Популярный",
         description: "Сделай английский частью повседневной жизни. Баланс разговорной практики и грамматики.",
-        alt: "Двое молодых людей занимаются вместе в кафе",
+        alt: "Студенты вместе готовят урок за столом",
         level: "От начального до продвинутого уровня",
         details:
           "Развивай говорение, аудирование, чтение и письмо вместе. Практические задания по твоему уровню помогут применять выученное в реальной жизни.",
@@ -782,7 +782,7 @@ const ru: Copy = {
         title: "IELTS Preparation",
         tag: "Экзамен",
         description: "Системная подготовка к целевому баллу. Стратегии и практика по четырём навыкам.",
-        alt: "Студентка делает записи за столом, готовясь к экзамену",
+        alt: "Студент готовится к экзамену с красной книгой",
         level: "С начальной оценкой уровня",
         details:
           "Познакомься с форматом IELTS и спланируй подготовку по четырём навыкам. Письменные и устные задания разбираются с обратной связью.",
@@ -794,7 +794,7 @@ const ru: Copy = {
         title: "Business English",
         tag: "Карьера",
         description: "Общайся на работе яснее и увереннее. Деловая переписка и презентации.",
-        alt: "Команда обсуждает идеи на деловой встрече",
+        alt: "Двое коллег обсуждают идеи у ноутбука",
         level: "С учётом твоих профессиональных целей",
         details: "Развивай языковые навыки для встреч, презентаций и переписки. Учись на ситуациях из рабочей жизни.",
         outcomes: ["Деловая переписка и профессиональный стиль", "Участие в презентациях и встречах", "Разговорная практика для собеседований"],
@@ -805,7 +805,7 @@ const ru: Copy = {
         title: "Kids English",
         tag: "Для детей",
         description: "Открой английский естественно: через игры, истории и веселье.",
-        alt: "Дети читают книгу вместе с преподавателем",
+        alt: "Девочка делает задание за столом",
         level: "Группы по возрасту и уровню",
         details: "Игры, истории и интерактивные занятия по интересам детей создают естественное знакомство с английским.",
         outcomes: ["Новые слова через игры и истории", "Первые шаги в аудировании и говорении", "Материалы и занятия по возрасту"],
@@ -816,7 +816,7 @@ const ru: Copy = {
         title: "Individual Lessons",
         tag: "Индивидуально",
         description: "Двигайся в своём темпе по программе, составленной специально для тебя.",
-        alt: "Студент записывает заметки в тетрадь",
+        alt: "Студентка на онлайн-уроке в наушниках с ноутбуком",
         level: "Индивидуальная программа",
         details:
           "Выстрой содержание уроков под свои цели и навыки, которые хочешь развить. Подходящий формат занятий подберём вместе.",
@@ -854,10 +854,10 @@ const ru: Copy = {
     next: "Следующая страна",
     tabsLabel: "Выбор страны",
     destinations: [
-      { name: "Великобритания", city: "ЛОНДОН", alt: "Биг-Бен и историческая архитектура Лондона", text: "Исторические университеты, новые перспективы." },
+      { name: "Великобритания", city: "ЛОНДОН", alt: "Тауэрский мост в Лондоне под облачным небом", text: "Исторические университеты, новые перспективы." },
       { name: "США", city: "НЬЮ-ЙОРК", alt: "Небоскрёбы Нью-Йорка на закате", text: "Широкий выбор программ по твоим интересам." },
-      { name: "Канада", city: "ТОРОНТО", alt: "Набережная и силуэт Торонто", text: "Новое начало в многокультурной среде." },
-      { name: "Европа", city: "ВЕНА", alt: "Историческое здание в Вене, вид через арку", text: "Разные страны, общая любовь к учёбе." },
+      { name: "Канада", city: "ТОРОНТО", alt: "Две студентки поднимают флаги Канады в Торонто", text: "Новое начало в многокультурной среде." },
+      { name: "Европа", city: "ПАРИЖ", alt: "Солнечная панорама Парижа и Эйфелевой башни", text: "Разные страны, общая любовь к учёбе." },
     ],
   },
   abroadDialog: {
@@ -879,7 +879,7 @@ const ru: Copy = {
     leadBottom: "в язык, который учишь.",
     text: "Не просто учи английский, а пользуйся им. На встречах Speaking Club говори на живые темы, знакомься с новыми людьми и становись увереннее в разговоре.",
     more: "О Speaking Club",
-    photoAlt: "Молодые люди непринуждённо беседуют в кафе",
+    photoAlt: "Две женщины беседуют по-английски у окна",
     caption: "Less hesitation. More conversation.",
   },
   speakingDialog: {

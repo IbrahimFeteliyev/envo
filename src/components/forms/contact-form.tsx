@@ -22,9 +22,6 @@ export interface ContactFormLabels {
   company: string;
   companyPlaceholder: string;
   topic: string;
-  industry: string;
-  service: string;
-  timeline: string;
   message: string;
   messagePlaceholder: string;
   consent: string;
@@ -44,9 +41,6 @@ type Values = {
   phone: string;
   company: string;
   topic: string;
-  industry: string;
-  service: string;
-  timeline: string;
   message: string;
   consent: boolean;
 };
@@ -57,9 +51,6 @@ const empty: Values = {
   phone: "",
   company: "",
   topic: "",
-  industry: "",
-  service: "",
-  timeline: "",
   message: "",
   consent: false,
 };
@@ -79,45 +70,38 @@ function validate(v: Values, e: ContactFormLabels["errors"]) {
  * `submitLead` Server Action (`src/lib/leads.ts`). When lead delivery is not
  * configured (`enabled` is false) the form stays visible but cannot be sent.
  *
- * Query params pre-select answers, e.g. `?service=web&request=demo&industry=language-school`
- * (hero planner, service pages and the "demo for my business" buttons).
+ * `?request=demo` pre-selects the topic. `service` and `industry` from the link
+ * (service pages, "demo for my business" buttons) are not shown as fields; they
+ * travel with the brief as context so the team knows where the request came from.
  */
 export function ContactForm({
   labels,
   topics,
-  industries,
-  services,
-  timelines,
   locale,
   enabled,
 }: {
   labels: ContactFormLabels;
   topics: Option[];
-  industries: Option[];
-  services: Option[];
-  timelines: Option[];
   locale: string;
   enabled: boolean;
 }) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [context, setContext] = useState({ service: "", industry: "" });
   const noticeId = useId();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const pick = (key: string, list: Option[]) => {
-      const value = params.get(key);
-      return value && list.some((o) => o.value === value) ? value : "";
+    const request = params.get("request");
+    if (request && topics.some((o) => o.value === request)) setValues((v) => ({ ...v, topic: request }));
+    // Hidden context from the link that opened the form (no visible fields).
+    const safe = (key: string) => {
+      const value = params.get(key) ?? "";
+      return /^[a-z0-9-]{1,40}$/.test(value) ? value : "";
     };
-    const prefill = {
-      topic: pick("request", topics),
-      industry: pick("industry", industries),
-      service: pick("service", services),
-      timeline: pick("timeline", timelines),
-    };
-    if (Object.values(prefill).some(Boolean)) setValues((v) => ({ ...v, ...prefill }));
-  }, [topics, industries, services, timelines]);
+    setContext({ service: safe("service"), industry: safe("industry") });
+  }, [topics]);
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -137,7 +121,8 @@ export function ContactForm({
     setStatus("sending");
     const result = await submitLead({
       ...values,
-      industry: values.topic === "demo" ? values.industry : "",
+      service: context.service,
+      industry: values.topic === "demo" ? context.industry : "",
       locale,
       source: "contact-page",
     }).catch(() => ({ ok: false }));
@@ -181,21 +166,6 @@ export function ContactForm({
           <m.form key="form" exit={{ opacity: 0, y: -10 }} onSubmit={onSubmit} noValidate className="space-y-7">
             <ChipGroup label={labels.topic} name="topic" options={topics} value={values.topic} onChange={(v) => set("topic", v)} />
 
-            <AnimatePresence initial={false}>
-              {values.topic === "demo" && (
-                <m.div
-                  key="industry"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                  className="overflow-hidden"
-                >
-                  <ChipGroup label={labels.industry} name="industry" options={industries} value={values.industry} onChange={(v) => set("industry", v)} />
-                </m.div>
-              )}
-            </AnimatePresence>
-
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={labels.name} error={errors.name} required>
                 {(id, describedBy) => (
@@ -218,9 +188,6 @@ export function ContactForm({
                 )}
               </Field>
             </div>
-
-            <ChipGroup label={labels.service} name="service" options={services} value={values.service} onChange={(v) => set("service", v)} />
-            <ChipGroup label={labels.timeline} name="timeline" options={timelines} value={values.timeline} onChange={(v) => set("timeline", v)} />
 
             <Field label={labels.message}>
               {(id) => (
