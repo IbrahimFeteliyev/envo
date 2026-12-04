@@ -138,12 +138,12 @@ export default async function AboutPage() {
             })}
           </Stagger>
 
-          <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-mist p-8 ring-1 ring-line md:flex-row md:items-center md:p-10">
-            <div>
+          <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-mist p-6 ring-1 ring-line sm:p-8 md:p-10 lg:flex-row lg:items-center">
+            <div className="min-w-0">
               <p className="text-2xl font-semibold tracking-[-0.03em]">{a.demo.title}</p>
               <p className="mt-2 max-w-xl text-muted">{a.demo.text}</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:shrink-0 lg:flex-nowrap">
               <ButtonLink href={href(locale, "demos")} variant="secondary" arrow>
                 {t.cta.viewDemos}
               </ButtonLink>

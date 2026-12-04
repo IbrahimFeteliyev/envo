@@ -7,12 +7,13 @@ type Variant = "primary" | "accent" | "secondary" | "ghost" | "light" | "outline
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-300 ease-[var(--ease-out-quart)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
+  // On phones a long label may wrap to two lines instead of pushing the button out of its box.
+  "group/btn relative inline-flex max-w-full shrink-0 items-center justify-center gap-2.5 text-center sm:whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-300 ease-[var(--ease-out-quart)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 pl-4 pr-4 text-sm",
-  md: "h-12 pl-6 pr-6 text-[0.95rem]",
-  lg: "h-14 pl-7 pr-7 text-base",
+  sm: "min-h-10 py-1.5 pl-4 pr-4 text-sm leading-tight",
+  md: "min-h-12 py-2 pl-6 pr-6 text-[0.95rem] leading-tight",
+  lg: "min-h-14 py-2 pl-7 pr-7 text-base leading-tight",
 };
 
 const withArrowPad: Record<Size, string> = {
@@ -68,11 +69,11 @@ function Inner({ variant = "primary", size = "md", arrow, icon, children }: Comm
   return (
     <>
       {icon}
-      <span>{children}</span>
+      <span className="min-w-0">{children}</span>
       {arrow && (
         <span
           className={cn(
-            "grid place-items-center rounded-full transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:scale-105",
+            "grid shrink-0 place-items-center rounded-full transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:scale-105",
             arrowBubble[variant],
             bubbleSize[size],
           )}
