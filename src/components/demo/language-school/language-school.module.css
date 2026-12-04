@@ -2055,7 +2055,7 @@
   padding: 0 18px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.08);
   color: #fff;
   font-size: 15px;
   outline: none;
@@ -2071,7 +2071,7 @@
 
 .lsInput:focus {
   border-color: var(--ls-apricot-soft);
-  background: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 0 0 4px rgba(255, 122, 69, 0.2);
 }
 
@@ -2157,12 +2157,17 @@
 }
 
 .lsRequestLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .lsFormLight {
+  margin-top: 18px;
   padding: 0;
   border: 0;
   background: none;
@@ -2183,7 +2188,7 @@
 
 .lsFormLight .lsInput {
   border-color: var(--ls-line-strong);
-  background: #fff;
+  background-color: #fff;
   color: var(--ls-ink);
 }
 
@@ -2347,9 +2352,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
   color: #fff;
   font-weight: 600;
-  white-space: nowrap;
+}
+
+.lsDisclaimerLink svg,
+.lsRequestLink svg {
+  flex-shrink: 0;
 }
 
 .lsDisclaimerLink:hover {
@@ -3104,7 +3114,8 @@
     border-radius: 30px;
   }
 
-  .lsForm {
+  /* The light (dialog) form sits flush with the dialog padding. */
+  .lsForm:not(.lsFormLight) {
     padding: 22px;
   }
 
@@ -3132,7 +3143,23 @@
 
 @media (max-width: 480px) {
   .lsHeroTitle {
-    font-size: 44px;
+    font-size: clamp(36px, 12.4vw, 44px);
+  }
+
+  .lsPriceBox {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .lsPriceBoxVal {
+    text-align: left;
+  }
+
+  .lsDialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 32px);
+    padding: 26px 20px;
   }
 
   .lsCardTitle {
